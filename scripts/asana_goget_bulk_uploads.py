@@ -1,36 +1,36 @@
 #!/usr/bin/env python3
-"""Download the CSVs of every open GOGET bulk-upload request from Asana.
+"""Download the CSVs of the open GOGET bulk-upload week from Asana.
 
-The GOGET researchers hand their updates (field outlines, locations, production,
-operators, status, deletions) to the data team as bulk-upload requests in the
-Asana "Data team inbox" project (mostly in its "Bulk Upload Requests" section,
-but older ones sit in "Tracker Releases"): one task per region, with the CSV
-files attached to its subtasks (sometimes to the task itself). Until the data team processes a request its data isn't in the GEM
-database, so the map builders overlay these files on top of the database
-(see scripts/goget_bulk_overlay.py). This script fills the cache they read.
+Since December 2026 the GOGET researchers post their bulk uploads (field
+outlines, locations, production, operators, status, deletions) in two places
+only: one Asana task per upload week on the data team's Kanban board, with a
+subtask per file, and a Google Drive folder that holds the same files (see
+scripts/drive_goget_bulk_uploads.py). Everything older is already in the GEM
+database. Until the data team loads an upload week its data isn't in the
+database, so the map builders overlay these files on top of it (see
+scripts/goget_bulk_overlay.py). This script fills the cache they read.
 
-Strictly read-only: it only ever sends GET requests. The requests belong to the
-data team — nothing here completes, edits, comments on or reassigns them.
+Strictly read-only: it only ever sends GET requests. The tasks belong to the
+data team; nothing here completes, edits, comments on or reassigns them.
 
-Selection: incomplete tasks anywhere in that project whose "Tracker" custom
-field says GOGET and that are bulk uploads (by name, "Task Type" or "Data
-Product or Project"), plus every incomplete subtask of those. Subtasks the data team has already completed are
-skipped — that data is in the database already. Only .csv attachments with a
-download URL are fetched (Asana also records files that live elsewhere, with
-no download URL).
+Selection: the upload-week tasks in UPLOAD_WEEK_TASKS (or --task) that are
+still incomplete, and every incomplete subtask of them. Subtasks the data team
+has completed are skipped, since that data is in the database already. Only
+.csv attachments with a download URL are fetched (Asana also records files
+that live elsewhere, with no download URL).
 
 Needs an Asana personal access token in ASANA_ACCESS_TOKEN
-(https://app.asana.com/0/my-apps → "Create new token"; a token of any member
-of the GEM workspace who can see the Data team inbox works):
+(https://app.asana.com/0/my-apps, "Create new token"; any member of the GEM
+workspace who can see the Kanban board):
 
-    export ASANA_ACCESS_TOKEN=…
+    export ASANA_ACCESS_TOKEN=...
     python3 scripts/asana_goget_bulk_uploads.py            # -> _asana_cache/
-    python3 scripts/asana_goget_bulk_uploads.py --cache-dir /elsewhere
+    python3 scripts/asana_goget_bulk_uploads.py --cache-dir /elsewhere --task <gid>
 
 The cache holds files/<attachment gid>.csv plus manifest.json (attachment,
-subtask and parent task names, upload dates, paths). Files whose request has
+subtask and parent task names, upload dates, paths). Files whose subtask has
 since been completed or whose attachment is gone are removed from the cache, so
-a processed request stops being overlaid on the next run. Already-downloaded
+loaded data stops being overlaid on the next run. Already-downloaded
 attachments aren't fetched again (attachments are immutable in Asana; a new
 upload is a new gid).
 """
@@ -52,11 +52,13 @@ from goget_bulk_overlay import DEFAULT_CACHE_DIR, MANIFEST_NAME  # noqa: E402
 API = 'https://app.asana.com/api/1.0'
 TOKEN_ENV_VAR = 'ASANA_ACCESS_TOKEN'
 
-DATA_TEAM_INBOX_PROJECT = '1204455496936499'
-TRACKER_FIELD = 'Tracker'                  # custom field, e.g. "GOGET (Gas & Oil extraction)"
-TASK_TYPE_FIELDS = ('Task Type', 'Data Product or Project')   # either may say "Bulk upload"
+# One task per GOGET bulk-upload week, on the "Kanban board for data team
+# prioritization" project. Add the next quarter's task here when Scott posts it.
+UPLOAD_WEEK_TASKS = (
+    '1221062529012648',   # GOGET BULK UPLOAD WEEK Q1 (2027); Drive folder 19tZFtDXtN6nATfQA6flHh5MRx4WhcoDR
+)
 
-TASK_FIELDS = 'name,completed,created_at,parent.gid,custom_fields.name,custom_fields.display_value'
+TASK_FIELDS = 'name,completed,created_at'
 ATTACHMENT_FIELDS = 'name,created_at,download_url,resource_subtype'
 
 
@@ -90,34 +92,13 @@ class Asana:
             params['offset'] = next_page['offset']
 
 
-def custom_field(task, name):
-    for field in task.get('custom_fields') or []:
-        if field.get('name') == name:
-            return field.get('display_value') or ''
-    return ''
-
-
-def is_goget_bulk_upload(task):
-    name = (task.get('name') or '').lower()
-    tracker = custom_field(task, TRACKER_FIELD).lower()
-    task_types = [custom_field(task, field).lower() for field in TASK_TYPE_FIELDS]
-    is_goget = 'goget' in tracker or 'goget' in name
-    is_bulk = 'bulk upload' in name or any('bulk upload' in t for t in task_types)
-    return is_goget and is_bulk
-
-
-def open_requests(asana):
-    """Top-level open GOGET bulk-upload tasks in the inbox, oldest first."""
-    tasks = asana.get(f'/projects/{DATA_TEAM_INBOX_PROJECT}/tasks',
-                      completed_since='now', opt_fields=TASK_FIELDS)
-    chosen = {t['gid']: t for t in tasks if not t.get('completed') and is_goget_bulk_upload(t)}
-    # a subtask that was also added to the project shows up on its own — keep
-    # it only through its parent, so each file is listed once
-    for gid in list(chosen):
-        parent = (chosen[gid].get('parent') or {}).get('gid')
-        if parent in chosen:
-            del chosen[gid]
-    return sorted(chosen.values(), key=lambda t: t['created_at'])
+def open_requests(asana, task_gids):
+    """The upload-week tasks that are still incomplete, oldest first."""
+    tasks = [asana.get(f'/tasks/{gid}', opt_fields=TASK_FIELDS) for gid in task_gids]
+    for task in tasks:
+        if task.get('completed'):
+            print(f"skipping {task['name']}: completed, so its data is in the database")
+    return sorted((t for t in tasks if not t.get('completed')), key=lambda t: t['created_at'])
 
 
 def csv_attachments(asana, task):
@@ -126,10 +107,10 @@ def csv_attachments(asana, task):
             if (a.get('name') or '').lower().endswith('.csv') and a.get('download_url')]
 
 
-def collect(asana):
-    """Manifest entries for every CSV on the open requests and their subtasks."""
+def collect(asana, task_gids):
+    """Manifest entries for every CSV on the open upload weeks and their subtasks."""
     entries = []
-    for task in open_requests(asana):
+    for task in open_requests(asana, task_gids):
         holders = [(task, None)]
         subtasks = asana.get(f'/tasks/{task["gid"]}/subtasks', opt_fields=TASK_FIELDS)
         holders += [(sub, task) for sub in subtasks if not sub.get('completed')]
@@ -174,6 +155,8 @@ def download(session, entries, cache_dir):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     parser.add_argument('--cache-dir', type=Path, default=DEFAULT_CACHE_DIR)
+    parser.add_argument('--task', action='append', dest='tasks', metavar='GID',
+                        help='upload-week task gid (repeatable); default: UPLOAD_WEEK_TASKS')
     args = parser.parse_args()
 
     token = os.environ.get(TOKEN_ENV_VAR)
@@ -182,7 +165,7 @@ def main():
                  'https://app.asana.com/0/my-apps and export it (never commit it).')
 
     asana = Asana(token)
-    entries = collect(asana)
+    entries = collect(asana, args.tasks or UPLOAD_WEEK_TASKS)
     fetched, removed = download(asana.session, entries, args.cache_dir)
 
     # the signed URLs expire within hours; don't keep them around
@@ -192,7 +175,7 @@ def main():
     by_request = {}
     for entry in manifest:
         by_request.setdefault(entry['parent_name'], []).append(entry)
-    print(f'{len(by_request)} open GOGET bulk-upload requests, {len(manifest)} csv files '
+    print(f'{len(by_request)} open GOGET bulk-upload weeks, {len(manifest)} csv files '
           f'({fetched} downloaded, {removed} stale files removed) -> {args.cache_dir}')
     for request_name, files in by_request.items():
         print(f'  {request_name}')

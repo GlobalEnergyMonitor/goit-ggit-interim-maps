@@ -3,16 +3,17 @@ name: build map data
 # Rebuilds every committed map data file from the GEM database on each run —
 # GOGET outlines and centroids under trackers/ggit-goget/, GOGPT units and GGIT
 # LNG terminals under trackers/ggit-goget-gogpt/ — with the open GOGET
-# bulk-upload requests in the Asana Data team inbox overlaid on the GOGET
-# files (see README, "The ggit-goget map"), and commits whatever changed. The
+# bulk-upload week's Asana files overlaid on the GOGET files (see README, "The
+# GOGET bulk uploads waiting to be loaded"), and commits whatever changed. The
 # combined maps load those files from raw.githubusercontent.com at runtime, so
 # no Pages deploy is needed (a push made with GITHUB_TOKEN wouldn't trigger
 # one anyway). The GGIT pipelines themselves come from the goit-ggit-data-ops
 # workflow, not from here.
 #
 # Secrets: GEM_READONLY_DB_URL (read-only GEM project DB role) and
-# ASANA_ACCESS_TOKEN (an Asana personal access token that can see the Data
-# team inbox; used for GET requests only — the Asana tasks are never touched).
+# ASANA_ACCESS_TOKEN (an Asana personal access token that can see the data
+# team's Kanban board; used for GET requests only — the Asana tasks are never
+# touched). A revoked token fails the whole run with a 401.
 #
 # Manual run: gh workflow run build-map-data.yml
 
@@ -51,7 +52,7 @@ jobs:
         # gem-db-ops lists psycopg2 — install both so either resolves
         run: pip install sqlalchemy psycopg2-binary "psycopg[binary]" shapely requests
 
-      - name: Download the open GOGET bulk uploads from Asana
+      - name: Download the open GOGET bulk-upload week from Asana
         env:
           ASANA_ACCESS_TOKEN: ${{ secrets.ASANA_ACCESS_TOKEN }}
         run: python3 scripts/asana_goget_bulk_uploads.py

@@ -43,10 +43,11 @@ Run this BEFORE build_goget_map_data.py: that script reads this file to drop the
 centroids of fields that now have an outline, so each extraction area is one
 asset on the map instead of two.
 
-The open GOGET bulk-upload requests in the Asana Data team inbox are overlaid on
-top of the database (newer outlines, operators, status, production, deletions —
-see scripts/goget_bulk_overlay.py): run scripts/asana_goget_bulk_uploads.py
-first to fill `_asana_cache/`. A field that only had a centroid but gets an
+The GOGET bulk uploads of the open upload week (Asana task and Drive folder)
+are overlaid on top of the database (newer outlines, operators, status,
+production, deletions; see scripts/goget_bulk_overlay.py): run
+scripts/asana_goget_bulk_uploads.py and scripts/drive_goget_bulk_uploads.py
+first to fill `_asana_cache/` and `_drive_cache/`. A field that only had a centroid but gets an
 outline from a bulk upload becomes an outline here, so the point builder drops
 its centroid like any other.
 """

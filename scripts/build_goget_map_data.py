@@ -21,11 +21,11 @@ Needs GEM_READONLY_DB_URL in the environment (read-only Postgres role):
 
     python3 scripts/build_goget_map_data.py
 
-The open GOGET bulk-upload requests in the Asana Data team inbox are overlaid
-on the database (moved locations, operators, status, production, deletions,
-plus brand-new assets that have no GEM id yet) — see
-scripts/goget_bulk_overlay.py; fill `_asana_cache/` with
-scripts/asana_goget_bulk_uploads.py first.
+The GOGET bulk uploads of the open upload week (Asana task and Drive folder)
+are overlaid on the database (moved locations, operators, status, production,
+deletions, plus brand-new assets that have no GEM id yet); see
+scripts/goget_bulk_overlay.py. Fill `_asana_cache/` and `_drive_cache/` with
+scripts/asana_goget_bulk_uploads.py and scripts/drive_goget_bulk_uploads.py first.
 
 Commit and push the regenerated goget_map_latest.geojson; the ggit-goget map
 loads it from this repo's raw.githubusercontent.com URL.

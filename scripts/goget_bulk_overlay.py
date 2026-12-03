@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
-"""Overlay the GOGET bulk uploads waiting in Asana onto the map's GOGET data.
+"""Overlay the GOGET bulk uploads waiting to be loaded onto the map's GOGET data.
 
-Researchers hand GOGET updates to the data team as CSV bulk-upload requests in
-the Asana "Data team inbox" (one task per region, files on subtasks). Until the
-data team processes a request its contents aren't in the GEM database, yet they
-are the freshest GOGET data there is: outlines, locations, production, operators,
-status, deletions. scripts/asana_goget_bulk_uploads.py downloads the files of
-every *open* request into a cache directory; this module reads that cache and
-lets the two GOGET builders apply the files on top of what the database and the
-data team's export say.
+Since December 2026 the GOGET researchers post bulk uploads in two places: one
+Asana task per upload week on the data team's Kanban board (a subtask per file)
+and a Google Drive folder holding the same files. Until the data team loads an
+upload week its contents aren't in the GEM database, yet they are the freshest
+GOGET data there is: outlines, locations, production, operators, status,
+deletions. scripts/asana_goget_bulk_uploads.py downloads the Asana files into
+`_asana_cache/`, scripts/drive_goget_bulk_uploads.py the Drive files into
+`_drive_cache/` (local only), and data/goget_bulk_static/ holds files copied in
+by hand; this module reads all three and lets the two GOGET builders apply the
+files on top of what the database says. A file name found in more than one
+place is read once, preferring Asana, then Drive.
 
-The requests belong to the data team and are never modified (let alone
-completed) by anything here — this is read-only, and the Asana script only
-ever issues GET requests.
+The tasks and files belong to the data team and the researchers and are never
+modified by anything here: this is read-only, and the download scripts only
+ever read.
 
 What is applied, keyed on the GEM unit id (L1000…):
 
@@ -38,9 +41,9 @@ Other IDs, "record of full updates" and the Make_wiki/Keep flags don't show on
 the map and are ignored. When the same unit appears in several files the newest
 file (by attachment date) wins.
 
-Cache location: `_asana_cache/` beside `trackers/` (gitignored), or
-$GOGET_BULK_CACHE. No cache means no overlay — the builders then behave as
-before and say so.
+Cache locations: `_asana_cache/` (or $GOGET_BULK_CACHE) and `_drive_cache/`
+beside `trackers/`, both gitignored. No files anywhere means no overlay; the
+builders then behave as before and say so.
 """
 
 from __future__ import annotations
@@ -58,9 +61,18 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CACHE_DIR = REPO_ROOT / '_asana_cache'
 CACHE_ENV_VAR = 'GOGET_BULK_CACHE'
 MANIFEST_NAME = 'manifest.json'
-# Bulk files Asana links as Google Sheets rather than attaching as CSVs: CI has no
-# Google login, so these are exported by hand into the repo (same manifest format)
+DRIVE_CACHE_DIR = REPO_ROOT / '_drive_cache'
+# Bulk files CI can't fetch (Google Sheets, or files in the Drive folder but not
+# on Asana): CI has no Google login, so these are copied into the repo by hand
+# (same manifest format)
 STATIC_DIR = REPO_ROOT / 'data' / 'goget_bulk_static'
+
+
+
+def same_file_key(name):
+    """File name as compared across Asana, Drive and the static folder."""
+    return re.sub(r'\s+', ' ', (name or '').strip().lower())
+
 
 csv.field_size_limit(sys.maxsize)  # WKT cells run to hundreds of KB
 
@@ -349,6 +361,7 @@ class BulkOverlay:
         self.cache_dir = Path(cache_dir)
         self.files = []            # manifest entries that were parsed, with 'kind'
         self.ignored = []          # manifest entries with no map-relevant content
+        self.duplicates = []       # the same file seen again in a later source
         self.wkt = {}              # id -> (stamp, wkt, datasource)
         self.latlon = {}           # id -> (stamp, lat, lon, accuracy, subnational)
         self.operator = {}         # id -> (stamp, [entity ids])
@@ -365,11 +378,18 @@ class BulkOverlay:
     def load(cls, cache_dir=None):
         cache_dir = Path(cache_dir or os.environ.get(CACHE_ENV_VAR) or DEFAULT_CACHE_DIR)
         overlay = cls(cache_dir)
-        entries = []
-        for base in (cache_dir, STATIC_DIR):
+        entries, seen = [], set()
+        for base in (cache_dir, DRIVE_CACHE_DIR, STATIC_DIR):
             manifest = base / MANIFEST_NAME
-            if manifest.is_file():
-                entries += [(base, e) for e in json.loads(manifest.read_text())]
+            if not manifest.is_file():
+                continue
+            for entry in json.loads(manifest.read_text()):
+                key = same_file_key(entry['name'])
+                if key in seen:
+                    overlay.duplicates.append({**entry, 'source_dir': base.name})
+                    continue
+                seen.add(key)
+                entries.append((base, {**entry, 'source_dir': base.name}))
         entries.sort(key=lambda be: be[1]['created_at'])  # oldest first: later files override
         for base, entry in entries:
             path = base / entry['path']
@@ -647,12 +667,14 @@ class BulkOverlay:
 
     def describe(self):
         if self.empty and not self.ignored:
-            return [f'no bulk uploads in {self.cache_dir} — run scripts/asana_goget_bulk_uploads.py first']
-        lines = [f'bulk uploads from Asana ({self.cache_dir.name}): {len(self.files)} usable files, {len(self.ignored)} ignored']
+            return [f'no bulk uploads in {self.cache_dir}, {DRIVE_CACHE_DIR.name} or {STATIC_DIR.name}: '
+                    'run scripts/asana_goget_bulk_uploads.py (and scripts/drive_goget_bulk_uploads.py) first']
+        lines = [f'bulk uploads: {len(self.files)} usable files, {len(self.ignored)} ignored, '
+                 f'{len(self.duplicates)} duplicates skipped']
         for entry in self.files:
-            lines.append(f"  {entry['created_at'][:10]}  {entry['kind']:<10} {entry['rows']:>5} rows  {entry.get('parent_name') or entry.get('task_name')} / {entry['name']}")
+            lines.append(f"  {entry['created_at'][:10]}  {entry['kind']:<10} {entry['rows']:>5} rows  [{entry['source_dir']}] {entry.get('parent_name') or entry.get('task_name')} / {entry['name']}")
         for entry in self.ignored:
-            lines.append(f"  {entry['created_at'][:10]}  {'(ignored)':<10} {entry['rows']:>5} rows  {entry.get('parent_name') or entry.get('task_name')} / {entry['name']}")
+            lines.append(f"  {entry['created_at'][:10]}  {'(ignored)':<10} {entry['rows']:>5} rows  [{entry['source_dir']}] {entry.get('parent_name') or entry.get('task_name')} / {entry['name']}")
         lines.append(
             f'  units with: outlines {len(self.wkt)}, locations {len(self.latlon)}, operators {len(self.operator)}, '
             f'status {len(self.status)}, production {len(self.production)}, deletions {len(self.deleted)}; '
