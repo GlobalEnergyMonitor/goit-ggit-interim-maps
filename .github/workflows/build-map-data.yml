@@ -3,17 +3,16 @@ name: build map data
 # Rebuilds every committed map data file from the GEM database on each run —
 # GOGET outlines and centroids under trackers/ggit-goget/, GOGPT units and GGIT
 # LNG terminals under trackers/ggit-goget-gogpt/ — with the open GOGET
-# bulk-upload week's Asana files overlaid on the GOGET files (see README, "The
-# GOGET bulk uploads waiting to be loaded"), and commits whatever changed. The
+# bulk-upload week's files committed in data/goget_bulk_asana/ overlaid on the
+# GOGET files (see README, "The GOGET bulk uploads waiting to be loaded"), and
+# commits whatever changed. It never calls Asana: Asana is read only through
+# the Asana MCP server in a Claude session. The
 # combined maps load those files from raw.githubusercontent.com at runtime, so
 # no Pages deploy is needed (a push made with GITHUB_TOKEN wouldn't trigger
 # one anyway). The GGIT pipelines themselves come from the goit-ggit-data-ops
 # workflow, not from here.
 #
-# Secrets: GEM_READONLY_DB_URL (read-only GEM project DB role) and
-# ASANA_ACCESS_TOKEN (an Asana personal access token that can see the data
-# team's Kanban board; used for GET requests only — the Asana tasks are never
-# touched). A revoked token fails the whole run with a 401.
+# Secret: GEM_READONLY_DB_URL (read-only GEM project DB role).
 #
 # Manual run: gh workflow run build-map-data.yml
 
@@ -50,12 +49,7 @@ jobs:
       - name: Install dependencies
         # SQLAlchemy 2.1 made psycopg (v3) the default postgresql driver, while
         # gem-db-ops lists psycopg2 — install both so either resolves
-        run: pip install sqlalchemy psycopg2-binary "psycopg[binary]" shapely requests
-
-      - name: Download the open GOGET bulk-upload week from Asana
-        env:
-          ASANA_ACCESS_TOKEN: ${{ secrets.ASANA_ACCESS_TOKEN }}
-        run: python3 scripts/asana_goget_bulk_uploads.py
+        run: pip install sqlalchemy psycopg2-binary "psycopg[binary]" shapely
 
       - name: Build GOGET outlines and centroids, GOGPT units, LNG terminals
         env:

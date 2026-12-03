@@ -30,9 +30,9 @@ npm-debug.log
 *.pbf
 *client_secret.json
 _dist/
-_asana_cache/
 _drive_cache/
-# bulk-upload Google Sheets exported by hand, read by the GOGET overlay in CI
+# GOGET bulk-upload files read by the overlay in CI (Asana files saved via the MCP server, hand-copied files)
+!data/goget_bulk_asana/**
 !data/goget_bulk_static/**
 
 

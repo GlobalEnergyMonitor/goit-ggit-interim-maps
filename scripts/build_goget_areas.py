@@ -45,9 +45,9 @@ asset on the map instead of two.
 
 The GOGET bulk uploads of the open upload week (Asana task and Drive folder)
 are overlaid on top of the database (newer outlines, operators, status,
-production, deletions; see scripts/goget_bulk_overlay.py): run
-scripts/asana_goget_bulk_uploads.py and scripts/drive_goget_bulk_uploads.py
-first to fill `_asana_cache/` and `_drive_cache/`. A field that only had a centroid but gets an
+production, deletions; see scripts/goget_bulk_overlay.py). The Asana files are
+committed in data/goget_bulk_asana/ (scripts/save_asana_bulk_files.py); run
+scripts/drive_goget_bulk_uploads.py first to fill `_drive_cache/` locally. A field that only had a centroid but gets an
 outline from a bulk upload becomes an outline here, so the point builder drops
 its centroid like any other.
 """

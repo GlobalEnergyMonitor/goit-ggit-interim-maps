@@ -6,8 +6,9 @@ Asana task per upload week on the data team's Kanban board (a subtask per file)
 and a Google Drive folder holding the same files. Until the data team loads an
 upload week its contents aren't in the GEM database, yet they are the freshest
 GOGET data there is: outlines, locations, production, operators, status,
-deletions. scripts/asana_goget_bulk_uploads.py downloads the Asana files into
-`_asana_cache/`, scripts/drive_goget_bulk_uploads.py the Drive files into
+deletions. scripts/save_asana_bulk_files.py saves the Asana files (listed through
+the Asana MCP server) into data/goget_bulk_asana/, committed so CI reads them;
+scripts/drive_goget_bulk_uploads.py copies the Drive files into
 `_drive_cache/` (local only), and data/goget_bulk_static/ holds files copied in
 by hand; this module reads all three and lets the two GOGET builders apply the
 files on top of what the database says. A file name found in more than one
@@ -41,8 +42,8 @@ Other IDs, "record of full updates" and the Make_wiki/Keep flags don't show on
 the map and are ignored. When the same unit appears in several files the newest
 file (by attachment date) wins.
 
-Cache locations: `_asana_cache/` (or $GOGET_BULK_CACHE) and `_drive_cache/`
-beside `trackers/`, both gitignored. No files anywhere means no overlay; the
+Locations: data/goget_bulk_asana/ (or $GOGET_BULK_CACHE, committed) and
+`_drive_cache/` beside `trackers/` (gitignored). No files anywhere means no overlay; the
 builders then behave as before and say so.
 """
 
@@ -58,7 +59,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_CACHE_DIR = REPO_ROOT / '_asana_cache'
+# the upload week's Asana files, saved through the Asana MCP server and committed
+# (scripts/save_asana_bulk_files.py), so CI can overlay them without Asana access
+DEFAULT_CACHE_DIR = REPO_ROOT / 'data' / 'goget_bulk_asana'
 CACHE_ENV_VAR = 'GOGET_BULK_CACHE'
 MANIFEST_NAME = 'manifest.json'
 DRIVE_CACHE_DIR = REPO_ROOT / '_drive_cache'
@@ -668,7 +671,7 @@ class BulkOverlay:
     def describe(self):
         if self.empty and not self.ignored:
             return [f'no bulk uploads in {self.cache_dir}, {DRIVE_CACHE_DIR.name} or {STATIC_DIR.name}: '
-                    'run scripts/asana_goget_bulk_uploads.py (and scripts/drive_goget_bulk_uploads.py) first']
+                    'save the Asana files with scripts/save_asana_bulk_files.py (and run scripts/drive_goget_bulk_uploads.py) first']
         lines = [f'bulk uploads: {len(self.files)} usable files, {len(self.ignored)} ignored, '
                  f'{len(self.duplicates)} duplicates skipped']
         for entry in self.files:

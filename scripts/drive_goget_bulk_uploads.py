@@ -2,17 +2,17 @@
 """Download the GOGET bulk-upload CSVs from the upload week's Google Drive folder.
 
 The GOGET researchers put each bulk-upload file both on a subtask of the
-upload-week Asana task (scripts/asana_goget_bulk_uploads.py) and in a Drive
+upload-week Asana task (saved by scripts/save_asana_bulk_files.py) and in a Drive
 folder. The two should hold the same files. This script copies the folder's
 CSVs (subfolders included; native Google Sheets are exported as CSV) into
-`_drive_cache/`, in the same manifest format as `_asana_cache/`, and the
+`_drive_cache/`, in the same manifest format as data/goget_bulk_asana/, and the
 overlay (scripts/goget_bulk_overlay.py) reads both. A file present in both
 places is read once, from Asana. Any file found in only one of the two places
 is listed at the end, so it can be raised with the GOGET team.
 
 Local only: it reads Drive through the `gws` CLI with the read-only work
 account config (~/.config/gws-gem). CI has no Google login, so the daily build
-sees Asana only. A file that is in Drive but missing from Asana reaches the
+sees only the committed Asana files. A file that is in Drive but missing from Asana reaches the
 live map only if it is copied into data/goget_bulk_static/ (see README).
 
     python3 scripts/drive_goget_bulk_uploads.py              # -> _drive_cache/
@@ -135,7 +135,7 @@ def main():
     # drifters: a file in only one of the two places
     asana_manifest = DEFAULT_CACHE_DIR / MANIFEST_NAME
     if not asana_manifest.is_file():
-        print(f'no {asana_manifest} to compare with; run scripts/asana_goget_bulk_uploads.py too')
+        print(f'no {asana_manifest} to compare with; save the Asana files first')
         return
     asana_names = {same_file_key(e['name']): e for e in json.loads(asana_manifest.read_text())}
     drive_names = {same_file_key(e['name']): e for e in entries}
