@@ -30,9 +30,9 @@ npm-debug.log
 *.pbf
 *client_secret.json
 _dist/
-_drive_cache/
 # GOGET bulk-upload files read by the overlay in CI (Asana files saved via the MCP server, hand-copied files)
 !data/goget_bulk_asana/**
+!data/goget_bulk_drive/**
 !data/goget_bulk_static/**
 
 

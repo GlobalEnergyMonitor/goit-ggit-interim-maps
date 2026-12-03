@@ -1,24 +1,25 @@
 #!/usr/bin/env python3
-"""Download the GOGET bulk-upload CSVs from the upload week's Google Drive folder.
+"""Check the upload week's Google Drive folder against Asana; save Drive-only files.
 
 The GOGET researchers put each bulk-upload file both on a subtask of the
-upload-week Asana task (saved by scripts/save_asana_bulk_files.py) and in a Drive
-folder. The two should hold the same files. This script copies the folder's
-CSVs (subfolders included; native Google Sheets are exported as CSV) into
-`_drive_cache/`, in the same manifest format as data/goget_bulk_asana/, and the
-overlay (scripts/goget_bulk_overlay.py) reads both. A file present in both
-places is read once, from Asana. Any file found in only one of the two places
-is listed at the end, so it can be raised with the GOGET team.
+upload-week Asana task (saved into data/goget_bulk_asana/ by
+scripts/save_asana_bulk_files.py) and in a Drive folder. The two should hold
+the same files. This script lists the folder (subfolders included), compares
+file names with data/goget_bulk_asana/manifest.json, and prints every file
+found in only one of the two places, so it can be raised with the GOGET team.
+Files that are in Drive but not on Asana are downloaded (native Google Sheets
+exported as CSV) into data/goget_bulk_drive/, which is committed like the Asana
+files, so the daily build overlays them too. Files no longer Drive-only are
+removed from there.
 
-Local only: it reads Drive through the `gws` CLI with the read-only work
-account config (~/.config/gws-gem). CI has no Google login, so the daily build
-sees only the committed Asana files. A file that is in Drive but missing from Asana reaches the
-live map only if it is copied into data/goget_bulk_static/ (see README).
+Run it after saving the Asana files. It reads Drive through the `gws` CLI with
+the read-only work account config (~/.config/gws-gem); CI has no Google login,
+which is why the files are committed.
 
-    python3 scripts/drive_goget_bulk_uploads.py              # -> _drive_cache/
+    python3 scripts/drive_goget_bulk_uploads.py
     python3 scripts/drive_goget_bulk_uploads.py --folder <id>
 
-Read-only: it lists and downloads, nothing else.
+Read-only toward Drive: it lists and downloads, nothing else.
 """
 
 from __future__ import annotations
@@ -89,27 +90,35 @@ def download(item, target):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
-    parser.add_argument('--cache-dir', type=Path, default=DRIVE_CACHE_DIR)
+    parser.add_argument('--out-dir', type=Path, default=DRIVE_CACHE_DIR)
     parser.add_argument('--folder', action='append', dest='folders', metavar='ID',
                         help='Drive folder id (repeatable); default: UPLOAD_WEEK_FOLDERS')
     args = parser.parse_args()
 
-    files_dir = args.cache_dir / 'files'
+    asana_manifest = DEFAULT_CACHE_DIR / MANIFEST_NAME
+    if not asana_manifest.is_file():
+        sys.exit(f'no {asana_manifest}: save the Asana files first (scripts/save_asana_bulk_files.py)')
+    asana = {same_file_key(e['name']): e for e in json.loads(asana_manifest.read_text())}
+
+    files_dir = args.out_dir / 'files'
     files_dir.mkdir(parents=True, exist_ok=True)
-    entries, skipped = [], []
+    listed, entries, skipped = {}, [], []
     for folder_id in args.folders or UPLOAD_WEEK_FOLDERS:
         for item in list_folder(folder_id):
             is_csv = item['name'].lower().endswith('.csv') or item['mimeType'] in ('text/csv', SHEET_MIME)
             if not is_csv:
                 skipped.append(f"{item['folder']}{item['name']}")
                 continue
-            # a changed file keeps its id, so key the cached copy on id + modified time
+            name = item['name'] if item['name'].lower().endswith('.csv') else f"{item['name']}.csv"
+            listed[same_file_key(name)] = name
+            if same_file_key(name) in asana:
+                continue
+            # a changed file keeps its id, so key the saved copy on id + modified time
             stamp = item['modifiedTime'].replace(':', '').replace('-', '')[:15]
             path = f"files/{item['id']}_{stamp}.csv"
-            target = args.cache_dir / path
+            target = args.out_dir / path
             if not (target.is_file() and target.stat().st_size > 0):
                 download(item, target)
-            name = item['name'] if item['name'].lower().endswith('.csv') else f"{item['name']}.csv"
             entries.append({
                 'gid': item['id'],
                 'name': name,
@@ -120,34 +129,22 @@ def main():
                 'source': f"https://drive.google.com/file/d/{item['id']}/view",
             })
 
-    keep = {args.cache_dir / e['path'] for e in entries}
+    keep = {args.out_dir / e['path'] for e in entries}
     for stale in files_dir.glob('*.csv'):
         if stale not in keep:
             stale.unlink()
-    (args.cache_dir / MANIFEST_NAME).write_text(json.dumps(entries, indent=1))
+    (args.out_dir / MANIFEST_NAME).write_text(json.dumps(entries, indent=1) + '\n')
 
-    print(f'{len(entries)} csv files from Drive -> {args.cache_dir}')
-    for entry in entries:
-        print(f"  {entry['created_at'][:10]}  {entry['task_name']} / {entry['name']}")
+    print(f'{len(listed)} csv files in Drive, {len(asana)} saved from Asana')
     if skipped:
         print('not csv, ignored: ' + ', '.join(skipped))
-
-    # drifters: a file in only one of the two places
-    asana_manifest = DEFAULT_CACHE_DIR / MANIFEST_NAME
-    if not asana_manifest.is_file():
-        print(f'no {asana_manifest} to compare with; save the Asana files first')
-        return
-    asana_names = {same_file_key(e['name']): e for e in json.loads(asana_manifest.read_text())}
-    drive_names = {same_file_key(e['name']): e for e in entries}
-    only_drive = sorted(drive_names.keys() - asana_names.keys())
-    only_asana = sorted(asana_names.keys() - drive_names.keys())
-    if not only_drive and not only_asana:
+    only_asana = sorted(asana.keys() - listed.keys())
+    if not entries and not only_asana:
         print('Drive and Asana hold the same files')
-    for key in only_drive:
-        print(f"in Drive only, not on Asana: {drive_names[key]['name']}")
+    for entry in entries:
+        print(f"in Drive only, not on Asana (saved to {args.out_dir.name}): {entry['name']}")
     for key in only_asana:
-        entry = asana_names[key]
-        print(f"on Asana only, not in Drive: {entry['task_name']} / {entry['name']}")
+        print(f"on Asana only, not in Drive: {asana[key]['task_name']} / {asana[key]['name']}")
 
 
 if __name__ == '__main__':

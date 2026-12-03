@@ -8,15 +8,15 @@ upload week its contents aren't in the GEM database, yet they are the freshest
 GOGET data there is: outlines, locations, production, operators, status,
 deletions. scripts/save_asana_bulk_files.py saves the Asana files (listed through
 the Asana MCP server) into data/goget_bulk_asana/, committed so CI reads them;
-scripts/drive_goget_bulk_uploads.py copies the Drive files into
-`_drive_cache/` (local only), and data/goget_bulk_static/ holds files copied in
+scripts/drive_goget_bulk_uploads.py saves Drive files missing from Asana into
+data/goget_bulk_drive/ (also committed), and data/goget_bulk_static/ holds files copied in
 by hand; this module reads all three and lets the two GOGET builders apply the
 files on top of what the database says. A file name found in more than one
 place is read once, preferring Asana, then Drive.
 
 The tasks and files belong to the data team and the researchers and are never
-modified by anything here: this is read-only, and the download scripts only
-ever read.
+modified by anything here: Asana is read through the Asana MCP server and Drive
+through the read-only gws-gem config.
 
 What is applied, keyed on the GEM unit id (L1000…):
 
@@ -42,8 +42,8 @@ Other IDs, "record of full updates" and the Make_wiki/Keep flags don't show on
 the map and are ignored. When the same unit appears in several files the newest
 file (by attachment date) wins.
 
-Locations: data/goget_bulk_asana/ (or $GOGET_BULK_CACHE, committed) and
-`_drive_cache/` beside `trackers/` (gitignored). No files anywhere means no overlay; the
+Locations, all committed so CI reads them: data/goget_bulk_asana/ (or
+$GOGET_BULK_CACHE), data/goget_bulk_drive/, data/goget_bulk_static/. No files anywhere means no overlay; the
 builders then behave as before and say so.
 """
 
@@ -64,7 +64,8 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CACHE_DIR = REPO_ROOT / 'data' / 'goget_bulk_asana'
 CACHE_ENV_VAR = 'GOGET_BULK_CACHE'
 MANIFEST_NAME = 'manifest.json'
-DRIVE_CACHE_DIR = REPO_ROOT / '_drive_cache'
+# Drive-folder files missing from Asana, committed (scripts/drive_goget_bulk_uploads.py)
+DRIVE_CACHE_DIR = REPO_ROOT / 'data' / 'goget_bulk_drive'
 # Bulk files CI can't fetch (Google Sheets, or files in the Drive folder but not
 # on Asana): CI has no Google login, so these are copied into the repo by hand
 # (same manifest format)

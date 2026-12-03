@@ -24,9 +24,9 @@ Needs GEM_READONLY_DB_URL in the environment (read-only Postgres role):
 The GOGET bulk uploads of the open upload week (Asana task and Drive folder)
 are overlaid on the database (moved locations, operators, status, production,
 deletions, plus brand-new assets that have no GEM id yet); see
-scripts/goget_bulk_overlay.py. The Asana files are committed in
-data/goget_bulk_asana/; run scripts/drive_goget_bulk_uploads.py first to fill
-`_drive_cache/` locally.
+scripts/goget_bulk_overlay.py. The files are committed in data/goget_bulk_asana/
+and data/goget_bulk_drive/ (see README, "The GOGET bulk uploads waiting to be
+loaded").
 
 Commit and push the regenerated goget_map_latest.geojson; the ggit-goget map
 loads it from this repo's raw.githubusercontent.com URL.
