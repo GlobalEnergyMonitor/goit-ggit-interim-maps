@@ -208,7 +208,7 @@ def classify(header):
     """File type from the CSV header; None for files the map can't use."""
     cols = {_norm(c) for c in header}
     has_id = any(c in cols for c in ID_COLUMNS)
-    if 'Project outline (WKT)' in cols or 'WKT' in cols:
+    if 'Project outline (WKT)' in cols or 'WKT' in cols or 'WKT geometry' in cols:
         return 'wkt'
     if 'Latitude' in cols and 'Longitude' in cols:
         return 'latlon' if has_id else 'new_asset'
@@ -424,7 +424,7 @@ class BulkOverlay:
     def _take_wkt(self, stamp, rows, entry):
         for row in rows:
             uid = unit_id(row)
-            wkt = _norm(row.get('Project outline (WKT)') or row.get('WKT'))
+            wkt = _norm(row.get('Project outline (WKT)') or row.get('WKT') or row.get('WKT geometry'))
             if uid and wkt:
                 self._put(self.wkt, uid, stamp, (wkt, _norm(row.get('WKT datasource'))))
 
