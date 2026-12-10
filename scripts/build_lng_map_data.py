@@ -91,14 +91,18 @@ ops as (
     join company c on c.id = o.company_id and c.deleted is not true
     group by o.plant_id
 ),
+-- Since the 2026-09-01 status migration a unit's actual status history is in
+-- milestone_timeline (planned events are in scheduled_events_timeline, which the
+-- map doesn't need); the legacy status_timeline is no longer kept up.
 tl as (
-    select st.unit_id,
+    select mt.unit_id,
            json_agg(json_build_object(
-               'status', st.status, 'substatus', st.substatus,
-               'ord', st."order", 'year', st.year
-           ) order by st."order") as timeline
-    from status_timeline st
-    group by st.unit_id
+               'status', mt.status, 'substatus', mt.substatus,
+               'ord', mt."order", 'year', mt."eventYear",
+               'current', mt."makeCurrent"
+           ) order by mt."order", mt.id) as timeline
+    from milestone_timeline mt
+    group by mt.unit_id
 )
 select 'T' || p.id            as terminal_id,
        'G' || pu.id           as unit_id,
@@ -135,22 +139,19 @@ NO_STATUS = 'not found'
 
 
 def current_status(timeline):
-    """Current lifecycle status from the timeline.
+    """Current lifecycle status from the milestone timeline.
 
-    Same rule the website's export uses: the highest-`order` entry, skipping
-    planned future events (a scheduled start-up) and FID, which is a milestone
-    rather than a status.
+    The website's rule (GEM-project-db `timeline_status.current_row`, ported in
+    gem-db-ops as `_tl_current_row`): the row marked makeCurrent, else the last
+    row, never FID, which is a milestone rather than a status.
     """
-    if not timeline:
+    ordered = sorted((t for t in timeline or []
+                      if (t.get('status') or '').strip() and (t.get('status') or '').strip().lower() != 'fid'),
+                     key=lambda t: t.get('ord') or 0)
+    if not ordered:
         return NO_STATUS
-    def is_current(entry):
-        return ((entry.get('substatus') or '').lower() != 'planned'
-                and (entry.get('status') or '').lower() != 'fid')
-    ordered = sorted(timeline, key=lambda t: (t.get('ord') is None, t.get('ord')))
-    candidates = [t for t in ordered if is_current(t)]
-    if not candidates:
-        candidates = [t for t in ordered if (t.get('status') or '').lower() != 'fid'] or ordered
-    return (candidates[-1].get('status') or '').strip() or NO_STATUS
+    marked = [t for t in ordered if t.get('current')]
+    return ((marked[0] if marked else ordered[-1]).get('status') or '').strip() or NO_STATUS
 
 
 def first_year(timeline, status):

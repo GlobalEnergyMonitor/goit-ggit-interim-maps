@@ -75,8 +75,7 @@ files under `trackers/ggit-goget/`. **The goget map** (`trackers/goget/`) shows 
   for these: it's fresher than the release sheet, and outlines longer than
   32,767 characters (Tupi, Cerro Dragon, most Dutch offshore fields) are
   truncated to unparseable WKT by Google Sheets' per-cell limit. Status comes
-  from `status_timeline` (a timeline, not a scalar — `status_id` is null for
-  every GOGET project), read the website's way (see below).
+  from `milestone_timeline`, read the website's way: the row marked `makeCurrent`, else the last one (see below). The legacy `status_timeline` table stopped being kept up after the 2026-09 status migration, and reading it left every field "not found" from mid-November to 2026-12-10.
 - `goget_map_latest.geojson` — centroid points for the fields that have no outline, read from the same database by `scripts/build_goget_map_data.py`, with the open bulk uploads' locations, deletions and new assets applied. Like the data team's export it replaced in October 2026, it includes only the projects flagged `goget_project.makeWIKI` (the export's own inclusion rule: every id in it carried the flag); the outline builder shows every traced outline regardless, which its `MAKE_WIKI_ONLY` constant can flip.
 
 **Each field appears exactly once**, as an outline or a centroid, never both — the point builder drops the centroids of the fields the outline builder wrote. Keeping both would double-count them in the legend and the "total assets" line, because the shell groups features by link field *plus* coordinates and a polygon's coordinates never match its centroid's. So the two scripts must run **in that order**:

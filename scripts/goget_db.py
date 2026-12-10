@@ -92,14 +92,17 @@ geo as (
     from project_geospatial pg
     order by pg.project_id, pg.id
 ),
+-- the milestone timeline the website and the export read since the 2026-09
+-- status migration; the legacy status_timeline is no longer kept up
 tl as (
     select u.plant_id,
            json_agg(json_build_object(
-               'status', st.status, 'substatus', st.substatus,
-               'ord', st."order", 'year', st.year
-           ) order by st."order") as timeline
+               'status', mt.status, 'substatus', mt.substatus,
+               'ord', mt."order", 'year', mt."eventYear",
+               'current', mt."makeCurrent"
+           ) order by mt."order", mt.id) as timeline
     from powerplant_unit u
-    join status_timeline st on st.unit_id = u.id
+    join milestone_timeline mt on mt.unit_id = u.id
     group by u.plant_id
 )
 select 'L' || p.id          as project_id,

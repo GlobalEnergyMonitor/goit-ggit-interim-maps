@@ -158,9 +158,11 @@ def timeline_props(timeline):
     sys.path.insert(0, str(gem_db.db_ops_repo()))
     from gem_all_fields import _derive_goget_status, _fmt_year
 
+    # rows shaped like milestone_timeline's, which is what the helper reads
     derived = _derive_goget_status([
         {'order': t.get('ord') or 0, 'status': (t.get('status') or '').strip(),
-         'substatus': (t.get('substatus') or '').strip(), 'year': t.get('year')}
+         'substatus': (t.get('substatus') or '').strip(), 'eventYear': t.get('year'),
+         'makeCurrent': bool(t.get('current')), 'statusDatasource': []}
         for t in timeline or []
     ])
     return {
@@ -176,8 +178,11 @@ def merge_timeline(db_timeline, bulk_entries):
 
     Bulk entries are appended after the database ones (they're the newer
     research), skipping any that duplicate an existing status/substatus/year.
+    When any is added, the database's makeCurrent mark is dropped so the newest
+    entry is read as the current status, as the newer research should be.
     """
-    merged = list(db_timeline or [])
+    merged = [dict(t) for t in db_timeline or []]
+    db_len = len(merged)
     seen = {((t.get('status') or '').strip(), (t.get('substatus') or '').strip(), t.get('year'))
             for t in merged}
     next_ord = max((t.get('ord') or 0 for t in merged), default=0) + 1
@@ -189,6 +194,9 @@ def merge_timeline(db_timeline, bulk_entries):
         merged.append({'status': entry['status'], 'substatus': entry['substatus'],
                        'ord': next_ord, 'year': entry['year']})
         next_ord += 1
+    if len(merged) > db_len:
+        for t in merged:
+            t['current'] = False
     return merged
 
 
@@ -562,12 +570,13 @@ class BulkOverlay:
             """
             select 'L' || p.id,
                    json_agg(json_build_object(
-                       'status', st.status, 'substatus', st.substatus,
-                       'ord', st."order", 'year', st.year
-                   ) order by st."order")
+                       'status', mt.status, 'substatus', mt.substatus,
+                       'ord', mt."order", 'year', mt."eventYear",
+                       'current', mt."makeCurrent"
+                   ) order by mt."order", mt.id)
             from plant p
             join powerplant_unit u on u.plant_id = p.id
-            join status_timeline st on st.unit_id = u.id
+            join milestone_timeline mt on mt.unit_id = u.id
             where p.id = any(:ids)
             group by 1
             """,
