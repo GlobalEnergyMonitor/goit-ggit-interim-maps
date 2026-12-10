@@ -1,0 +1,31 @@
+{
+  "name": "oil-and-gas-maps",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fonts": "node scripts/fonts.mjs",
+    "predev": "node scripts/fonts.mjs",
+    "prebuild": "node scripts/fonts.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "prep": "node scripts/prep.mjs",
+    "preview:local": "VITE_LOCAL_DATA=1 vite build --outDir dist-local && vite preview --outDir dist-local",
+    "stage": "node scripts/stage.mjs",
+    "data": "node scripts/prep-all.mjs"
+  },
+  "dependencies": {
+    "facetful": "0.7.1",
+    "facetful-grid": "0.1.0",
+    "mapbox-gl": "3.34.2"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "7.3.1",
+    "@types/node": "26.6.6",
+    "svelte": "5.57.3",
+    "svelte-check": "4.7.8",
+    "typescript": "6.0.3",
+    "vite": "8.3.5"
+  }
+}

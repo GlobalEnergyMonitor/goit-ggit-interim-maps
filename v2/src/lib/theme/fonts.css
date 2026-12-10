@@ -1,0 +1,3 @@
+/* General Sans, variable weight (ITF Free Font License). The file comes from `npm run fonts`, not git.
+   The range stops at 600 (the file goes to 700) so that bold text draws at semibold, as it did with the static files. */
+@font-face { font-family: 'General Sans'; src: url('./fonts/GeneralSans-Variable.woff2') format('woff2'); font-weight: 200 600; font-style: normal; font-display: swap; }

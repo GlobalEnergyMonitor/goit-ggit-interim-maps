@@ -1,8 +1,16 @@
 name: Deploy GitHub Pages
 
+# Two sets of maps go out in one site:
+#   trackers/  the interim-maps shell, which reads its data in the browser at page load
+#   v2/        the gem-maps port (v2/README.md), which bakes its data in at build time
+# Because v2 bakes data in, this also runs every hour and rebuilds when a source file has changed
+# since the live site was built; an hourly run with nothing new stops before the build.
+
 on:
   push:
     branches: ["main"]
+  schedule:
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -17,6 +25,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.plan.outputs.deploy }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -24,17 +34,58 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "24"
 
-      - name: Build Pages output
+      - name: Has the v2 data changed? (hourly runs)
+        id: stale
+        if: github.event_name == 'schedule'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node v2/scripts/stale.mjs https://globalenergymonitor.github.io/oil-and-gas-maps/v2/ >> "$GITHUB_OUTPUT"
+
+      - name: Decide whether to build
+        id: plan
+        run: echo "deploy=${{ github.event_name != 'schedule' || steps.stale.outputs.stale == 'true' }}" >> "$GITHUB_OUTPUT"
+
+      - name: Build Pages output (trackers/)
+        if: steps.plan.outputs.deploy == 'true'
         run: node scripts/build-pages.mjs
 
+      # A v2 failure must never keep the trackers/ maps from deploying: these steps may fail, and the
+      # step after them decides what that means.
+      - name: Build v2 maps
+        id: v2
+        if: steps.plan.outputs.deploy == 'true'
+        continue-on-error: true
+        working-directory: v2
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          npm ci
+          npm run check
+          npm run data
+          npm run stage
+          npm run build
+          cp -R dist ../_dist/v2
+
+      - name: v2 did not build
+        if: steps.plan.outputs.deploy == 'true' && steps.v2.outcome == 'failure'
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            echo "::error::v2 maps failed to build on a data refresh; leaving the live site as it is"
+            exit 1
+          fi
+          rm -rf _dist/v2
+          echo "::warning::v2 maps failed to build; deploying the trackers/ maps without them (the /v2/ pages will 404 until a build succeeds)"
+
       - name: Upload artifact
+        if: steps.plan.outputs.deploy == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: "_dist"
 
   deploy:
+    if: needs.build.outputs.deploy == 'true'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

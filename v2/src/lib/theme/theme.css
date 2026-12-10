@@ -1,0 +1,31 @@
+@import './fonts.css';
+
+/* Shared theme. Core palette from the draft GEM colour guide (Observable 76aaf1373f5dfdab). */
+:root {
+  --gem-navy: #004a63;
+  --gem-teal: #016b83;
+  --gem-orange: #fe4f2d;
+  --gem-midnight: #002430;
+  --gem-mint: #9df7e5;
+  --gem-warm-white: #f2f2eb;
+  --gem-white: #ffffff;
+  --gem-grey: #becccf;
+  --gem-mid-grey: #6e8c91;
+
+  --text: var(--gem-midnight); /* plain text; teal (--interactive) is kept for what can be clicked */
+  --text-muted: #4a6469; /* darker than --gem-mid-grey (3.2:1) so small text passes AA (5.6:1 on warm white) */
+  --interactive: var(--gem-teal);
+  --highlight: var(--gem-orange);
+  --panel-bg: var(--gem-white); /* the guide leans to white ("Probably white, possibly warm-white") */
+  --border: #d9dcd2;
+  --shadow: 0 1px 4px rgb(0 36 48 / 0.25);
+
+  --font: 'General Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font-family: var(--font); color: var(--text); background: var(--gem-white); font-size: 14px; line-height: 1.4; }
+#app { height: 100%; }
+button { font-family: inherit; }
+a { color: var(--interactive); }

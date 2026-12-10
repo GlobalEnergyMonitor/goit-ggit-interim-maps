@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-local/
+# built data: `npm run data` writes data/, `npm run stage` gzips it into public/data/ for a deploy
+/data/
+/public/data/
+# General Sans comes from Fontshare at build time; its license doesn't allow putting it in a public repo
+src/lib/theme/fonts/

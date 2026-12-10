@@ -8,6 +8,11 @@ Snapshot of the map app shell from
 [interim-maps](https://github.com/GlobalEnergyMonitor/interim-maps)
 (July 2026), trimmed to the two pipeline trackers.
 
+## Two sets of maps
+
+- **`trackers/`** is the original: the interim-maps app shell, which reads its data in the browser when the page loads. Everything below this section describes it.
+- **`v2/`** is the same pipeline maps rebuilt on David Raznick's gem-maps engine so they load fast, with the interim maps' features added to it. See [`v2/README.md`](v2/README.md). Both run side by side for now, and v2 is meant to replace `trackers/` once the GOGET and combined maps have moved over.
+
 ## Live maps
 
 Deployed to GitHub Pages on every push to `main`:
@@ -212,7 +217,8 @@ locally, so a regenerated geojson only shows up after it's pushed.
 - `trackers/<name>/config.js` — per-map config; overrides site-config
 - `scripts/build-pages.mjs` — assembles `_dist/` for Pages; auto-includes any
   `trackers/*/config.js` folder, so adding a new map is just a new folder
-- `.github/workflows/pages.yml` — deploys `_dist/` to Pages on push to `main`
+- `.github/workflows/pages.yml` — deploys `_dist/` to Pages on push to `main`, with the v2 maps built into `_dist/v2/`; also runs hourly and redeploys when a v2 source file has changed
+- `v2/` — the gem-maps port ([`v2/README.md`](v2/README.md))
 - `.github/workflows/build-map-data.yml` — daily rebuild of the GOGET, GOGPT and LNG files from the database (plus the open Asana bulk uploads for GOGET)
 - `data/goget_bulk_asana/` — the upload week's Asana bulk files, saved through the Asana MCP server (committed)
 - `data/goget_bulk_drive/` — bulk files in the Drive folder but not on Asana (committed)
