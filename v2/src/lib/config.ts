@@ -4,7 +4,7 @@
 export interface PrepConfig {
   /** CSV or GeoJSON (by extension) published upstream; `npm run prep` reads this unless given --source.
    *  GeoJSON features' properties are the columns; lon/lat fall back to the point geometry. */
-  source: string;
+  source: string | string[];
   lon: string;
   lat: string;
   capacity: string;
@@ -29,7 +29,7 @@ export interface PrepConfig {
   };
   /** extra columns computed per row from the source columns (e.g. a facet grouping a messy field);
    *  list them in `core` to facet on them */
-  derive?: Record<string, (get: (column: string) => string) => string>;
+  derive?: Record<string, (get: (column: string, optional?: boolean) => string) => string>;
   /** GeoJSON lines (e.g. pipeline segments) are units drawn as lines (data.lines), simplified with this
    *  tolerance in degrees (1e-4 is about 10 m) */
   lines?: {
@@ -39,6 +39,9 @@ export interface PrepConfig {
     /** also write a light copy (data.linesPreview) the map draws first, while the full lines load */
     preview?: { simplify: number; decimals?: number };
   };
+  /** GeoJSON polygons are units in their own right, drawn as filled areas (data.areas), not outlines of a
+   *  unit that also has a point: e.g. an extraction area shown as its outline when it has one, else as a point */
+  areas?: boolean;
   /** keep an exact copy of the GeoJSON source beside the data (data.source) and each unit's position in
    *  it (core column `src`), for the download buttons */
   keepSource?: boolean;
@@ -69,6 +72,8 @@ export interface DataFiles {
   regions?: string;
   /** line units' geometry (prep.lines) */
   lines?: string;
+  /** area units' geometry (prep.areas) */
+  areas?: string;
   /** a light copy of the lines, drawn until the full file arrives (prep.lines.preview) */
   linesPreview?: string;
   /** the exact source file (prep.keepSource), for downloads */
@@ -90,6 +95,23 @@ export interface FacetConfig {
   collapsed?: boolean;
   /** display text per value, where the raw value reads badly (e.g. 'N/A' -> 'N/A (grinding plants)') */
   labels?: Record<string, string>;
+  /** the facet is a section for one kind of unit: it lists and filters only the units whose `field` is
+   *  `value` and leaves the rest alone, and it has a switch that shows or hides them all. Several such
+   *  facets share one status column, one per tracker on a combined map. */
+  scope?: { field: string; value: string };
+  /** with scope: start switched off */
+  startOff?: boolean;
+  /** with scope: the marker these units are drawn with, shown beside the title */
+  shape?: 'circle' | 'square' | 'triangle' | 'line' | 'area';
+}
+
+/** units drawn as one-size markers of a shape rather than capacity-sized circles (trackers whose
+ *  capacities don't compare with the circles') */
+export interface ShapeConfig {
+  /** core column and value picking the units */
+  field: string;
+  value: string;
+  shape: 'square' | 'triangle';
 }
 
 export interface ColorConfig {
@@ -241,6 +263,10 @@ export interface MapConfig {
   /** the search box's "search in" choices: label -> search columns (keys of prep.search). Without it the
    *  box searches every search column. */
   searchIn?: Record<string, string[]>;
+  /** shaped one-size markers for some units */
+  shapes?: ShapeConfig[];
+  /** px half-size of shaped markers at zoom <= 1 and at zoom >= 10 (default 2 and 6) */
+  shapeRadius?: [number, number];
   /** px around a click or the pointer that counts as on a line (default 5) */
   hitArea?: number;
   /** a start-year chart in the panel (needs prep.startYear): capacity (or units with showCapacity false)

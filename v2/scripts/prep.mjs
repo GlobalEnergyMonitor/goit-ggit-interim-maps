@@ -39,25 +39,39 @@ const regions = JSON.parse(readFileSync(join(ROOT, 'src/lib/data/regions.json'),
 const regionOf = new Map(Object.entries(regions).flatMap(([r, cs]) => cs.map(c => [c, r])));
 
 // ---- read ----
-const src = srcArg ?? P.source;
-console.log(`reading ${src}`);
-const text = /^https?:/.test(src)
-  ? await (async () => { const r = await fetch(src); if (!r.ok) throw new Error(`${r.status} ${src}`); return r.text(); })()
-  : readFileSync(src, 'utf8');
-const isGeojson = /\.(geo)?json(\?|$)/i.test(src);
+// one source, or several GeoJSON files merged into one map (their features in the order listed)
+const srcs = [].concat(srcArg ?? P.source);
+const read = async src => {
+  console.log(`reading ${src}`);
+  if (!/^https?:/.test(src)) return readFileSync(src, 'utf8');
+  const r = await fetch(src);
+  if (!r.ok) throw new Error(`${r.status} ${src}`);
+  return r.text();
+};
+const texts = [];
+for (const s of srcs) texts.push(await read(s));
+const src = srcs[0];
+const isGeojson = srcs.every(s => /\.(geo)?json(\?|$)/i.test(s));
+if (srcs.length > 1 && !isGeojson) throw new Error('several sources must all be GeoJSON');
+// several sources: the merged collection stands in for "the source" (it is what a download offers)
+const text = srcs.length === 1 ? texts[0]
+  : JSON.stringify({ type: 'FeatureCollection', features: texts.flatMap(t => JSON.parse(t).features) });
 const outlineFeatures = [];
 /** row -> line geometry, for line units */
 const lineOf = new Map();
+/** row -> polygon geometry, for area units (prep.areas) */
+const areaOf = new Map();
 /** row -> position of its feature in the source file (downloads pick features by it) */
 const srcOf = new Map();
-const [header, ...rows] = isGeojson ? parseGeojson(text, outlineFeatures, lineOf, srcOf) : parseCsv(text);
+const [header, ...rows] = isGeojson ? parseGeojson(text, outlineFeatures, lineOf, srcOf, areaOf) : parseCsv(text);
 if (P.keepSource && !isGeojson) throw new Error('prep.keepSource needs a GeoJSON source');
 // derived columns, computed from the source columns of each row
 for (const [name, fn] of Object.entries(P.derive ?? {})) {
   if (header.includes(name)) throw new Error(`derived column "${name}" is already a source column`);
   const at = new Map(header.map((h, j) => [h, j]));
   for (const r of rows) {
-    const get = c => { const j = at.get(c); if (j === undefined) throw new Error(`derive ${name}: no column "${c}"`); return r[j] ?? ''; };
+    // optional: a column only some of a merged map's sources have reads as blank where it is missing
+    const get = (c, optional = false) => { const j = at.get(c); if (j === undefined) { if (optional) return ''; throw new Error(`derive ${name}: no column "${c}"`); } return r[j] ?? ''; };
     r.push(String(fn(get) ?? ''));
   }
   header.push(name);
@@ -93,7 +107,10 @@ rows.forEach((r, n) => {
 const NO_REGION = 'Other';
 const COUNTRY_FIXES = { 'Timor; Leste': 'Timor-Leste', 'Kazkahstan': 'Kazakhstan' };
 const fixCountries = s => Object.entries(COUNTRY_FIXES).reduce((t, [bad, good]) => t.replaceAll(bad, good), s);
-const countriesOf = r => fixCountries(r[iCountry]).split(P.country.sep).map(s => s.trim()).filter(Boolean);
+// GOGET lists a shared field's countries with commas ("Thailand, Malaysia"). Some country names hold
+// commas themselves, so a value is split on commas only when it isn't a country and every piece is one.
+const byComma = c => { const parts = c.split(',').map(s => s.trim()).filter(Boolean); return !regionOf.has(c) && parts.length > 1 && parts.every(x => regionOf.has(x)) ? parts : [c]; };
+const countriesOf = r => fixCountries(r[iCountry]).split(P.country.sep).map(s => s.trim()).filter(Boolean).flatMap(byComma);
 const unknown = new Set(rows.flatMap(countriesOf).filter(c => !regionOf.has(c)));
 // the data refreshes daily without anyone watching the build: a new spelling must not stop it
 if (unknown.size) console.warn(`warning: countries with no region in src/lib/data/regions.json, filed under "${NO_REGION}": ${[...unknown].join(', ')}`);
@@ -138,6 +155,11 @@ const regionsOf = r => [...new Set(countriesOf(r).map(c => regionOf.get(c) ?? NO
 const multiRegion = rows.some(r => regionsOf(r).length > 1);
 // line units: simplified geometry and its bbox
 const lines = P.lines ? rows.map(r => (lineOf.has(r) ? simplifyGeom(lineOf.get(r), P.lines.simplify, P.lines.decimals ?? 5) : null)) : null;
+const areaRound = c => (typeof c[0] === 'number' ? [Math.round(c[0] * 1e5) / 1e5, Math.round(c[1] * 1e5) / 1e5] : c.map(areaRound));
+const areas = P.areas ? rows.map(r => (areaOf.has(r) ? { type: areaOf.get(r).type, coordinates: areaRound(areaOf.get(r).coordinates) } : null)) : null;
+/** units with a shape of their own get `line` (1 a line, 2 an area) and a bbox */
+const shaped = Boolean(lines || areas);
+const shapeOf = i => (lines?.[i] ? [1, lines[i]] : areas?.[i] ? [2, areas[i]] : null);
 const bbox = g => {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   const walk = c => { if (typeof c[0] === 'number') { x0 = Math.min(x0, c[0]); x1 = Math.max(x1, c[0]); y0 = Math.min(y0, c[1]); y1 = Math.max(y1, c[1]); } else c.forEach(walk); };
@@ -152,12 +174,12 @@ mkdirSync(tmp, { recursive: true });
 const searchCols = Object.entries(P.search).map(([name, cols]) => [name, cols.map(col)]);
 const coreSrc = P.core.map(col);
 const core = [['idx', 'lon', 'lat', 'capacity', ...P.core, 'country', 'region', 'pid', ...searchCols.map(s => s[0]),
-  ...(lines ? ['line', 'x0', 'y0', 'x1', 'y1'] : []), ...(startYear ? ['start'] : []), ...(P.keepSource ? ['src'] : [])]];
+  ...(shaped ? ['line', 'x0', 'y0', 'x1', 'y1'] : []), ...(startYear ? ['start'] : []), ...(P.keepSource ? ['src'] : [])]];
 rows.forEach((r, i) => {
   const cs = countriesOf(r);
   core.push([i, r[iLon], r[iLat], r[iCap], ...coreSrc.map(j => r[j]), cs[0] ?? '', cs.length ? (regionOf.get(cs[0]) ?? NO_REGION) : '',
     pid[i], ...searchCols.map(([, js]) => fold(js.map(j => r[j]).filter(Boolean).join(' '))),
-    ...(lines ? (lines[i] ? [1, ...bbox(lines[i])] : [0, r[iLon], r[iLat], r[iLon], r[iLat]]) : []),
+    ...(shaped ? (shapeOf(i) ? [shapeOf(i)[0], ...bbox(shapeOf(i)[1])] : [0, r[iLon], r[iLat], r[iLon], r[iLat]]) : []),
     ...(startYear ? [startYear.parse(r[startYear.iYear]) ?? ''] : []), ...(P.keepSource ? [srcOf.get(r)] : [])]);
 });
 // detail leaves out what core already has; the table joins the two on idx
@@ -170,11 +192,13 @@ if (multiRegion) files.regions = [['idx', 'region'], ...rows.flatMap((r, i) => r
 
 const facetful = join(ROOT, 'node_modules/facetful/bin/facetful.mjs');
 // compressed copies from an earlier `npm run upload --dry-run` would be served instead of the new files
-for (const ext of ['gz', 'br']) for (const f of ['core.facetful', 'detail.facetful', 'countries.facetful', 'regions.facetful', 'outlines.geojson', 'lines.geojson', 'lines-preview.geojson', 'source.geojson', 'manifest.json'])
+for (const ext of ['gz', 'br']) for (const f of ['core.facetful', 'detail.facetful', 'countries.facetful', 'regions.facetful', 'outlines.geojson', 'lines.geojson', 'lines-preview.geojson', 'areas.geojson', 'source.geojson', 'manifest.json'])
   if (existsSync(join(out, `${f}.${ext}`))) rmSync(join(out, `${f}.${ext}`));
 const manifest = { slug, release: config.release, source: src, rows: rows.length, plants: pidOf.size, multiCountry, multiRegion,
   startYear: startYear ? { coverage: +startYear.coverage.toFixed(3) } : null, built: new Date().toISOString(),
-  sourceName: src.split('?')[0].split('/').pop(), sourceUpdated: await sourceUpdated(src), files: {} };
+  // several sources: named for the map, and as fresh as the newest of them
+  sourceName: srcs.length === 1 ? src.split('?')[0].split('/').pop() : `${slug}_map_latest.geojson`,
+  sourceUpdated: (await Promise.all(srcs.map(sourceUpdated))).filter(Boolean).sort().pop() ?? null, files: {} };
 for (const [name, table] of Object.entries(files)) {
   const csv = join(tmp, `${name}.csv`), ff = join(out, `${name}.facetful`);
   writeFileSync(csv, toCsv(table));
@@ -232,6 +256,17 @@ if (lines) {
     console.log(`lines-preview.geojson  ${light.length} lines  ${(pb / 2 ** 20).toFixed(1)} MB`);
   }
 }
+if (areas) {
+  const iColor = col(config.color.field);
+  const features = [];
+  areas.forEach((g, i) => { if (g) features.push({ type: 'Feature', geometry: g, properties: { i, c: rows[i][iColor] } }); });
+  const file = join(out, 'areas.geojson');
+  writeFileSync(file, JSON.stringify({ type: 'FeatureCollection', features }));
+  const bytes = readFileSync(file).byteLength;
+  manifest.files.areas = { file: 'areas.geojson', rows: features.length, columns: ['i', 'c'], bytes };
+  console.log(`areas.geojson  ${features.length} areas  ${(bytes / 2 ** 20).toFixed(1)} MB`);
+}
+if (Boolean(areas) !== Boolean(config.data.areas)) console.warn(`note: ${areas ? 'areas were written; add data.areas' : 'no areas; data.areas is unused'} in maps/${slug}/config.ts`);
 if (P.keepSource) {
   // the exact bytes that were read, so a download matches what the map shows even after upstream moves on
   writeFileSync(join(out, 'source.geojson'), text);
@@ -248,7 +283,7 @@ console.log(`-> ${out}`);
 
 // ---- GeoJSON: a table of the features' properties (columns in first-seen order), all values as text
 // like a CSV; lon/lat come from the point geometry when the properties don't have them ----
-function parseGeojson(s, outlines, lineOf, srcOf) {
+function parseGeojson(s, outlines, lineOf, srcOf, areaOf) {
   const fc = JSON.parse(s);
   if (fc.type !== 'FeatureCollection') throw new Error('GeoJSON: expected a FeatureCollection');
   // points and lines (prep.lines) are units; polygons are outlines (prep.outlines) of a unit's plant
@@ -257,7 +292,7 @@ function parseGeojson(s, outlines, lineOf, srcOf) {
   const other = fc.features.filter(f => f.geometry && f.geometry.type !== 'Point' && !isPoly(f) && !isLine(f));
   if (other.length) throw new Error(`GeoJSON: ${other.length} ${other[0].geometry.type} features; only points, lines and polygons are handled`);
   const polys = fc.features.filter(isPoly);
-  if (polys.length && !P.outlines) throw new Error(`GeoJSON: ${polys.length} polygon features; set prep.outlines to draw them as outlines`);
+  if (polys.length && !P.outlines && !P.areas) throw new Error(`GeoJSON: ${polys.length} polygon features; set prep.outlines to draw them as outlines`);
   const nLines = fc.features.filter(isLine).length;
   if (nLines && !P.lines) throw new Error(`GeoJSON: ${nLines} line features; set prep.lines to draw them as lines`);
   const cols = new Map();
@@ -268,14 +303,16 @@ function parseGeojson(s, outlines, lineOf, srcOf) {
   for (const [at, f] of fc.features.entries()) {
     const row = new Array(cols.size).fill('');
     srcOf.set(row, at);
-    if (isPoly(f)) {
+    if (isPoly(f) && !P.areas) {
       for (const [k, v] of Object.entries(f.properties ?? {})) row[cols.get(k)] = text(v);
       outlines.push({ row, geometry: f.geometry });
       continue;
     }
     for (const [k, v] of Object.entries(f.properties ?? {})) row[cols.get(k)] = text(v);
     if (isLine(f)) lineOf.set(row, f.geometry);
-    const c = f.geometry?.type === 'Point' ? f.geometry.coordinates : isLine(f) ? midpoint(f.geometry) : null;
+    // prep.areas: a polygon is a unit in its own right (an extraction area shown as its outline), placed at its middle
+    if (isPoly(f)) areaOf.set(row, f.geometry);
+    const c = f.geometry?.type === 'Point' ? f.geometry.coordinates : isLine(f) ? midpoint(f.geometry) : isPoly(f) ? middle(f.geometry) : null;
     if (c && row[cols.get(P.lon)] === '') row[cols.get(P.lon)] = String(c[0]);
     if (c && row[cols.get(P.lat)] === '') row[cols.get(P.lat)] = String(c[1]);
     out.push(row);
@@ -317,7 +354,19 @@ function demojibake(s) {
   try { const t = new TextDecoder('utf-8', { fatal: true }).decode(new Uint8Array(bytes)); mojibakeFixed = (mojibakeFixed ?? 0) + 1; return t; } catch { return s; }
 }
 
-// ---- lines ----
+// ---- lines and areas ----
+/** the middle of a polygon's box (of the largest part of a MultiPolygon), in degrees */
+function middle(g) {
+  const parts = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
+  let best = null, bestSize = -1;
+  for (const p of parts) {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const [x, y] of p[0] ?? []) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    const size = (x1 - x0) * (y1 - y0);
+    if (size > bestSize) { bestSize = size; best = [(x0 + x1) / 2, (y0 + y1) / 2]; }
+  }
+  return best;
+}
 /** the point halfway along a line (the longest part of a MultiLineString), in degrees */
 function midpoint(g) {
   const len = l => l.reduce((t, p, k) => (k ? t + Math.hypot(p[0] - l[k - 1][0], p[1] - l[k - 1][1]) : 0), 0);

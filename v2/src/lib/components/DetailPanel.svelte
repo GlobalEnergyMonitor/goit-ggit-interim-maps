@@ -138,7 +138,7 @@
   /** one point in space: every shown unit at the same coordinates, and none of them a line */
   const point = $derived.by(() => {
     const rs = rows ?? [];
-    if (!rs.length || rs.some(r => Number(r.line) === 1 || r.lon !== rs[0].lon || r.lat !== rs[0].lat)) return null;
+    if (!rs.length || rs.some(r => Number(r.line) >= 1 || r.lon !== rs[0].lon || r.lat !== rs[0].lat)) return null;
     return formatCoordinates(Number(rs[0].lon), Number(rs[0].lat));
   });
 

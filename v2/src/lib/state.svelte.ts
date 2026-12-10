@@ -34,7 +34,7 @@ export interface Manifest {
 
 export class TrackerState {
   data: TrackerData | null = $state.raw(null);
-  filters: Filters = $state({ facets: {}, search: '', terms: [], searchIn: null, years: null });
+  filters: Filters = $state({ facets: {}, search: '', terms: [], searchIn: null, years: null, off: [] });
   /** the build's manifest: the banner's last-updated time and the download's file name */
   manifest: Manifest | null = $state.raw(null);
   /** which rows pass the filters (null = all): the filtered download reads it */
@@ -62,7 +62,21 @@ export class TrackerState {
   map: MapHooks | null = null;
   private seq = 0;
 
-  constructor(readonly config: MapConfig) {}
+  /** the sections that start switched off (FacetConfig.startOff) */
+  private readonly defaultOff: string[];
+
+  constructor(readonly config: MapConfig) {
+    this.defaultOff = config.facets.filter(f => f.scope && f.startOff).map(f => f.key);
+    this.filters.off = [...this.defaultOff];
+  }
+
+  isOff(key: string) { return this.filters.off.includes(key); }
+  /** a section's switch: show or hide all of its units */
+  setOff(key: string, off: boolean) {
+    if (off === this.isOff(key)) return;
+    this.filters.off = off ? [...this.filters.off, key] : this.filters.off.filter(k => k !== key);
+    this.changed(null);
+  }
 
   /** load the core file, wait for the map to draw it, then counts and the detail file */
   async start(attachMap: (data: TrackerData) => MapHooks) {
@@ -71,6 +85,11 @@ export class TrackerState {
       this.data = data;
       this.matched = data.n;
       this.map = attachMap(data);
+      // sections that start off: have the mask ready before the map first draws (MapView applies it)
+      if (this.filters.off.length) {
+        const first = await data.mask($state.snapshot(this.filters) as Filters);
+        this.mask = first.mask; this.matched = first.matched;
+      }
       await this.map.ready;
       this.loading = false;
       this.refreshCounts(++this.seq);
@@ -102,6 +121,7 @@ export class TrackerState {
     this.filters.facets = {};
     this.filters.search = '';
     this.filters.terms = [];
+    this.filters.off = [...this.defaultOff];
     this.filters.years = null;
     this.resets++;
     this.changed(null);
@@ -140,6 +160,8 @@ export class TrackerState {
   }
 
   get anyFilter() {
+    const off = this.filters.off;
+    if (off.length !== this.defaultOff.length || off.some(k => !this.defaultOff.includes(k))) return true;
     return this.filters.search.trim().length >= 3 || this.filters.terms.length > 0 || this.filters.years !== null || Object.values(this.filters.facets).some(v => v.length > 0);
   }
 

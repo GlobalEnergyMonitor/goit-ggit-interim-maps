@@ -11,7 +11,7 @@ Snapshot of the map app shell from
 ## Two sets of maps
 
 - **`trackers/`** is the original: the interim-maps app shell, which reads its data in the browser when the page loads. Everything below this section describes it.
-- **`v2/`** is the same pipeline maps rebuilt on David Raznick's gem-maps engine so they load fast, with the interim maps' features added to it. See [`v2/README.md`](v2/README.md). Both run side by side for now, and v2 is meant to replace `trackers/` once the GOGET and combined maps have moved over.
+- **`v2/`** is the same five maps rebuilt on David Raznick's gem-maps engine so they load fast, with the interim maps' features added to it. See [`v2/README.md`](v2/README.md). Both run side by side for now, and v2 is meant to replace `trackers/`.
 
 ## Live maps
 

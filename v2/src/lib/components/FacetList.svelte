@@ -19,6 +19,8 @@
     return f ? values.filter(v => (facet.labels?.[v] ?? v).toLowerCase().includes(f)) : values;
   });
   const id = $derived(`facet-${facet.key}`);
+  // a section for one kind of unit (facet.scope) has a switch that shows or hides all of them
+  const off = $derived(!!facet.scope && tracker.isOff(facet.key));
   const showCap = config.showCapacity !== false;
   // a bar behind each row: its share of the list's largest value (capacity where shown, else units), in
   // the row's own colour, faded. Long searchable lists (countries) go without.
@@ -49,13 +51,20 @@
   <header>
     <button class="toggle" aria-expanded={open} aria-controls={id} onclick={() => (open = !open)}>
       <span class="chev" class:open aria-hidden="true">▸</span>
+      {#if facet.shape}<span class={`glyph ${facet.shape}`} aria-hidden="true"></span>{/if}
       {facet.label}
       {#if ticked.length}<span class="badge">{ticked.length}</span>{/if}
     </button>
     {#if ticked.length}<button class="clear" onclick={() => tracker.clearFacet(facet.key)}>clear</button>{/if}
+    {#if facet.scope}
+      <label class="switch" title={off ? `Show ${facet.label}` : `Hide ${facet.label}`}>
+        <input type="checkbox" role="switch" checked={!off} aria-label={`Show ${facet.label}`} onchange={e => tracker.setOff(facet.key, !e.currentTarget.checked)} />
+        <span class="track" aria-hidden="true"></span>
+      </label>
+    {/if}
   </header>
   {#if open}
-    <div {id}>
+    <div {id} class:off>
       {#if facet.searchable}
         <input class="filter" type="search" bind:value={filter} placeholder={`Find ${facet.label.toLowerCase()}`} aria-label={`Find ${facet.label}`} />
       {/if}
@@ -82,6 +91,22 @@
 
 <style>
   .facet { border-top: 1px solid var(--border); padding: 0.5rem 0; }
+  .off { opacity: 0.45; }
+  header .clear { margin-left: auto; margin-right: 0.5rem; }
+  /* the marker a section's units are drawn with */
+  .glyph { flex: none; display: inline-block; width: 0.7rem; height: 0.7rem; background: var(--text-muted); }
+  .glyph.circle { border-radius: 50%; }
+  .glyph.triangle { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .glyph.line { height: 0.18rem; border-radius: 1px; }
+  .glyph.area { opacity: 0.45; border-radius: 2px; }
+  .switch { position: relative; display: inline-flex; padding: 0; margin: 0; cursor: pointer; grid-template-columns: none; }
+  .switch:hover { box-shadow: none; }
+  .switch input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .track { width: 1.9rem; height: 1.05rem; border-radius: 999px; background: var(--gem-grey); transition: background 0.15s; position: relative; }
+  .track::after { content: ''; position: absolute; top: 2px; left: 2px; width: calc(1.05rem - 4px); height: calc(1.05rem - 4px); border-radius: 50%; background: var(--gem-white); transition: transform 0.15s; }
+  .switch input:checked + .track { background: var(--interactive); }
+  .switch input:checked + .track::after { transform: translateX(0.85rem); }
+  .switch input:focus-visible + .track { outline: 2px solid var(--highlight); outline-offset: 1px; }
   header { display: flex; align-items: center; justify-content: space-between; }
   .toggle {
     background: none; border: 0; padding: 0.15rem 0; cursor: pointer; color: var(--gem-midnight);

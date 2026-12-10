@@ -19,6 +19,8 @@ export interface Filters {
   searchIn: string[] | null;
   /** start years [from, to], inclusive; null = no filter */
   years: [number, number] | null;
+  /** keys of section facets (FacetConfig.scope) switched off: their units are hidden */
+  off: string[];
 }
 
 export interface Count { units: number; mw: number }
@@ -46,8 +48,11 @@ export class TrackerData {
   readonly pid: Int32Array;
   /** index into config.color.values order (last = other) */
   readonly colorIdx: Uint8Array;
-  /** with data.lines: 1 for units drawn as lines, and every unit's bbox (a point's is its lon/lat) */
+  /** with data.lines or data.areas: 1 for units drawn as lines, 2 for areas, 0 for points; and every
+   *  unit's bbox (a point's is its lon/lat) */
   readonly line: Uint8Array | null;
+  /** with config.shapes: 1 + the index of the shape a unit is drawn with, 0 for none */
+  readonly shape: Uint8Array | null;
   readonly bbox: { x0: Float64Array; y0: Float64Array; x1: Float64Array; y1: Float64Array } | null;
   /** values per facet, in display order */
   readonly facetValues: Record<string, string[]>;
@@ -66,11 +71,11 @@ export class TrackerData {
 
   private constructor(private db: Facetful, readonly config: MapConfig, cols: {
     lon: Float64Array; lat: Float64Array; capacity: Float64Array; pid: Int32Array; colorIdx: Uint8Array;
-    line: Uint8Array | null; bbox: TrackerData['bbox']; src: Int32Array | null;
+    line: Uint8Array | null; bbox: TrackerData['bbox']; src: Int32Array | null; shape: Uint8Array | null;
   }, facetValues: Record<string, string[]>, yearSpan: [number, number] | null) {
     this.n = cols.lon.length;
     this.lon = cols.lon; this.lat = cols.lat; this.capacity = cols.capacity; this.pid = cols.pid; this.colorIdx = cols.colorIdx;
-    this.line = cols.line; this.bbox = cols.bbox; this.src = cols.src;
+    this.line = cols.line; this.bbox = cols.bbox; this.src = cols.src; this.shape = cols.shape;
     this.facetValues = facetValues;
     this.yearSpan = yearSpan;
     this.detailReady = new Promise((ok, fail) => { this.detailDone = err => (err ? fail(err) : ok()); });
@@ -86,9 +91,10 @@ export class TrackerData {
     const C = { table: 'core' };
 
     const cf = config.color.field;
-    const lines = !!config.data.lines;
+    const lines = !!(config.data.lines || config.data.areas);
+    const shapeFields = [...new Set((config.shapes ?? []).map(x => x.field))];
     const kept = !!config.data.kept;
-    const r = await db.query(`select idx, lon, lat, capacity, pid, ${q(cf)} as color${lines ? ', line, x0, y0, x1, y1' : ''}${kept ? ', src' : ''} from t`, { ...C, dictText: true });
+    const r = await db.query(`select idx, lon, lat, capacity, pid, ${q(cf)} as color${lines ? ', line, x0, y0, x1, y1' : ''}${kept ? ', src' : ''}${shapeFields.map((f, k) => `, ${q(f)} as shape${k}`).join('')} from t`, { ...C, dictText: true });
     const idx = r.columnRaw('idx').values!;
     const n = idx.length;
     const scatterF = (name: string) => {
@@ -113,7 +119,7 @@ export class TrackerData {
 
     // facet value lists: configured order first, then anything else present, alphabetically
     const lists = await Promise.all(config.facets.map(f =>
-      db.query(`select ${q(f.field)} as v from t group by 1`, { table: sideTable(config, f) ?? 'core' })));
+      db.query(`select ${q(f.field)} as v from t ${f.scope ? `where ${q(f.scope.field)} = ${lit(f.scope.value)}` : ''} group by 1`, { table: sideTable(config, f) ?? 'core' })));
     const facetValues: Record<string, string[]> = {};
     config.facets.forEach((f, i) => {
       const present = lists[i].column('v').filter((v): v is string => typeof v === 'string' && v !== '');
@@ -126,7 +132,7 @@ export class TrackerData {
     if (lines) {
       const v = r.columnRaw('line').values!;
       line = new Uint8Array(n);
-      for (let k = 0; k < n; k++) line[idx[k]] = v[k] ? 1 : 0;
+      for (let k = 0; k < n; k++) line[idx[k]] = v[k];
       bbox = { x0: scatterF('x0'), y0: scatterF('y0'), x1: scatterF('x1'), y1: scatterF('y1') };
     }
     // prep leaves the start column out when too few built units have a start year: no chart then
@@ -141,7 +147,19 @@ export class TrackerData {
       src = new Int32Array(n);
       for (let k = 0; k < n; k++) src[idx[k]] = v[k];
     }
-    return new TrackerData(db, config, { lon: scatterF('lon'), lat: scatterF('lat'), capacity: scatterF('capacity'), pid, colorIdx, line, bbox, src }, facetValues, yearSpan);
+    let shape: Uint8Array | null = null;
+    if (config.shapes?.length) {
+      shape = new Uint8Array(n);
+      shapeFields.forEach((f, k) => {
+        const vals = r.column(`shape${k}`);
+        const rules = config.shapes!.map((x, at) => [x, at] as const).filter(([x]) => x.field === f);
+        for (let j = 0; j < n; j++) {
+          const hit = rules.find(([x]) => x.value === String(vals[j] ?? ''));
+          if (hit) shape![idx[j]] = hit[1] + 1;
+        }
+      });
+    }
+    return new TrackerData(db, config, { lon: scatterF('lon'), lat: scatterF('lat'), capacity: scatterF('capacity'), pid, colorIdx, line, bbox, src, shape }, facetValues, yearSpan);
   }
 
   /** start loading the detail file (table, popups, names); resolves when ready */
@@ -182,12 +200,16 @@ export class TrackerData {
     const c: string[] = [];
     for (const facet of this.config.facets) {
       const vs = f.facets[facet.key];
+      // a section's own units, in SQL: everything else is none of its business
+      const others = facet.scope ? `${alias}${q(facet.scope.field)} <> ${lit(facet.scope.value)}` : '';
+      if (facet.key !== skip && facet.scope && f.off?.includes(facet.key)) { c.push(others); continue; }
       if (facet.key === skip || !vs?.length) continue;
       const list = vs.map(lit).join(', ');
       const side = this.side(facet);
-      c.push(side
+      const cond = side
         ? `${alias}idx in (select idx from ${side} where ${q(facet.field)} in (${list}))`
-        : `${alias}${q(facet.field)} in (${list})`);
+        : `${alias}${q(facet.field)} in (${list})`;
+      c.push(others ? `(${others} or ${cond})` : cond);
     }
     if (f.years && skip !== YEARS && this.yearSpan) c.push(`${alias}start between ${f.years[0] | 0} and ${f.years[1] | 0}`);
     const terms = searchTerms(f);
@@ -215,8 +237,14 @@ export class TrackerData {
   async counts(f: Filters): Promise<Counts> {
     const agg = `count(*) as n, sum(capacity) as mw`;
     const plain = this.config.facets.filter(x => !this.side(x));
+    // a section counts only its own units
+    const scoped = (facet: FacetConfig, w: string, alias = '') => {
+      if (!facet.scope) return w;
+      const own = `${alias}${q(facet.scope.field)} = ${lit(facet.scope.value)}`;
+      return w ? `${w} and ${own}` : `where ${own}`;
+    };
     const qs = plain.map((facet: FacetConfig) =>
-      `select ${q(facet.field)} as v, ${agg} from t ${this.where(f, facet.key)} group by 1`);
+      `select ${q(facet.field)} as v, ${agg} from t ${scoped(facet, this.where(f, facet.key))} group by 1`);
     qs.push(`select ${agg}, count(distinct pid) as plants, min(capacity) as mn, max(capacity) as mx from t ${this.where(f, null)}`);
     // started first so it runs alongside the facet queries
     const years = this.yearSpan
@@ -257,7 +285,7 @@ export class TrackerData {
     await this.detailReady;
     const cols = this.detailCols.filter(c => c !== 'idx').map(c => `d.${q(c)}`);
     const core = [...new Set([this.config.color.field, this.config.fields.status, ...this.config.prep.core,
-      ...(this.config.data.lines ? ['line', 'x0', 'y0', 'x1', 'y1'] : [])])].map(c => `t.${q(c)}`);
+      ...(this.line ? ['line', 'x0', 'y0', 'x1', 'y1'] : [])])].map(c => `t.${q(c)}`);
     const r = await this.db.query(
       `select t.idx, t.lon, t.lat, t.capacity, ${core.join(', ')}, ${cols.join(', ')}
        from t join detail d on t.idx = d.idx where t.pid = ${pid | 0} order by t.capacity desc`, { table: 'core' });

@@ -72,8 +72,8 @@
     const slotOfValue = [...Object.values(config.color.values), config.color.other ?? '#8f8f8e'].map(h => hexes.indexOf(h));
     const slot = new Uint8Array(data.n);
     for (let i = 0; i < data.n; i++) slot[i] = slotOfValue[data.colorIdx[i]];
-    // units drawn as lines (data.lines) get no circle
-    const include = data.line ? data.line.map(v => (v ? 0 : 1)) : null;
+    // units drawn as lines or areas, or as shaped markers (config.shapes), get no circle
+    const include = data.line || data.shape ? Uint8Array.from({ length: data.n }, (_, i) => (data.line?.[i] || data.shape?.[i] ? 0 : 1)) : null;
     const marks = new Marks({ n: data.n, lon: data.lon, lat: data.lat, capacity: data.capacity, pid: data.pid, slot, include });
     const onTop = (config.circles.onTop ?? []).map(v => config.color.values[v]).filter(Boolean).map(h => hexes.indexOf(h));
     // a lines-only map (e.g. oil pipelines) has no circles layer
@@ -92,8 +92,12 @@
       map.addSource('gem-satellite', { type: 'raster', url: 'mapbox://mapbox.satellite', tileSize: 256 });
       map.addLayer({ id: 'gem-satellite', type: 'raster', source: 'gem-satellite', layout: { visibility: 'none' } });
       if (config.data.outlines) addOutlines(marks);
+      if (config.data.areas) addAreas(data);
       if (linesBuf) addLines(data, JSON.parse(new TextDecoder().decode(linesBuf)));
       if (layer) map.addLayer(layer);
+      if (data.shape) addShapes(data);
+      // sections that start switched off: hide their units before the first frame
+      if (tracker.mask) applyMask(tracker.mask);
       map.addSource('gem-labels', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
       map.addLayer({
         id: 'gem-labels', type: 'symbol', source: 'gem-labels', minzoom: config.labelMinZoom,
@@ -121,10 +125,13 @@
       }
     });
 
+    function applyMask(mask: Uint8Array | null) {
+      layer?.setVisible(mask); filterOutlines(marks, mask); filterLines(data, mask); filterAreas(data, mask); drawShapes(data, mask); scheduleLabels();
+    }
     return {
       ready,
-      setMask(mask) { layer?.setVisible(mask); filterOutlines(marks, mask); filterLines(data, mask); scheduleLabels(); },
-      highlight(idxs) { layer?.setHighlight(marks.marksOf(idxs)); highlightLines(data, idxs); },
+      setMask: applyMask,
+      highlight(idxs) { layer?.setHighlight(marks.marksOf(idxs)); highlightLines(data, idxs); highlightAreas(data, idxs); highlightShapes(data, idxs); },
       fit(idxs) { fitTo(data, idxs); },
     };
   }
@@ -196,7 +203,7 @@
     let filter: any = null;
     if (mask) {
       const idxs: number[] = [];
-      for (let i = 0; i < data.n; i++) if (mask[i] && data.line[i]) idxs.push(i);
+      for (let i = 0; i < data.n; i++) if (mask[i] && data.line[i] === 1) idxs.push(i);
       filter = ['in', ['get', 'i'], ['literal', idxs]];
     }
     for (const id of LINE_LAYERS) map.setFilter(id, filter);
@@ -204,15 +211,146 @@
 
   function highlightLines(data: TrackerData, idxs: number[]) {
     if (!data.line || !map.getLayer('gem-lines-hl')) return;
-    map.setFilter('gem-lines-hl', ['in', ['get', 'i'], ['literal', idxs.filter(i => data.line![i])]]);
+    map.setFilter('gem-lines-hl', ['in', ['get', 'i'], ['literal', idxs.filter(i => data.line![i] === 1)]]);
   }
 
-  /** line units under a screen point, topmost first */
-  function pickLines(x: number, y: number): number[] {
-    if (!map.getLayer('gem-lines')) return [];
-    const r = HIT;
-    // a line crossing several tiles comes back once per tile
-    return [...new Set(map.queryRenderedFeatures([[x - r, y - r], [x + r, y + r]], { layers: ['gem-lines'] }).map(f => Number((f as any).properties.i)))];
+  // ---- areas (e.g. extraction-area outlines): units in their own right, drawn as fills under everything ----
+
+  function addAreas(data: TrackerData) {
+    const colors = ['match', ['get', 'c'], ...Object.entries(config.color.values).flat(), config.color.other ?? '#8f8f8e'];
+    map.addSource('gem-areas', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    // fills only: at world zoom an outline on every area swamps the fill it traces
+    map.addLayer({ id: 'gem-areas', type: 'fill', source: 'gem-areas', paint: { 'fill-color': colors as any, 'fill-opacity': 0.35 } });
+    map.addLayer({ id: 'gem-areas-hl', type: 'line', source: 'gem-areas', filter: ['==', ['get', 'i'], -1],
+      paint: { 'line-color': HIGHLIGHT, 'line-width': 2 } });
+    // not awaited: the map is usable while the outlines come in
+    fetchData(dataUrl(config, 'areas'))
+      .then(buf => {
+        (map.getSource('gem-areas') as mapboxgl.GeoJSONSource).setData(JSON.parse(new TextDecoder().decode(buf)));
+        filterAreas(data, tracker.mask);
+      })
+      .catch(e => { tracker.error = `Could not load the area outlines: ${e?.message ?? e}`; });
+  }
+
+  function filterAreas(data: TrackerData, mask: Uint8Array | null) {
+    if (!data.line || !map.getLayer('gem-areas')) return;
+    let filter: any = null;
+    if (mask) {
+      const idxs: number[] = [];
+      for (let i = 0; i < data.n; i++) if (mask[i] && data.line[i] === 2) idxs.push(i);
+      filter = ['in', ['get', 'i'], ['literal', idxs]];
+    }
+    map.setFilter('gem-areas', filter);
+  }
+
+  function highlightAreas(data: TrackerData, idxs: number[]) {
+    if (!data.line || !map.getLayer('gem-areas-hl')) return;
+    map.setFilter('gem-areas-hl', ['in', ['get', 'i'], ['literal', idxs.filter(i => data.line![i] === 2)]]);
+  }
+
+  // ---- shaped markers (config.shapes): one size whatever the capacity, the shape telling the tracker.
+  // Units of one plant at one spot share a marker; when their colours differ it is a pie clipped to the shape. ----
+
+  const SHAPE_PX = 32; // drawn at this size, scaled down by icon-size
+  let shapeGroups: { units: number[]; lon: number; lat: number; shape: number }[] = [];
+  let shapeGroupOf: Int32Array | null = null;
+  const madeIcons = new Set<string>();
+
+  function shapePath(ctx: CanvasRenderingContext2D, shape: 'square' | 'triangle') {
+    const s = SHAPE_PX, pad = 3;
+    ctx.beginPath();
+    if (shape === 'square') ctx.rect(pad + 2, pad + 2, s - 2 * pad - 4, s - 2 * pad - 4);
+    else { ctx.moveTo(s / 2, pad); ctx.lineTo(s - pad, s - pad - 1); ctx.lineTo(pad, s - pad - 1); ctx.closePath(); }
+  }
+  /** an icon for a marker whose units have these colour slices (colour -> share of the whole) */
+  function shapeIcon(shape: 'square' | 'triangle', slices: [string, number][]): string {
+    const name = `gem-${shape}-${slices.map(([c, f]) => `${c}:${Math.round(f * 24)}`).join('_')}`;
+    if (madeIcons.has(name)) return name;
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = SHAPE_PX;
+    const ctx = canvas.getContext('2d')!;
+    ctx.save();
+    shapePath(ctx, shape);
+    ctx.clip();
+    let from = -Math.PI / 2; // slices clockwise from 12 o'clock, like the circles' pies
+    for (const [color, share] of slices) {
+      const to = from + share * 2 * Math.PI;
+      ctx.beginPath(); ctx.moveTo(SHAPE_PX / 2, SHAPE_PX / 2); ctx.arc(SHAPE_PX / 2, SHAPE_PX / 2, SHAPE_PX, from, to); ctx.closePath();
+      ctx.fillStyle = color; ctx.fill();
+      from = to;
+    }
+    ctx.restore();
+    shapePath(ctx, shape);
+    ctx.strokeStyle = 'rgb(0 0 0 / 0.35)'; ctx.lineWidth = 1; ctx.stroke();
+    map.addImage(name, ctx.getImageData(0, 0, SHAPE_PX, SHAPE_PX));
+    madeIcons.add(name);
+    return name;
+  }
+
+  function addShapes(data: TrackerData) {
+    // group the shaped units by plant and spot
+    const key = new Map<string, number>();
+    shapeGroupOf = new Int32Array(data.n).fill(-1);
+    shapeGroups = [];
+    for (let i = 0; i < data.n; i++) {
+      if (!data.shape![i]) continue;
+      const k = `${data.pid[i]}|${data.lon[i]}|${data.lat[i]}`;
+      let g = key.get(k);
+      if (g === undefined) { g = shapeGroups.length; key.set(k, g); shapeGroups.push({ units: [], lon: data.lon[i], lat: data.lat[i], shape: data.shape![i] }); }
+      shapeGroups[g].units.push(i);
+      shapeGroupOf[i] = g;
+    }
+    const [r0, r1] = config.shapeRadius ?? [2, 6];
+    map.addSource('gem-shapes', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    map.addLayer({ id: 'gem-shapes-hl', type: 'circle', source: 'gem-shapes', filter: ['==', ['get', 'g'], -1],
+      paint: { 'circle-color': HIGHLIGHT, 'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, r0 + 3, 10, r1 + 4] as any } });
+    map.addLayer({ id: 'gem-shapes', type: 'symbol', source: 'gem-shapes',
+      layout: { 'icon-image': ['get', 'icon'], 'icon-allow-overlap': true, 'icon-ignore-placement': true,
+        'icon-size': ['interpolate', ['linear'], ['zoom'], 1, (2 * r0 + 2) / SHAPE_PX, 10, (2 * r1 + 2) / SHAPE_PX] as any } });
+    drawShapes(data, tracker.mask);
+  }
+
+  /** the shaped markers of the visible units, their pies cut from those units' colours */
+  function drawShapes(data: TrackerData, mask: Uint8Array | null) {
+    const src = map.getSource('gem-shapes') as mapboxgl.GeoJSONSource | undefined;
+    if (!src || !data.shape) return;
+    const hexes = [...Object.values(config.color.values), config.color.other ?? '#8f8f8e'];
+    const features: any[] = [];
+    shapeGroups.forEach((grp, g) => {
+      const weight = new Map<string, number>();
+      let total = 0;
+      for (const i of grp.units) {
+        if (mask && !mask[i]) continue;
+        const w = data.capacity[i] > 0 ? data.capacity[i] : 1e-9; // a unit with no capacity still colours a marker that has nothing else
+        weight.set(hexes[data.colorIdx[i]], (weight.get(hexes[data.colorIdx[i]]) ?? 0) + w);
+        total += w;
+      }
+      if (!weight.size) return;
+      const shape = config.shapes![grp.shape - 1].shape;
+      const icon = shapeIcon(shape, [...weight].map(([c, w]) => [c, w / total]));
+      features.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [grp.lon, grp.lat] }, properties: { g, icon } });
+    });
+    src.setData({ type: 'FeatureCollection', features });
+  }
+
+  function highlightShapes(data: TrackerData, idxs: number[]) {
+    if (!shapeGroupOf || !map.getLayer('gem-shapes-hl')) return;
+    const gs = [...new Set(idxs.map(i => shapeGroupOf![i]).filter(g => g >= 0))];
+    map.setFilter('gem-shapes-hl', ['in', ['get', 'g'], ['literal', gs]]);
+  }
+
+  /** units drawn by Mapbox's own layers (lines, areas, shaped markers) under a screen point, topmost first */
+  function pickNative(x: number, y: number, mask: Uint8Array | null): number[] {
+    const layers = ['gem-shapes', 'gem-lines', 'gem-areas'].filter(id => map.getLayer(id));
+    if (!layers.length) return [];
+    const r = HIT, out: number[] = [];
+    for (const f of map.queryRenderedFeatures([[x - r, y - r], [x + r, y + r]], { layers })) {
+      const p = (f as any).properties;
+      // a line or area crossing several tiles comes back once per tile
+      const units = f.layer?.id === 'gem-shapes' ? shapeGroups[Number(p.g)].units.filter(i => !mask || mask[i]) : [Number(p.i)];
+      for (const i of units) if (!out.includes(i)) out.push(i);
+    }
+    return out;
   }
 
   // ---- interaction ----
@@ -232,7 +370,7 @@
         if (!pids.includes(marks.pid[k])) pids.push(marks.pid[k]);
         for (const i of data.unitsOf(marks.pid[k])) if (marks.markOf[i] === k && !units.includes(i)) units.push(i);
       }
-      for (const i of pickLines(x, y)) {
+      for (const i of pickNative(x, y, tracker.mask)) {
         if (!pids.includes(data.pid[i])) pids.push(data.pid[i]);
         if (!units.includes(i)) units.push(i);
       }

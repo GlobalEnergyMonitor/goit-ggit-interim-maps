@@ -37,7 +37,9 @@ let stale = false;
 for (const slug of readdirSync(join(ROOT, 'maps')).filter(d => existsSync(join(ROOT, 'maps', d, 'config.ts')))) {
   try {
     const { config } = await import(join(ROOT, 'maps', slug, 'config.ts'));
-    const [now, live] = await Promise.all([sourceUpdated(config.prep.source), liveUpdated(slug, config.release)]);
+    // several sources: as fresh as the newest, the same rule prep uses
+    const newest = async () => (await Promise.all([].concat(config.prep.source).map(sourceUpdated))).filter(Boolean).sort().pop() ?? null;
+    const [now, live] = await Promise.all([newest(), liveUpdated(slug, config.release)]);
     const changed = !now || now !== live;
     console.error(`${slug}: source ${now ?? 'unknown'}, live ${live ?? 'unknown'}${changed ? '  -> rebuild' : ''}`);
     if (changed) stale = true;
