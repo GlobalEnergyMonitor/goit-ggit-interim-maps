@@ -10,7 +10,7 @@ Live, rebuilt whenever the data changes:
 - https://globalenergymonitor.github.io/oil-and-gas-maps/v2/maps/ggit-goget/
 - https://globalenergymonitor.github.io/oil-and-gas-maps/v2/maps/ggit-goget-gogpt/
 
-**Status (2026-12-10):** all five maps are here. A few smaller features are still only in `trackers/`. See [What has not moved yet](#what-has-not-moved-yet).
+**Status (2026-12-10):** all five maps are here, with every interim-map feature except the single-file fallback. See [What has not moved yet](#what-has-not-moved-yet).
 
 ## Where the code came from
 
@@ -55,8 +55,6 @@ Each of these was added to gem-maps' code here, because gem-maps does not have i
 ## What has not moved yet
 
 - **The single-file fallback** (`scripts/build-standalone.mjs`). It has no equivalent here: the engine is a WebAssembly file loaded by a worker, which cannot be inlined into one HTML file.
-- **Clicking a table row to open its card.** The table links the name to the wiki page instead.
-- **The legend's locked width** and the **clear button in the country filter**.
 
 ## Running it locally
 
