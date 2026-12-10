@@ -12,9 +12,10 @@ exported as CSV) into data/goget_bulk_drive/, which is committed like the Asana
 files, so the daily build overlays them too. Files no longer Drive-only are
 removed from there.
 
-Run it after saving the Asana files. With GDRIVE_API_CREDENTIALS set (the
-service-account JSON, as in CI) it reads Drive as that account, which must have
-view access to the folder; otherwise it uses the `gws` CLI with the read-only
+Run it after saving the Asana files. In CI it reads Drive with
+GDRIVE_USER_CREDENTIALS (a Drive-read-only Google login, made by
+scripts/set_drive_login_secret.sh) or, without that, GDRIVE_API_CREDENTIALS (a
+service account, which must have view access to the folder); otherwise it uses the `gws` CLI with the read-only
 work account config (~/.config/gws-gem). The daily build runs it before the
 GOGET builders and uses what it saves without committing it.
 
@@ -50,13 +51,19 @@ GWS_ENV = {
 }
 
 
-def service_account_call(verb, params, output=None):
-    """The same `drive files list|get|export` calls, over the REST API as the service account."""
+def api_call(verb, params, output=None):
+    """The same `drive files list|get|export` calls, over the REST API with the CI credentials."""
     from google.auth.transport.requests import AuthorizedSession
-    from google.oauth2 import service_account
-    credentials = service_account.Credentials.from_service_account_info(
-        json.loads(os.environ['GDRIVE_API_CREDENTIALS']),
-        scopes=['https://www.googleapis.com/auth/drive.readonly'])
+    if os.environ.get('GDRIVE_USER_CREDENTIALS'):
+        from google.oauth2.credentials import Credentials
+        credentials = Credentials.from_authorized_user_info(json.loads(os.environ['GDRIVE_USER_CREDENTIALS']))
+        who = 'the saved Google login'
+    else:
+        from google.oauth2 import service_account
+        credentials = service_account.Credentials.from_service_account_info(
+            json.loads(os.environ['GDRIVE_API_CREDENTIALS']),
+            scopes=['https://www.googleapis.com/auth/drive.readonly'])
+        who = credentials.service_account_email
     file_id = params.pop('fileId', None)
     url = 'https://www.googleapis.com/drive/v3/files'
     if file_id:
@@ -65,7 +72,7 @@ def service_account_call(verb, params, output=None):
     response = AuthorizedSession(credentials).get(url, params=query, timeout=120)
     if not response.ok:
         sys.exit(f'Drive {verb} failed ({response.status_code}) for {file_id or "a folder listing"}: '
-                 f'is it shared with {credentials.service_account_email}?')
+                 f'can {who} see it?')
     if output:
         Path(output).write_bytes(response.content)
         return {}
@@ -73,9 +80,9 @@ def service_account_call(verb, params, output=None):
 
 
 def gws(*args):
-    if os.environ.get('GDRIVE_API_CREDENTIALS'):
+    if os.environ.get('GDRIVE_USER_CREDENTIALS') or os.environ.get('GDRIVE_API_CREDENTIALS'):
         output = args[args.index('--output') + 1] if '--output' in args else None
-        return service_account_call(args[2], json.loads(args[args.index('--params') + 1]), output)
+        return api_call(args[2], json.loads(args[args.index('--params') + 1]), output)
     result = subprocess.run(['gws', *args], capture_output=True, text=True,
                             env={**os.environ, **GWS_ENV})
     if result.returncode != 0:
