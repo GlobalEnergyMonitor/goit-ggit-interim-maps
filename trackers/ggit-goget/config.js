@@ -3,7 +3,7 @@ var config = {
        (field-outline polygons, plus centroid points). All three sources use the
        handoff-schema property names, so one config drives them together:
        - the GGIT file is the same auto-built one the ggit map uses (rebuilt by
-         goit-ggit-data-ops whenever pipeline routes or the sheet change);
+         goit-ggit-data-ops, which commits it into trackers/ggit/, whenever pipeline routes or the sheet change);
        - goget_map_latest.geojson is the centroids of the fields that have no
          outline, read straight from the GEM project database by
          scripts/build_goget_map_data.py (projects flagged for a wiki page, as
@@ -15,7 +15,7 @@ var config = {
        Both are rebuilt daily by .github/workflows/build-map-data.yml, with the
        open GOGET bulk uploads from Asana overlaid. */
     geojson: [
-        'https://raw.githubusercontent.com/GlobalEnergyMonitor/goit-ggit-data-ops/map-data/ggit_map_latest.geojson',
+        'https://raw.githubusercontent.com/GlobalEnergyMonitor/oil-and-gas-maps/main/trackers/ggit/ggit_map_latest.geojson',
         'https://raw.githubusercontent.com/GlobalEnergyMonitor/oil-and-gas-maps/main/trackers/ggit-goget/goget_areas_latest.geojson',
         'https://raw.githubusercontent.com/GlobalEnergyMonitor/oil-and-gas-maps/main/trackers/ggit-goget/goget_map_latest.geojson',
     ],

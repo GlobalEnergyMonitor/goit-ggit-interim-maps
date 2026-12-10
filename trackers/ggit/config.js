@@ -1,11 +1,11 @@
 var config = {
     /* name of the data file; use key `csv` if data file is CSV format, use key `geojson` if data file is geoJSON format.
-       Built and published automatically by goit-ggit-data-ops (.github/workflows/build-map-data.yml)
+       Built by goit-ggit-data-ops (.github/workflows/build-map-data.yml), which commits it here,
        whenever goit-ggit-pipeline-routes' normalized branch updates: handoff schema
        (same columns as the data-team release, plus map-only columns like RouteCreator),
        null-geometry rows dropped.
        Gas pipelines only — LNG terminals are not in this file (separate map, TBD). */
-    geojson: 'https://raw.githubusercontent.com/GlobalEnergyMonitor/goit-ggit-data-ops/map-data/ggit_map_latest.geojson',
+    geojson: 'https://raw.githubusercontent.com/GlobalEnergyMonitor/oil-and-gas-maps/main/trackers/ggit/ggit_map_latest.geojson',
 
     /* Labels for describing the assets */
     assetFullLabel: 'Gas Pipelines',

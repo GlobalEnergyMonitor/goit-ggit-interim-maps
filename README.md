@@ -50,18 +50,13 @@ Each map loads its data at runtime from the `geojson:` URL at the top of
 push. The data file must expose the property names the config references
 (see the existing files on the CDN for the schema).
 
-**The GOIT and GGIT maps update themselves.** Each config points at a raw URL
-on the single-commit `map-data` branch of
+**The GOIT and GGIT maps update themselves.** Their files,
+`trackers/goit/goit_map_latest.geojson` and `trackers/ggit/ggit_map_latest.geojson`,
+are committed here by
 [goit-ggit-data-ops](https://github.com/GlobalEnergyMonitor/goit-ggit-data-ops)
-(`goit_map_latest.geojson` / `ggit_map_latest.geojson`), which that repo's
-`build map data` workflow rebuilds and force-pushes whenever
+(its `build map data` workflow, using a deploy key stored there as `OIL_AND_GAS_MAPS_DEPLOY_KEY`) whenever
 [goit-ggit-pipeline-routes](https://github.com/GlobalEnergyMonitor/goit-ggit-pipeline-routes)
-updates its `normalized` branch (plus a daily cron for sheet-only edits). The
-files use the data-team handoff schema (`PipelineName`, `Status`, `Wiki`,
-`CapacityBOEd`, …) with null-geometry rows dropped; no commit here is needed
-for data refreshes (raw.githubusercontent.com caches for ≤5 min and sends
-CORS headers). The GGIT map shows gas pipelines only — LNG terminals will get
-their own map separately.
+updates its `normalized` branch, plus a daily cron for sheet-only edits. The files use the data-team handoff schema (`PipelineName`, `Status`, `Wiki`, `CapacityBOEd`, …) with null-geometry rows dropped. raw.githubusercontent.com caches for up to 5 minutes and sends CORS headers. GitHub rejects files over 100 MB and these are about 70 MB each, so watch their size. The GGIT map shows gas pipelines only; LNG terminals will get their own map separately.
 
 **The ggit-goget map** overlays GOGET oil & gas extraction areas on the GGIT
 pipelines. Its `geojson:` key is an *array* of URLs (the shared shell merges
@@ -216,7 +211,7 @@ locally, so a regenerated geojson only shows up after it's pushed.
 - `trackers/<name>/config.js` — per-map config; overrides site-config
 - `scripts/build-pages.mjs` — assembles `_dist/` for Pages; auto-includes any
   `trackers/*/config.js` folder, so adding a new map is just a new folder
-- `.github/workflows/pages.yml` — deploys `_dist/` to Pages on push to `main`, with the v2 maps built into `_dist/v2/`; also runs hourly and redeploys when a v2 source file has changed
+- `.github/workflows/pages.yml` — deploys `_dist/` to Pages on push to `main`, with the v2 maps built into `_dist/v2/`; a push of new pipeline files starts it, and so does the daily data build when something changed
 - `v2/` — the gem-maps port ([`v2/README.md`](v2/README.md))
 - `.github/workflows/build-map-data.yml` — daily rebuild of the GOGET, GOGPT and LNG files from the database (plus the open Asana bulk uploads for GOGET)
 - `data/goget_bulk_asana/` — the upload week's Asana bulk files, saved through the Asana MCP server (committed)

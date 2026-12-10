@@ -1,7 +1,7 @@
 import type { MapConfig } from '../../src/lib/config.ts';
 import { PIPELINE_SHARED, PIPELINE_DATA, PIPELINE_COLORS, PIPELINE_STATUSES, pipelinePrep } from '../../src/lib/pipelines.ts';
 
-// Gas pipelines (GGIT), rebuilt by goit-ggit-data-ops whenever the route files change. Pipelines only:
+// Gas pipelines (GGIT), committed to trackers/ggit/ by goit-ggit-data-ops whenever the route files change. Pipelines only:
 // LNG terminals are not in this file.
 export const config: MapConfig = {
   ...PIPELINE_SHARED,

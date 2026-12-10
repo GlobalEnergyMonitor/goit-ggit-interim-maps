@@ -7,15 +7,14 @@
 import type { MapConfig, PrepConfig, FacetConfig, DetailItem } from './config.ts';
 import { MAP_DATA, PIPELINE_SHARED } from './pipelines.ts';
 
-const HERE = 'https://raw.githubusercontent.com/GlobalEnergyMonitor/oil-and-gas-maps/main/trackers';
 /** the source files, all rebuilt daily (the pipelines whenever a route changes) */
 export const SOURCES = {
-  pipelines: `${MAP_DATA}/ggit_map_latest.geojson`,
+  pipelines: `${MAP_DATA}/ggit/ggit_map_latest.geojson`,
   // field outlines, and centroid points for the fields that have no outline: each field is in exactly one
-  gogetAreas: `${HERE}/ggit-goget/goget_areas_latest.geojson`,
-  gogetPoints: `${HERE}/ggit-goget/goget_map_latest.geojson`,
-  plants: `${HERE}/ggit-goget-gogpt/gogpt_map_latest.geojson`,
-  lng: `${HERE}/ggit-goget-gogpt/lng_map_latest.geojson`,
+  gogetAreas: `${MAP_DATA}/ggit-goget/goget_areas_latest.geojson`,
+  gogetPoints: `${MAP_DATA}/ggit-goget/goget_map_latest.geojson`,
+  plants: `${MAP_DATA}/ggit-goget-gogpt/gogpt_map_latest.geojson`,
+  lng: `${MAP_DATA}/ggit-goget-gogpt/lng_map_latest.geojson`,
 };
 
 const GREY = '#8f8f8e', DARK = '#4b4b4b', RED = '#c74a48', ORANGE = '#fd7e14', LIGHT_RED = '#f28b82', YELLOW = '#fdda0d';

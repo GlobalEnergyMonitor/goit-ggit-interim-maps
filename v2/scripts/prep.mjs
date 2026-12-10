@@ -42,8 +42,12 @@ const regionOf = new Map(Object.entries(regions).flatMap(([r, cs]) => cs.map(c =
 // one source, or several GeoJSON files merged into one map (their features in the order listed)
 const srcs = [].concat(srcArg ?? P.source);
 const read = async src => {
-  console.log(`reading ${src}`);
-  if (!/^https?:/.test(src)) return readFileSync(src, 'utf8');
+  // in CI, a file of this repo is read from the checkout: raw.githubusercontent.com caches for about 5 minutes,
+  // so the build a push starts could otherwise bake in the previous version
+  const own = process.env.GITHUB_ACTIONS && src.match(/^https:\/\/raw\.githubusercontent\.com\/GlobalEnergyMonitor\/oil-and-gas-maps\/main\/(.+)$/);
+  const local = own ? join(ROOT, '..', own[1]) : /^https?:/.test(src) ? null : src;
+  console.log(`reading ${local ?? src}`);
+  if (local) return readFileSync(local, 'utf8');
   const r = await fetch(src);
   if (!r.ok) throw new Error(`${r.status} ${src}`);
   return r.text();

@@ -5,7 +5,7 @@ var config = {
        per terminal unit). All five files use the handoff-schema property names, so one
        config drives them together:
        - the GGIT pipelines file is the same auto-built one the ggit map uses (rebuilt by
-         goit-ggit-data-ops whenever pipeline routes or the sheet change);
+         goit-ggit-data-ops, which commits it into trackers/ggit/, whenever pipeline routes or the sheet change);
        - the two GOGET files are the ones the ggit-goget map already loads, read from
          that tracker's folder rather than copied here — see trackers/ggit-goget/config.js
          for how they're built and why each field appears exactly once;
@@ -16,7 +16,7 @@ var config = {
          map: the ggit map stays gas pipelines only.
        All four are rebuilt daily by .github/workflows/build-map-data.yml. */
     geojson: [
-        'https://raw.githubusercontent.com/GlobalEnergyMonitor/goit-ggit-data-ops/map-data/ggit_map_latest.geojson',
+        'https://raw.githubusercontent.com/GlobalEnergyMonitor/oil-and-gas-maps/main/trackers/ggit/ggit_map_latest.geojson',
         'https://raw.githubusercontent.com/GlobalEnergyMonitor/oil-and-gas-maps/main/trackers/ggit-goget/goget_areas_latest.geojson',
         'https://raw.githubusercontent.com/GlobalEnergyMonitor/oil-and-gas-maps/main/trackers/ggit-goget/goget_map_latest.geojson',
         'https://raw.githubusercontent.com/GlobalEnergyMonitor/oil-and-gas-maps/main/trackers/ggit-goget-gogpt/gogpt_map_latest.geojson',

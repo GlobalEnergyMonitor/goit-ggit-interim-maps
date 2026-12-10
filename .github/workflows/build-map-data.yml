@@ -7,10 +7,11 @@ name: build map data
 # GOGET files (see README, "The GOGET bulk uploads waiting to be loaded"), and
 # commits whatever changed. It never calls Asana: Asana is read only through
 # the Asana MCP server in a Claude session. The
-# combined maps load those files from raw.githubusercontent.com at runtime, so
-# no Pages deploy is needed (a push made with GITHUB_TOKEN wouldn't trigger
-# one anyway). The GGIT pipelines themselves come from the goit-ggit-data-ops
-# workflow, not from here.
+# trackers/ maps load those files from raw.githubusercontent.com at runtime, but
+# the v2 maps bake them in, so a commit is followed by starting the Pages
+# workflow (a push made with GITHUB_TOKEN doesn't trigger it by itself). The
+# pipeline files in trackers/goit/ and trackers/ggit/ are committed by the
+# goit-ggit-data-ops workflow, not by this one.
 #
 # Secret: GEM_READONLY_DB_URL (read-only GEM project DB role).
 #
@@ -23,6 +24,7 @@ on:
 
 permissions:
   contents: write
+  actions: write  # to start pages.yml
 
 concurrency:
   group: map-data
@@ -62,6 +64,8 @@ jobs:
           python3 scripts/build_lng_map_data.py
 
       - name: Commit and push if the data changed
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -73,5 +77,7 @@ jobs:
             echo "no data changes"
           else
             git commit -m "refresh map data"
+            git pull --rebase
             git push
+            gh workflow run pages.yml
           fi

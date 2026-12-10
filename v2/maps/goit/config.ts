@@ -1,7 +1,7 @@
 import type { MapConfig } from '../../src/lib/config.ts';
 import { PIPELINE_SHARED, PIPELINE_DATA, PIPELINE_COLORS, PIPELINE_STATUSES, pipelinePrep } from '../../src/lib/pipelines.ts';
 
-// Oil and NGL pipelines (GOIT), rebuilt by goit-ggit-data-ops whenever the route files change.
+// Oil and NGL pipelines (GOIT), committed to trackers/goit/ by goit-ggit-data-ops whenever the route files change.
 export const config: MapConfig = {
   ...PIPELINE_SHARED,
   slug: 'goit',

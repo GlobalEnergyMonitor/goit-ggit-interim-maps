@@ -28,7 +28,7 @@ The old maps fetch one large GeoJSON file in the browser and filter it in JavaSc
 - `source.geojson`: an exact copy of the file the build read, which the download buttons cut from. A map with several sources gets all their features in one file, in the order the config lists the sources.
 - `manifest.json`: when the source last changed, for the banner.
 
-So the data is a snapshot taken when the site was built, not read live. The Pages workflow checks every hour whether a source file has changed and rebuilds if so. A route edit therefore shows up within about an hour, where `trackers/` shows it within about five minutes. Wiring goit-ggit-data-ops to trigger the build would close that gap; it needs a token secret in that repo.
+So the data is a snapshot taken when the site was built, not read live. Every data change rebuilds the site: goit-ggit-data-ops pushes the pipeline files into `trackers/`, which starts the Pages workflow, and the daily data build here starts it when something changed. A change shows up once that build finishes, about 3 to 4 minutes later.
 
 ## What was carried over from the interim maps
 
@@ -78,7 +78,7 @@ Built data (`data/`, `public/data/`) and the fonts are not in git. The fonts com
 - `src/lib/data/engine.ts`: the only code that talks to facetful.
 - `src/lib/state.svelte.ts`: filters, search terms and the selection.
 - `src/lib/components/`: the map, panel, card, table, banner and search box.
-- `scripts/prep.mjs`: builds one map's data. `prep-all.mjs` runs it for every map, `stage.mjs` gzips the result for a deploy, `stale.mjs` is the hourly "has anything changed" check.
+- `scripts/prep.mjs`: builds one map's data. `prep-all.mjs` runs it for every map, `stage.mjs` gzips the result for a deploy.
 
 ## Adding a map
 

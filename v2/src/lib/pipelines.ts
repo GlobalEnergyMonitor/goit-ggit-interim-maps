@@ -2,10 +2,10 @@
 // Node prep script can import the map configs.
 //
 // Both read the data-team handoff schema (PipelineName, Status, Wiki, CapacityBOEd, ...) that
-// goit-ggit-data-ops publishes to its `map-data` branch.
+// goit-ggit-data-ops commits into trackers/goit/ and trackers/ggit/.
 import type { MapConfig, PrepConfig, DetailItem, TableColumn } from './config.ts';
 
-export const MAP_DATA = 'https://raw.githubusercontent.com/GlobalEnergyMonitor/goit-ggit-data-ops/map-data';
+export const MAP_DATA = 'https://raw.githubusercontent.com/GlobalEnergyMonitor/oil-and-gas-maps/main/trackers';
 
 const GREY = '#8f8f8e';
 /** status colours of the interim maps; the grey statuses share one legend entry */
@@ -27,7 +27,7 @@ const numberOrBlank = (v: string) => (/^-?\d+(\.\d+)?$/.test(v.trim()) ? v.trim(
 
 export function pipelinePrep(file: string): PrepConfig {
   return {
-    source: `${MAP_DATA}/${file}`,
+    source: `${MAP_DATA}/${file.split('_')[0]}/${file}`,
     // the handoff file has no coordinate columns: prep fills these with each line's midpoint
     lon: 'lon',
     lat: 'lat',
