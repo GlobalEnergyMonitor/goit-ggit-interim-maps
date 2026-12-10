@@ -170,7 +170,9 @@ def main():
     for stale in files_dir.glob('*.csv'):
         if stale not in keep:
             stale.unlink()
-    (args.out_dir / MANIFEST_NAME).write_text(json.dumps(entries, indent=1) + '\n')
+    # same order and spelling as apps_script/goget_drive_sync writes, so the two don't rewrite each other
+    entries.sort(key=lambda e: e['name'])
+    (args.out_dir / MANIFEST_NAME).write_text(json.dumps(entries, indent=1, ensure_ascii=False) + '\n')
 
     print(f'{len(listed)} csv files in Drive, {len(asana)} saved from Asana')
     if skipped:

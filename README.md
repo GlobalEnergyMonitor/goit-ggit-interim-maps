@@ -105,7 +105,19 @@ Since December 2026 the GOGET researchers post their bulk uploads in **two place
 
 The daily `build map data` workflow (`.github/workflows/build-map-data.yml`, 06:41 UTC, also `gh workflow run build-map-data.yml`) runs all four builders — GOGET outlines, GOGET centroids, GOGPT units, LNG terminals — fresh from the database on every run, and commits whichever of the four geojsons changed. It overlays whatever is committed in `data/goget_bulk_asana/`, `data/goget_bulk_drive/` and `data/goget_bulk_static/`. Before building it also checks the upload week's Drive folder and picks up any file whose name isn't among the committed Asana files; those are used for that build and not committed. A file replaced in Drive after it was attached to Asana is picked up too. Files that are only on Asana still need a refresh as above. It needs two repo secrets: `GEM_READONLY_DB_URL` (the database must accept connections from GitHub runners) and `GDRIVE_API_CREDENTIALS` (a Google service account, `gem-analysis@gem-analysis.iam.gserviceaccount.com`, which must have view access to each upload-week folder). If the folder can't be read, the run shows a warning and builds from the committed files.
 
-**A Mac also checks the Drive folder.** `bash scripts/install_goget_drive_sync.sh` installs a launchd job that every 3 hours (and at login) runs `scripts/goget_drive_sync.sh` in its own clone at `~/.local/share/goget-drive-sync`: it saves new files into `data/goget_bulk_drive/`, commits, pushes and starts the data build. It reads Drive with the `gws-gem` login, so it works whether or not the service account can see the folder. It shows a notification on failure and logs to `~/Library/Logs/goget-drive-sync.log`. A new upload week's folder still has to be added to `UPLOAD_WEEK_FOLDERS`.
+**A Mac also checks the Drive folder.** `bash scripts/install_goget_drive_sync.sh` installs a launchd job that every 3 hours (and at login) runs `scripts/goget_drive_sync.sh` in its own clone at `~/.local/share/goget-drive-sync`: it saves new files into `data/goget_bulk_drive/`, commits and pushes, and the push starts the data build. It reads Drive with the `gws-gem` login, so it works whether or not the service account can see the folder. It shows a notification on failure and logs to `~/Library/Logs/goget-drive-sync.log`. A new upload week's folder still has to be added to `UPLOAD_WEEK_FOLDERS`.
+
+### Setting up the Apps Script
+
+`apps_script/goget_drive_sync/` does the same from Google's side every 2 hours, as whoever sets it up, with no Mac and no service account. The two can run together; once the script works, the Mac job can be removed. Apps Script emails its owner when a timed run fails.
+
+1. On GitHub, create a fine-grained personal access token: resource owner GlobalEnergyMonitor, only the `oil-and-gas-maps` repository, permission "Contents: read and write". Note its expiry date.
+2. At [script.google.com](https://script.google.com), signed in with the work account, create a project. In Project Settings, tick "Show appsscript.json manifest file in editor".
+3. Paste `Code.gs` and `appsscript.json` over the project's two files.
+4. In Project Settings, add the script property `GITHUB_TOKEN` with the token as its value.
+5. In the editor, run `install` once and allow the permissions. The log should say "no new files" or list a commit.
+
+When a new upload week starts, add its folder id to `FOLDERS` in `Code.gs` (here and in the Apps Script project).
 
 **The ggit-goget-gogpt map** is the ggit-goget map with two more sources: GOGPT
 oil & gas power plants and GGIT LNG terminals. It reads the GGIT pipelines file

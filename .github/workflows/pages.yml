@@ -56,7 +56,8 @@ jobs:
         if: steps.v2.outcome == 'failure'
         env:
           # a data refresh: started by build-map-data, or a bot's push of a map file
-          DATA_REFRESH: ${{ github.event_name == 'workflow_dispatch' || github.event.head_commit.author.name == 'github-actions[bot]' }}
+          DATA_REFRESH: >-
+            ${{ github.event_name == 'workflow_dispatch' || github.event.head_commit.author.name == 'github-actions[bot]' || startsWith(github.event.head_commit.message, 'goget: add new bulk upload files') }}
         run: |
           if [ "$DATA_REFRESH" = "true" ]; then
             echo "::error::v2 maps failed to build on a data refresh; leaving the live site as it is"

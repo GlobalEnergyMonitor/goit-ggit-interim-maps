@@ -1,6 +1,6 @@
 #!/bin/bash
-# Pick up new GOGET bulk-upload files from the upload week's Drive folder, commit and push them, and start
-# the data build. Run on a Mac by launchd (scripts/install_goget_drive_sync.sh), in its own clone so it
+# Pick up new GOGET bulk-upload files from the upload week's Drive folder, commit and push them, which
+# starts the data build. Run on a Mac by launchd (scripts/install_goget_drive_sync.sh), in its own clone so it
 # never touches a working checkout. Reads Drive with the read-only gws-gem login.
 set -euo pipefail
 
@@ -18,8 +18,7 @@ main() {
     if [ -n "$(git log '@{u}..' --oneline)" ]; then
         git pull -q --rebase
         git push -q
-        gh workflow run build-map-data.yml
-        echo "pushed new files and started the data build"
+        echo "pushed new files; the push starts the data build"
     fi
 }
 main

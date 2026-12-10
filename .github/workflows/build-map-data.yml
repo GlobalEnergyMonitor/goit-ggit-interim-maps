@@ -22,6 +22,10 @@ on:
   schedule:
     - cron: "41 6 * * *"
   workflow_dispatch:
+  # new bulk-upload files pushed by the Apps Script or the Mac job
+  push:
+    branches: ["main"]
+    paths: ["data/goget_bulk_drive/**"]
 
 permissions:
   contents: write

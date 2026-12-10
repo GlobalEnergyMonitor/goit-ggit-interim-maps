@@ -218,4 +218,5 @@ _standalone/
 # v2/ (the gem-maps port) is a Node project: keep what the Python template above would ignore.
 # Its own .gitignore covers node_modules, built data and the dist folder.
 !v2/**/*.json
+!apps_script/**/appsscript.json
 !v2/src/lib/
