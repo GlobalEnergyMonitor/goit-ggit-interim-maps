@@ -13,7 +13,8 @@ name: build map data
 # pipeline files in trackers/goit/ and trackers/ggit/ are committed by the
 # goit-ggit-data-ops workflow, not by this one.
 #
-# Secret: GEM_READONLY_DB_URL (read-only GEM project DB role).
+# Secrets: GEM_READONLY_DB_URL (read-only GEM project DB role) and
+# GDRIVE_API_CREDENTIALS (Google service-account JSON, for the Drive folder).
 #
 # Manual run: gh workflow run build-map-data.yml
 
@@ -51,7 +52,16 @@ jobs:
       - name: Install dependencies
         # SQLAlchemy 2.1 made psycopg (v3) the default postgresql driver, while
         # gem-db-ops lists psycopg2 — install both so either resolves
-        run: pip install sqlalchemy psycopg2-binary "psycopg[binary]" shapely
+        run: pip install sqlalchemy psycopg2-binary "psycopg[binary]" shapely google-auth requests
+
+      # Files in the upload week's Drive folder that aren't among the committed Asana files are
+      # fetched for this build only. A failure warns and builds from the committed copies.
+      - name: Check the GOGET upload week's Drive folder
+        env:
+          GDRIVE_API_CREDENTIALS: ${{ secrets.GDRIVE_API_CREDENTIALS }}
+        run: |
+          python3 scripts/drive_goget_bulk_uploads.py ||
+            echo "::warning::could not check the GOGET upload week's Drive folder; built from the committed files only"
 
       - name: Build GOGET outlines and centroids, GOGPT units, LNG terminals
         env:

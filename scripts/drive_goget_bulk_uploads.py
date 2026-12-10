@@ -12,9 +12,11 @@ exported as CSV) into data/goget_bulk_drive/, which is committed like the Asana
 files, so the daily build overlays them too. Files no longer Drive-only are
 removed from there.
 
-Run it after saving the Asana files. It reads Drive through the `gws` CLI with
-the read-only work account config (~/.config/gws-gem); CI has no Google login,
-which is why the files are committed.
+Run it after saving the Asana files. With GDRIVE_API_CREDENTIALS set (the
+service-account JSON, as in CI) it reads Drive as that account, which must have
+view access to the folder; otherwise it uses the `gws` CLI with the read-only
+work account config (~/.config/gws-gem). The daily build runs it before the
+GOGET builders and uses what it saves without committing it.
 
     python3 scripts/drive_goget_bulk_uploads.py
     python3 scripts/drive_goget_bulk_uploads.py --folder <id>
@@ -48,7 +50,32 @@ GWS_ENV = {
 }
 
 
+def service_account_call(verb, params, output=None):
+    """The same `drive files list|get|export` calls, over the REST API as the service account."""
+    from google.auth.transport.requests import AuthorizedSession
+    from google.oauth2 import service_account
+    credentials = service_account.Credentials.from_service_account_info(
+        json.loads(os.environ['GDRIVE_API_CREDENTIALS']),
+        scopes=['https://www.googleapis.com/auth/drive.readonly'])
+    file_id = params.pop('fileId', None)
+    url = 'https://www.googleapis.com/drive/v3/files'
+    if file_id:
+        url += f'/{file_id}' + ('/export' if verb == 'export' else '')
+    query = {k: str(v).lower() if isinstance(v, bool) else v for k, v in params.items()}
+    response = AuthorizedSession(credentials).get(url, params=query, timeout=120)
+    if not response.ok:
+        sys.exit(f'Drive {verb} failed ({response.status_code}) for {file_id or "a folder listing"}: '
+                 f'is it shared with {credentials.service_account_email}?')
+    if output:
+        Path(output).write_bytes(response.content)
+        return {}
+    return response.json()
+
+
 def gws(*args):
+    if os.environ.get('GDRIVE_API_CREDENTIALS'):
+        output = args[args.index('--output') + 1] if '--output' in args else None
+        return service_account_call(args[2], json.loads(args[args.index('--params') + 1]), output)
     result = subprocess.run(['gws', *args], capture_output=True, text=True,
                             env={**os.environ, **GWS_ENV})
     if result.returncode != 0:
@@ -104,6 +131,10 @@ def main():
     files_dir.mkdir(parents=True, exist_ok=True)
     listed, entries, skipped = {}, [], []
     for folder_id in args.folders or UPLOAD_WEEK_FOLDERS:
+        # listing a folder the login can't see returns nothing rather than failing, which would
+        # drop every saved Drive file: ask for the folder itself first
+        gws('drive', 'files', 'get', '--params',
+            json.dumps({'fileId': folder_id, 'fields': 'id', 'supportsAllDrives': True}))
         for item in list_folder(folder_id):
             is_csv = item['name'].lower().endswith('.csv') or item['mimeType'] in ('text/csv', SHEET_MIME)
             if not is_csv:
