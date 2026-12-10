@@ -34,6 +34,8 @@ What is applied, keyed on the GEM unit id (L1000…):
     to million bbl/y and million m³/y and summed into the million boe/y
     capacity. Reserves, cumulative production, LPG, NGL and energy units are
     reported and skipped;
+  * name changes (GEM id + Base Name) — the base name is swapped into the
+    map name, keeping the fuel/type/location suffix the website adds;
   * deletions — the feature is dropped;
   * brand-new assets without a GEM id yet (name + coordinates) — added as
     centroids with an empty wiki link.
@@ -87,7 +89,10 @@ csv.field_size_limit(sys.maxsize)  # WKT cells run to hundreds of KB
 NO_STATUS = 'not found'
 
 # Columns that carry the GEM unit id, in the order they're tried.
-ID_COLUMNS = ('Unit ID', 'Project ID', 'Database ID', 'GEM Project ID')
+ID_COLUMNS = ('Unit ID', 'Project ID', 'Database ID', 'GEM Project ID', 'GEM location ID')
+
+# Columns that carry a field's base name: a rename file, or a new asset's name.
+NAME_COLUMNS = ('Base Name', 'GOGET Name', 'Project Name')
 
 # The data team's export used these factors (checked against its March 2026
 # GOGET map export, which the database builders replaced in October 2026):
@@ -226,6 +231,8 @@ def classify(header):
         return 'operator'
     if has_id and 'Status' in cols:
         return 'status'
+    if has_id and any(c in cols for c in NAME_COLUMNS):
+        return 'name'
     if has_id and len(cols) == 1:
         return 'deletion'
     return None
@@ -259,11 +266,38 @@ def unit_id(row):
 
 def government_id_key(row):
     """Production key for a new asset that has no GEM id yet: its temporary
-    government unit id, a column whose header starts 'Government unit ID'."""
+    government unit id, a column whose header starts 'Government unit ID'.
+    A new-assets file without that column carries the same id in its other
+    IDs instead ('TX RRC: 31913800_103285'), so fall back to that."""
     for col, value in row.items():
         if col.startswith('Government unit ID') and _norm(value):
             return 'gov:' + _norm(value)
+    for col, value in row.items():
+        if col.startswith('Project Other IDs') and _norm(value):
+            first = _norm(value).split(';')[0]
+            return 'gov:' + _norm(first.split(':', 1)[-1])
     return ''
+
+
+def row_name(row):
+    for col in NAME_COLUMNS:
+        value = _norm(row.get(col))
+        if value:
+            return value
+    return ''
+
+
+# The website's full GOGET name is the base name plus fuel, unit type and
+# location: 'Brachfield S.E. (Cotton Valley) - Buckhorn Operating Oil and Gas
+# Asset (Texas, United States)'.
+NAME_SUFFIX_RE = re.compile(r' (?:Oil and Gas|Oil|Gas) \w+ \([^()]*\)$')
+
+
+def full_name(base, fuel, unit_type, subnational, country):
+    words = ' '.join(w if w == 'and' else w.capitalize() for w in _lower(fuel).split())
+    kind = _lower(unit_type).capitalize() or 'Asset'
+    where = ', '.join(p for p in (subnational, country) if p)
+    return ' '.join(p for p in (base, words, kind) if p) + (f' ({where})' if where else '')
 
 
 def parse_quantity(text):
@@ -380,6 +414,7 @@ class BulkOverlay:
         self.status = {}           # id -> (stamp, [entries])
         self.production = {}       # id -> (stamp, {'oil': (value, year), 'gas': (value, year)})
         self.deleted = {}          # id -> stamp
+        self.names = {}            # id -> (stamp, base name)
         self.new_assets = []       # (stamp, row dict)
         self.skipped_production = Counter()   # (fuel, unit, kind) -> rows
         self._company_names = None
@@ -462,8 +497,9 @@ class BulkOverlay:
             status = STATUS_ALIASES.get(status, status)
             if not uid or not status:
                 continue
-            substatus = _lower(row.get('Sub Status') or row.get('Sub status') or row.get('Status detail'))
-            year = parse_quantity(row.get('Year') or row.get('Status year'))
+            substatus = _lower(row.get('Sub Status') or row.get('Sub status') or row.get('Substatus')
+                               or row.get('Status detail'))
+            year = parse_quantity(row.get('Year') or row.get('Status year') or row.get('Event Year'))
             per_unit[uid].append({'status': status, 'substatus': substatus,
                                   'year': int(year) if year else None})
         for uid, entries in per_unit.items():
@@ -510,10 +546,16 @@ class BulkOverlay:
             if uid:
                 self.deleted[uid] = max(stamp, self.deleted.get(uid, stamp))
 
+    def _take_name(self, stamp, rows, entry):
+        for row in rows:
+            uid, name = unit_id(row), row_name(row)
+            if uid and name:
+                self._put(self.names, uid, stamp, name)
+
     def _take_new_asset(self, stamp, rows, entry):
         for row in rows:
             lat, lon = parse_quantity(row.get('Latitude')), parse_quantity(row.get('Longitude'))
-            if _norm(row.get('Project Name')) and lat is not None and lon is not None:
+            if row_name(row) and lat is not None and lon is not None:
                 self.new_assets.append((stamp, row))
 
     # -- database lookups -----------------------------------------------------
@@ -610,6 +652,20 @@ class BulkOverlay:
         props['Operator'] = label
         return True
 
+    def apply_name(self, props, uid, old_base=''):
+        """Swap a renamed field's base name into its full map name."""
+        entry = self.names.get(uid)
+        if entry is None:
+            return False
+        current = props.get('PipelineName') or ''
+        if old_base and current.startswith(old_base):
+            suffix = current[len(old_base):]
+        else:
+            match = NAME_SUFFIX_RE.search(current)
+            suffix = match.group(0) if match else ''
+        props['PipelineName'] = entry[1] + suffix
+        return True
+
     def apply_production(self, props, uid):
         entry = self.production.get(uid)
         if entry is None:
@@ -651,9 +707,10 @@ class BulkOverlay:
             props = dict(template)
             entity = _norm(row.get('Operator GEM Entity ID'))
             country = _norm(row.get('Country/Area'))
-            subnational = _norm(row.get('Subnational Unit'))
+            subnational = _norm(row.get('Subnational Unit') or row.get('Subnational'))
             props.update({
-                'PipelineName': _norm(row.get('Project Name')),
+                'PipelineName': full_name(row_name(row), row.get('GOGET Fuel Type'),
+                                          row.get('GOGET Unit Type'), subnational, country),
                 'Status': NO_STATUS,
                 'ProjectID': '',
                 'CountriesOrAreas': country,
@@ -690,7 +747,8 @@ class BulkOverlay:
             lines.append(f"  {entry['created_at'][:10]}  {'(ignored)':<10} {entry['rows']:>5} rows  [{entry['source_dir']}] {entry.get('parent_name') or entry.get('task_name')} / {entry['name']}")
         lines.append(
             f'  units with: outlines {len(self.wkt)}, locations {len(self.latlon)}, operators {len(self.operator)}, '
-            f'status {len(self.status)}, production {len(self.production)}, deletions {len(self.deleted)}; '
+            f'status {len(self.status)}, production {len(self.production)}, names {len(self.names)}, '
+            f'deletions {len(self.deleted)}; '
             f'new assets {len(self.new_assets)}'
         )
         if self.skipped_production:

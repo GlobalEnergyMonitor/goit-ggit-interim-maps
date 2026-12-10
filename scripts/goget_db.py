@@ -183,6 +183,7 @@ def fetch_projects():
         projects[project_id] = {
             'project_id': project_id,
             'name': row['Unit Name'],
+            'base_name': row.get('Base Name') or '',
             'wiki': row['Wiki URL'],
             'subnational': row['Subnational unit'],
             'accuracy': row['Location accuracy'],

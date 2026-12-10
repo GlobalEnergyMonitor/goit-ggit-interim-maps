@@ -80,7 +80,7 @@ def main():
 
     features = []
     counts = {'not flagged for a wiki page': 0, 'no coordinates': 0, 'outlined instead': 0}
-    overlaid = {'deleted': 0, 'location': 0, 'operator': 0, 'status': 0, 'production': 0}
+    overlaid = {'deleted': 0, 'location': 0, 'name': 0, 'operator': 0, 'status': 0, 'production': 0}
     for project_id, row in projects.items():
         if project_id in bulk.deleted:
             overlaid['deleted'] += 1
@@ -106,6 +106,7 @@ def main():
         if not out_feature['geometry']['coordinates']:
             counts['no coordinates'] += 1
             continue
+        overlaid['name'] += bulk.apply_name(props, project_id, row['base_name'])
         overlaid['operator'] += bulk.apply_operator(props, project_id)
         # the bulk entries are merged into the full database timeline so the
         # status is read the same way as everywhere else

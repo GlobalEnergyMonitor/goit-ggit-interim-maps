@@ -149,7 +149,7 @@ def main():
     skipped_bad = []
     skipped_nonpolygon = []
     repaired_count = []
-    overlaid = {'outline': 0, 'deleted': 0, 'operator': 0, 'status': 0, 'production': 0, 'outline kept (db newer)': 0}
+    overlaid = {'outline': 0, 'deleted': 0, 'name': 0, 'operator': 0, 'status': 0, 'production': 0, 'outline kept (db newer)': 0}
     for row in rows:
         project_id, name, timeline, wkt, wkt_modified = (
             row['project_id'], row['name'], row['timeline'], row['wkt'], row['wkt_modified'])
@@ -202,6 +202,7 @@ def main():
 
         props = goget_db.feature_props(row)
         props.update(goget_db.point_only_props(project_id, production, parents))
+        overlaid['name'] += bulk.apply_name(props, project_id, row['base_name'])
         overlaid['operator'] += bulk.apply_operator(props, project_id)
         overlaid['status'] += bulk.apply_status(props, project_id, timeline)
         overlaid['production'] += bulk.apply_production(props, project_id)

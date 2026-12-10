@@ -1,0 +1,85 @@
+Unit ID,Production/Reserves,Year,Fuel Description,Quantity,Quantity Unit,Datasource,Notes,GOGET Name (temp),Government unit ID (temp)
+,production,2025,gas,45954724,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Ford West (Wolfcamp) - Coterra Energy Operating,31913800_103285
+,production,2025,gas,64913504,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Hawkville (Austin Chalk) - Caturus Energy,39744250_103593
+,production,2025,gas,51917668,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Hawkville (Eagleford Shale) - Caturus Energy,39744500_103593
+,production,2025,gas,39449704,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Hawkins - Mmgl East Texas Ii,39724001_102229
+,production,2025,gas,12019179,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Phantom (Wolfcamp) - Coterra Energy Operating,71052900_103285
+,production,2025,gas,4999062,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Spraberry (Trend Area) - Langford & Brigham Operating,85280300_102718
+,production,2025,gas,11937059,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Carthage (Haynesville Shale) - Rfe Operating,16032300_704776
+,production,2025,gas,11353650,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Carthage (Haynesville Shale) - Tgnr Panola,16032300_102948
+,production,2025,gas,945983,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),East Texas - Basa Resources,27302001_53974
+,production,2025,gas,3358111,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Phantom (Wolfcamp) - Jetta Operating,71052900_432283
+,production,2025,gas,79807,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Hastings West - Denbury Onshore,39603001_215343
+,production,2025,gas,464952,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Giddings (Eagleford) - Sage Natural Resources,34733610_743223
+,production,2025,gas,1497330,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Sandbar (Bone Spring) - Circle-S Energy,80544500_100703
+,production,2025,gas,4395453,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Lorenzo (Austin Chalk) - Troubadour Operating,54928500_871292
+,production,2025,gas,2583542,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Keystone (Consolidated) - Basin Oil & Gas Operating,49129150_54430
+,production,2025,gas,7655999,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Panhandle West - High River Res Operating,68831001_385674
+,production,2025,gas,2743255,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Hoefs T-K (Wolfcamp) - Upcurve Energy,41911500_878506
+,production,2025,gas,4685367,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Sandbar (Bone Spring) - Coterra Energy Operating,80544500_103285
+,production,2025,gas,0,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Oyster Bayou - Denbury Onshore,67947001_215343
+,production,2025,gas,1165839,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Sylvester East (Strawn) - Cholla Petroleum,87813500_150683
+,production,2025,gas,79207,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Stephens County Regular - Basa Resources,85948001_53974
+,production,2025,gas,1724226,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),June Ann (Pennsylvanian) - Moriah Operating,47684090_586557
+,production,2025,gas,1284724,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Phantom (Wolfcamp) - Amtex Energy,71052900_20522
+,production,2025,gas,4331382,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Oak Hill (Cotton Valley) - Rfe Operating,66461275_704776
+,production,2025,gas,4485511,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Carthage (Cotton Valley) - Tgnr Panola,16032174_102948
+,production,2025,gas,4624686,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Trawick (Pettit-Tp Cons.) - Urban Oil & Gas Group,90998500_879035
+,production,2025,gas,4332734,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Owen (Olmos) - Caturus Energy,67885400_103593
+,production,2025,gas,1700326,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Indio Tanks (Pearsall) - Formentera Operations,44510500_276959
+,production,2025,gas,1475802,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Wolfbone (Trend Area) - Upcurve Energy,98359800_878506
+,production,2025,gas,893599,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Two Georges (Bone Spring) - Admiral Permian Operating,92100050_100158
+,production,2025,gas,1236286,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Sugarkane (Eagle Ford) - Tidal Petroleum,86950600_859240
+,production,2025,gas,3114761,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Lake Pasture (H-434) - T-C Oil,51512902_833782
+,production,2025,gas,118602,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Howard Glasscock (Consolidated) - Citation Oil & Gas,42971200_154235
+,production,2025,gas,24646,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Anne Tandy (Strawn) - High River Res Operating,3025400_385674
+,production,2025,gas,3423534,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Newark East (Barnett Shale) - Formentera Operations,65280200_276959
+,production,2025,gas,429425,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Emma (Barnett Shale) - Admiral Permian Operating,28899040_100158
+,production,2025,gas,1059759,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Katz (Strawn) - Atlas Operating,48294600_36587
+,production,2025,gas,0,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Howard Glasscock (Consolidated) - Basa Resources,42971200_53974
+,production,2025,gas,1869056,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Alazan North (Deep Frio) - Headington Energy Partners,1097032_370061
+,production,2025,gas,2431324,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Woodlawn Sw. (Cotton Valley) - Rfe Operating,98570400_704776
+,production,2025,gas,553781,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Txl (Tubb) - Formentera Operations,88071696_276959
+,production,2025,gas,1717105,thousand cubic feet/y,TRRC-PDQ-2026,Gas production (Mcf/y) + Casinghead gas production (Mcf/y),Derby (Bone Spring) - Coterra Energy Operating,24366100_103285
+,production,2025,oil and condensate,5477507,bbl/y,TRRC-PDQ-2026,,Ford West (Wolfcamp) - Coterra Energy Operating,31913800_103285
+,production,2025,oil and condensate,0,bbl/y,TRRC-PDQ-2026,,Hawkville (Austin Chalk) - Caturus Energy,39744250_103593
+,production,2025,oil and condensate,155961,bbl/y,TRRC-PDQ-2026,,Hawkville (Eagleford Shale) - Caturus Energy,39744500_103593
+,production,2025,oil and condensate,2190920,bbl/y,TRRC-PDQ-2026,,Hawkins - Mmgl East Texas Ii,39724001_102229
+,production,2025,oil and condensate,1357417,bbl/y,TRRC-PDQ-2026,,Phantom (Wolfcamp) - Coterra Energy Operating,71052900_103285
+,production,2025,oil and condensate,1622070,bbl/y,TRRC-PDQ-2026,,Spraberry (Trend Area) - Langford & Brigham Operating,85280300_102718
+,production,2025,oil and condensate,1643,bbl/y,TRRC-PDQ-2026,,Carthage (Haynesville Shale) - Rfe Operating,16032300_704776
+,production,2025,oil and condensate,0,bbl/y,TRRC-PDQ-2026,,Carthage (Haynesville Shale) - Tgnr Panola,16032300_102948
+,production,2025,oil and condensate,1505877,bbl/y,TRRC-PDQ-2026,,East Texas - Basa Resources,27302001_53974
+,production,2025,oil and condensate,1043893,bbl/y,TRRC-PDQ-2026,,Phantom (Wolfcamp) - Jetta Operating,71052900_432283
+,production,2025,oil and condensate,1583635,bbl/y,TRRC-PDQ-2026,,Hastings West - Denbury Onshore,39603001_215343
+,production,2025,oil and condensate,1488288,bbl/y,TRRC-PDQ-2026,,Giddings (Eagleford) - Sage Natural Resources,34733610_743223
+,production,2025,oil and condensate,1107528,bbl/y,TRRC-PDQ-2026,,Sandbar (Bone Spring) - Circle-S Energy,80544500_100703
+,production,2025,oil and condensate,607046,bbl/y,TRRC-PDQ-2026,,Lorenzo (Austin Chalk) - Troubadour Operating,54928500_871292
+,production,2025,oil and condensate,872655,bbl/y,TRRC-PDQ-2026,,Keystone (Consolidated) - Basin Oil & Gas Operating,49129150_54430
+,production,2025,oil and condensate,14412,bbl/y,TRRC-PDQ-2026,,Panhandle West - High River Res Operating,68831001_385674
+,production,2025,oil and condensate,806061,bbl/y,TRRC-PDQ-2026,,Hoefs T-K (Wolfcamp) - Upcurve Energy,41911500_878506
+,production,2025,oil and condensate,381935,bbl/y,TRRC-PDQ-2026,,Sandbar (Bone Spring) - Coterra Energy Operating,80544500_103285
+,production,2025,oil and condensate,1009441,bbl/y,TRRC-PDQ-2026,,Oyster Bayou - Denbury Onshore,67947001_215343
+,production,2025,oil and condensate,799708,bbl/y,TRRC-PDQ-2026,,Sylvester East (Strawn) - Cholla Petroleum,87813500_150683
+,production,2025,oil and condensate,870636,bbl/y,TRRC-PDQ-2026,,Stephens County Regular - Basa Resources,85948001_53974
+,production,2025,oil and condensate,550771,bbl/y,TRRC-PDQ-2026,,June Ann (Pennsylvanian) - Moriah Operating,47684090_586557
+,production,2025,oil and condensate,611565,bbl/y,TRRC-PDQ-2026,,Phantom (Wolfcamp) - Amtex Energy,71052900_20522
+,production,2025,oil and condensate,88342,bbl/y,TRRC-PDQ-2026,,Oak Hill (Cotton Valley) - Rfe Operating,66461275_704776
+,production,2025,oil and condensate,36759,bbl/y,TRRC-PDQ-2026,,Carthage (Cotton Valley) - Tgnr Panola,16032174_102948
+,production,2025,oil and condensate,2,bbl/y,TRRC-PDQ-2026,,Trawick (Pettit-Tp Cons.) - Urban Oil & Gas Group,90998500_879035
+,production,2025,oil and condensate,3273,bbl/y,TRRC-PDQ-2026,,Owen (Olmos) - Caturus Energy,67885400_103593
+,production,2025,oil and condensate,406819,bbl/y,TRRC-PDQ-2026,,Indio Tanks (Pearsall) - Formentera Operations,44510500_276959
+,production,2025,oil and condensate,419945,bbl/y,TRRC-PDQ-2026,,Wolfbone (Trend Area) - Upcurve Energy,98359800_878506
+,production,2025,oil and condensate,490938,bbl/y,TRRC-PDQ-2026,,Two Georges (Bone Spring) - Admiral Permian Operating,92100050_100158
+,production,2025,oil and condensate,430608,bbl/y,TRRC-PDQ-2026,,Sugarkane (Eagle Ford) - Tidal Petroleum,86950600_859240
+,production,2025,oil and condensate,108387,bbl/y,TRRC-PDQ-2026,,Lake Pasture (H-434) - T-C Oil,51512902_833782
+,production,2025,oil and condensate,590795,bbl/y,TRRC-PDQ-2026,,Howard Glasscock (Consolidated) - Citation Oil & Gas,42971200_154235
+,production,2025,oil and condensate,570357,bbl/y,TRRC-PDQ-2026,,Anne Tandy (Strawn) - High River Res Operating,3025400_385674
+,production,2025,oil and condensate,733,bbl/y,TRRC-PDQ-2026,,Newark East (Barnett Shale) - Formentera Operations,65280200_276959
+,production,2025,oil and condensate,495449,bbl/y,TRRC-PDQ-2026,,Emma (Barnett Shale) - Admiral Permian Operating,28899040_100158
+,production,2025,oil and condensate,314514,bbl/y,TRRC-PDQ-2026,,Katz (Strawn) - Atlas Operating,48294600_36587
+,production,2025,oil and condensate,481039,bbl/y,TRRC-PDQ-2026,,Howard Glasscock (Consolidated) - Basa Resources,42971200_53974
+,production,2025,oil and condensate,109267,bbl/y,TRRC-PDQ-2026,,Alazan North (Deep Frio) - Headington Energy Partners,1097032_370061
+,production,2025,oil and condensate,9026,bbl/y,TRRC-PDQ-2026,,Woodlawn Sw. (Cotton Valley) - Rfe Operating,98570400_704776
+,production,2025,oil and condensate,318179,bbl/y,TRRC-PDQ-2026,,Txl (Tubb) - Formentera Operations,88071696_276959
+,production,2025,oil and condensate,95379,bbl/y,TRRC-PDQ-2026,,Derby (Bone Spring) - Coterra Energy Operating,24366100_103285

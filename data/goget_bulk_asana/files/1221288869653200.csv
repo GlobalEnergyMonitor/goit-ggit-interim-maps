@@ -1,0 +1,565 @@
+Unit ID,Production/Reserves,Year,Fuel Description,Quantity,Quantity Unit,Datasource,Notes
+L100000322096,production,2025,gas,20840226,thousand cubic feet/y,TexasRRCPDQ2025,"Gas production (Mcf/y) + Casinghead gas production (Mcf/y). The field has 2 distinct field numbers in the Texas RRC PDQ, but they are combined here: 85279200_100168: 14,502,988; 85280300_100168: 6,337,238. Those 2 values are combined as 20,840,226."
+L100000322117,production,2025,gas,2538009,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321957,production,2025,gas,14214540,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321977,production,2025,gas,20562708,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321825,production,2025,gas,23787963,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321464,production,2025,gas,16175424,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321692,production,2025,gas,21638856,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321822,production,2025,gas,16843634,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322131,production,2025,gas,3207508,thousand cubic feet/y,TexasRRCPDQ2025,"Gas production (Mcf/y) + Casinghead gas production (Mcf/y). The field has 2 distinct field numbers in the Texas RRC PDQ, but they are combined here: 85280300_660886: 3,201,208; 85279200_660886: 6,300. Those 2 values are combined as 3,207,508."
+L100000322107,production,2025,gas,4488705,thousand cubic feet/y,TexasRRCPDQ2025,"Gas production (Mcf/y) + Casinghead gas production (Mcf/y). The field has 2 distinct field numbers in the Texas RRC PDQ, but they are combined here: 85280300_280969: 4,425,692; 85279200_280969: 63,013. Those 2 values are combined as 4,488,705."
+L100000321685,production,2025,gas,14226453,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321492,production,2025,gas,12530831,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322025,production,2025,gas,11334447,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322070,production,2025,gas,7768604,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322136,production,2025,gas,1704288,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321986,production,2025,gas,7144419,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321751,production,2025,gas,937069,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322134,production,2025,gas,1640697,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322250,production,2025,gas,8545754,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321500,production,2025,gas,9198369,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321706,production,2025,gas,8978040,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322172,production,2025,gas,8033525,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321586,production,2025,gas,3937642,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321498,production,2025,gas,8277269,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322139,production,2025,gas,1459702,thousand cubic feet/y,TexasRRCPDQ2025,"Gas production (Mcf/y) + Casinghead gas production (Mcf/y). The existing GOGET record also carries TX RRC: 85279200_786697, with no 2025 production in this year's RRC data (or, on runs that cut at the threshold first, below the threshold), so it is not included."
+L100000321971,production,2025,gas,2280298,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322171,production,2025,gas,6633410,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321931,production,2025,gas,5468389,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321695,production,2025,gas,7163572,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321571,production,2025,gas,452740,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322170,production,2025,gas,5921990,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322166,production,2025,gas,3179831,thousand cubic feet/y,TexasRRCPDQ2025,"Gas production (Mcf/y) + Casinghead gas production (Mcf/y). The field has 2 distinct field numbers in the Texas RRC PDQ, but they are combined here: 85280301_102526: 2,657,700; 85280300_102526: 522,131. Those 2 values are combined as 3,179,831."
+L100000321688,production,2025,gas,6634028,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321693,production,2025,gas,6482721,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321481,production,2025,gas,5904670,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321955,production,2025,gas,4372060,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321558,production,2025,gas,1207324,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321958,production,2025,gas,4206826,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321484,production,2025,gas,5655984,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322023,production,2025,gas,2424895,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321905,production,2025,gas,1094574,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321573,production,2025,gas,1000645,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321656,production,2025,gas,1766638,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322204,production,2025,gas,5240009,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322239,production,2025,gas,2145371,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321609,production,2025,gas,3542208,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322220,production,2025,gas,1778310,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321770,production,2025,gas,3628381,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321721,production,2025,gas,1084143,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322113,production,2025,gas,1561217,thousand cubic feet/y,TexasRRCPDQ2025,"Gas production (Mcf/y) + Casinghead gas production (Mcf/y). The field has 2 distinct field numbers in the Texas RRC PDQ, but they are combined here: 85280300_102009: 1,400,666; 85280301_102009: 160,551. Those 2 values are combined as 1,561,217."
+L100000321922,production,2025,gas,4412972,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321482,production,2025,gas,4035537,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322142,production,2025,gas,1950078,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321937,production,2025,gas,4134939,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321728,production,2025,gas,2093381,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322156,production,2025,gas,3369616,thousand cubic feet/y,TexasRRCPDQ2025,"Gas production (Mcf/y) + Casinghead gas production (Mcf/y). The field has 2 distinct field numbers in the Texas RRC PDQ, but they are combined here: 85279201_100703: 3,369,616; 85279200_100703: 0. Those 2 values are combined as 3,369,616."
+L100000321718,production,2025,gas,3747791,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321743,production,2025,gas,3702289,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321641,production,2025,gas,3417490,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322222,production,2025,gas,3623821,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322123,production,2025,gas,1716902,thousand cubic feet/y,TexasRRCPDQ2025,"Gas production (Mcf/y) + Casinghead gas production (Mcf/y). The field has 2 distinct field numbers in the Texas RRC PDQ, but they are combined here: 85280300_630065: 1,576,173; 85279200_630065: 140,729. Those 2 values are combined as 1,716,902."
+L100000321466,production,2025,gas,1226486,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321774,production,2025,gas,2456346,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321824,production,2025,gas,3354503,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321445,production,2025,gas,1698181,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321812,production,2025,gas,2883571,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321741,production,2025,gas,1655637,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321809,production,2025,gas,2838669,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321800,production,2025,gas,3014093,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321699,production,2025,gas,3191673,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321644,production,2025,gas,350427,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321801,production,2025,gas,2751443,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321771,production,2025,gas,2896779,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321528,production,2025,gas,983199,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321917,production,2025,gas,2912933,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322228,production,2025,gas,2632580,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321738,production,2025,gas,840611,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322019,production,2025,gas,642523,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321911,production,2025,gas,2680232,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321956,production,2025,gas,1260821,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321717,production,2025,gas,2266264,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321947,production,2025,gas,413029,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321431,production,2025,gas,2039828,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321580,production,2025,gas,156144,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321554,production,2025,gas,151745,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321816,production,2025,gas,2469880,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321412,production,2025,gas,1264694,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321777,production,2025,gas,1753103,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321429,production,2025,gas,2248848,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321672,production,2025,gas,2294370,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321642,production,2025,gas,528186,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321829,production,2025,gas,2238073,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321921,production,2025,gas,2085964,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321946,production,2025,gas,2237765,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321679,production,2025,gas,2236892,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321967,production,2025,gas,1006051,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322199,production,2025,gas,0,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321826,production,2025,gas,2111615,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322174,production,2025,gas,2051550,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321760,production,2025,gas,100454,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322000,production,2025,gas,593496,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321671,production,2025,gas,105396,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321595,production,2025,gas,457579,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321993,production,2025,gas,1331360,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321659,production,2025,gas,1072381,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321420,production,2025,gas,2012329,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322173,production,2025,gas,1945670,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321639,production,2025,gas,1970595,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321934,production,2025,gas,1966200,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321753,production,2025,gas,887453,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321755,production,2025,gas,1738439,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322233,production,2025,gas,1944670,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321446,production,2025,gas,466932,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322040,production,2025,gas,1255653,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322211,production,2025,gas,788531,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321403,production,2025,gas,1604007,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321773,production,2025,gas,1334472,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321791,production,2025,gas,1880301,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321941,production,2025,gas,1867963,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321487,production,2025,gas,1806498,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322206,production,2025,gas,1745571,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322169,production,2025,gas,1284213,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321647,production,2025,gas,12262,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321483,production,2025,gas,1622317,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321778,production,2025,gas,1351927,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321677,production,2025,gas,1087465,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321443,production,2025,gas,984195,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321756,production,2025,gas,1656781,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321548,production,2025,gas,826900,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321683,production,2025,gas,31,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321807,production,2025,gas,1108129,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321719,production,2025,gas,1637100,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321531,production,2025,gas,634101,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321434,production,2025,gas,278628,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322232,production,2025,gas,1629098,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321675,production,2025,gas,673508,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321747,production,2025,gas,797433,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321546,production,2025,gas,1657523,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321444,production,2025,gas,563314,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321422,production,2025,gas,1651129,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321453,production,2025,gas,757540,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321489,production,2025,gas,1563253,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321803,production,2025,gas,1176234,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321933,production,2025,gas,1000163,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322092,production,2025,gas,994587,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321449,production,2025,gas,1582339,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321522,production,2025,gas,1295760,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322203,production,2025,gas,668217,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321948,production,2025,gas,916766,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322118,production,2025,gas,487097,thousand cubic feet/y,TexasRRCPDQ2025,"Gas production (Mcf/y) + Casinghead gas production (Mcf/y). The field has 2 distinct field numbers in the Texas RRC PDQ, but they are combined here: 85280300_562560: 487,097; 85279200_562560: 0. Those 2 values are combined as 487,097."
+L100000321927,production,2025,gas,1316395,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321810,production,2025,gas,1315385,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321405,production,2025,gas,1504390,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100001082505,production,2025,gas,294526,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321413,production,2025,gas,1484647,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321674,production,2025,gas,274333,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322200,production,2025,gas,428578,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321608,production,2025,gas,1281870,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322238,production,2025,gas,671563,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321427,production,2025,gas,1378743,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322230,production,2025,gas,1151422,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321577,production,2025,gas,202639,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321560,production,2025,gas,133547,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321474,production,2025,gas,1280868,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322226,production,2025,gas,372639,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321491,production,2025,gas,1300557,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321782,production,2025,gas,582379,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322150,production,2025,gas,800183,thousand cubic feet/y,TexasRRCPDQ2025,"Gas production (Mcf/y) + Casinghead gas production (Mcf/y). The field has 2 distinct field numbers in the Texas RRC PDQ, but they are combined here: 85280300_100109: 630,805; 85279200_100109: 169,378. Those 2 values are combined as 800,183."
+L100000321804,production,2025,gas,1016446,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321740,production,2025,gas,1353550,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321409,production,2025,gas,620326,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322079,production,2025,gas,1345733,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321619,production,2025,gas,749021,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321780,production,2025,gas,262640,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321906,production,2025,gas,1283016,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321952,production,2025,gas,441012,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322034,production,2025,gas,0,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322252,production,2025,gas,1188528,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321793,production,2025,gas,1166804,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321657,production,2025,gas,710160,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321432,production,2025,gas,1275245,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321653,production,2025,gas,896522,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321761,production,2025,gas,1099521,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321426,production,2025,gas,1256520,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321553,production,2025,gas,175380,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321676,production,2025,gas,392586,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321438,production,2025,gas,1240140,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322212,production,2025,gas,194763,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321521,production,2025,gas,1151756,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321486,production,2025,gas,1207495,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321415,production,2025,gas,1091083,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322024,production,2025,gas,1154998,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321607,production,2025,gas,268922,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322026,production,2025,gas,1134444,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321754,production,2025,gas,1064897,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321935,production,2025,gas,1193035,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321798,production,2025,gas,1116589,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321646,production,2025,gas,158466,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321776,production,2025,gas,879837,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322180,production,2025,gas,509796,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322108,production,2025,gas,477823,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321495,production,2025,gas,1031384,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321603,production,2025,gas,206774,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321618,production,2025,gas,636466,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321472,production,2025,gas,762652,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321519,production,2025,gas,1037849,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321606,production,2025,gas,353810,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321670,production,2025,gas,1035586,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321964,production,2025,gas,222878,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322116,production,2025,gas,307485,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322018,production,2025,gas,82576,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100001082507,production,2025,gas,83972,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321549,production,2025,gas,861948,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322195,production,2025,gas,962216,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321918,production,2025,gas,1013056,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321907,production,2025,gas,969899,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321682,production,2025,gas,984086,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321404,production,2025,gas,991042,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321648,production,2025,gas,891482,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321652,production,2025,gas,499574,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321786,production,2025,gas,381115,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322207,production,2025,gas,917241,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322234,production,2025,gas,887286,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321624,production,2025,gas,173468,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322017,production,2025,gas,897384,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321716,production,2025,gas,846685,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321951,production,2025,gas,823969,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321425,production,2025,gas,870529,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321621,production,2025,gas,447361,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322210,production,2025,gas,324255,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321709,production,2025,gas,809251,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321503,production,2025,gas,796950,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321626,production,2025,gas,551054,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322043,production,2025,gas,350550,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321411,production,2025,gas,674340,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322075,production,2025,gas,86640,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321995,production,2025,gas,268398,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322219,production,2025,gas,75183,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321749,production,2025,gas,12929,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321620,production,2025,gas,239895,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321802,production,2025,gas,20847,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321475,production,2025,gas,314792,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321726,production,2025,gas,233792,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322249,production,2025,gas,498702,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321469,production,2025,gas,418807,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322208,production,2025,gas,412699,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321476,production,2025,gas,218828,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321406,production,2025,gas,310151,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321643,production,2025,gas,91851,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321678,production,2025,gas,51862,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321612,production,2025,gas,129336,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321680,production,2025,gas,336184,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321501,production,2025,gas,331230,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321912,production,2025,gas,316727,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322054,production,2025,gas,93033,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321479,production,2025,gas,305442,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321625,production,2025,gas,31921,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321945,production,2025,gas,253052,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321534,production,2025,gas,135820,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321536,production,2025,gas,214913,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321478,production,2025,gas,181065,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321779,production,2025,gas,136241,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321928,production,2025,gas,130218,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321913,production,2025,gas,109087,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321926,production,2025,gas,87253,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321569,production,2025,gas,3040,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321401,production,2025,gas,1111,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322096,production,2025,oil and condensate,7471357,bbl/y,TexasRRCPDQ2025,"The field has 2 distinct field numbers in the Texas RRC PDQ, but they are combined here: 85279200_100168: 3,857,012; 85280300_100168: 3,614,345. Those 2 values are combined as 7,471,357."
+L100000322117,production,2025,oil and condensate,5562506,bbl/y,TexasRRCPDQ2025,
+L100000321957,production,2025,oil and condensate,3152929,bbl/y,TexasRRCPDQ2025,
+L100000321977,production,2025,oil and condensate,1537122,bbl/y,TexasRRCPDQ2025,
+L100000321825,production,2025,oil and condensate,228014,bbl/y,TexasRRCPDQ2025,
+L100000321464,production,2025,oil and condensate,1044750,bbl/y,TexasRRCPDQ2025,
+L100000321692,production,2025,oil and condensate,0,bbl/y,TexasRRCPDQ2025,
+L100000321822,production,2025,oil and condensate,0,bbl/y,TexasRRCPDQ2025,
+L100000322131,production,2025,oil and condensate,2206930,bbl/y,TexasRRCPDQ2025,"The field has 2 distinct field numbers in the Texas RRC PDQ, but they are combined here: 85280300_660886: 2,204,321; 85279200_660886: 2,609. Those 2 values are combined as 2,206,930."
+L100000322107,production,2025,oil and condensate,1830423,bbl/y,TexasRRCPDQ2025,"The field has 2 distinct field numbers in the Texas RRC PDQ, but they are combined here: 85280300_280969: 1,772,879; 85279200_280969: 57,544. Those 2 values are combined as 1,830,423."
+L100000321685,production,2025,oil and condensate,0,bbl/y,TexasRRCPDQ2025,
+L100000321492,production,2025,oil and condensate,110656,bbl/y,TexasRRCPDQ2025,
+L100000322025,production,2025,oil and condensate,96657,bbl/y,TexasRRCPDQ2025,
+L100000322070,production,2025,oil and condensate,502575,bbl/y,TexasRRCPDQ2025,
+L100000322136,production,2025,oil and condensate,1404430,bbl/y,TexasRRCPDQ2025,
+L100000321986,production,2025,oil and condensate,464146,bbl/y,TexasRRCPDQ2025,
+L100000321751,production,2025,oil and condensate,1483907,bbl/y,TexasRRCPDQ2025,
+L100000322134,production,2025,oil and condensate,1309393,bbl/y,TexasRRCPDQ2025,
+L100000322250,production,2025,oil and condensate,154774,bbl/y,TexasRRCPDQ2025,
+L100000321500,production,2025,oil and condensate,0,bbl/y,TexasRRCPDQ2025,
+L100000321706,production,2025,oil and condensate,0,bbl/y,TexasRRCPDQ2025,
+L100000322172,production,2025,oil and condensate,134113,bbl/y,TexasRRCPDQ2025,
+L100000321586,production,2025,oil and condensate,811083,bbl/y,TexasRRCPDQ2025,
+L100000321498,production,2025,oil and condensate,0,bbl/y,TexasRRCPDQ2025,
+L100000322139,production,2025,oil and condensate,1001097,bbl/y,TexasRRCPDQ2025,"The existing GOGET record also carries TX RRC: 85279200_786697, with no 2025 production in this year's RRC data (or, on runs that cut at the threshold first, below the threshold), so it is not included."
+L100000321971,production,2025,oil and condensate,862312,bbl/y,TexasRRCPDQ2025,
+L100000322171,production,2025,oil and condensate,115365,bbl/y,TexasRRCPDQ2025,
+L100000321931,production,2025,oil and condensate,294958,bbl/y,TexasRRCPDQ2025,
+L100000321695,production,2025,oil and condensate,0,bbl/y,TexasRRCPDQ2025,
+L100000321571,production,2025,oil and condensate,1067536,bbl/y,TexasRRCPDQ2025,
+L100000322170,production,2025,oil and condensate,126815,bbl/y,TexasRRCPDQ2025,
+L100000322166,production,2025,oil and condensate,1064943,bbl/y,TexasRRCPDQ2025,"The field has 2 distinct field numbers in the Texas RRC PDQ, but they are combined here: 85280301_102526: 662,689; 85280300_102526: 402,254. Those 2 values are combined as 1,064,943."
+L100000321688,production,2025,oil and condensate,78,bbl/y,TexasRRCPDQ2025,
+L100000321693,production,2025,oil and condensate,0,bbl/y,TexasRRCPDQ2025,
+L100000321481,production,2025,oil and condensate,86314,bbl/y,TexasRRCPDQ2025,
+L100000321955,production,2025,oil and condensate,283901,bbl/y,TexasRRCPDQ2025,
+L100000321558,production,2025,oil and condensate,803735,bbl/y,TexasRRCPDQ2025,
+L100000321958,production,2025,oil and condensate,302387,bbl/y,TexasRRCPDQ2025,
+L100000321484,production,2025,oil and condensate,30017,bbl/y,TexasRRCPDQ2025,
+L100000322023,production,2025,oil and condensate,516638,bbl/y,TexasRRCPDQ2025,
+L100000321905,production,2025,oil and condensate,731033,bbl/y,TexasRRCPDQ2025,
+L100000321573,production,2025,oil and condensate,732340,bbl/y,TexasRRCPDQ2025,
+L100000321656,production,2025,oil and condensate,597602,bbl/y,TexasRRCPDQ2025,
+L100000322204,production,2025,oil and condensate,0,bbl/y,TexasRRCPDQ2025,
+L100000322239,production,2025,oil and condensate,505805,bbl/y,TexasRRCPDQ2025,
+L100000321609,production,2025,oil and condensate,210645,bbl/y,TexasRRCPDQ2025,
+L100000322220,production,2025,oil and condensate,499680,bbl/y,TexasRRCPDQ2025,
+L100000321770,production,2025,oil and condensate,180815,bbl/y,TexasRRCPDQ2025,
+L100000321721,production,2025,oil and condensate,579233,bbl/y,TexasRRCPDQ2025,
+L100000322113,production,2025,oil and condensate,635945,bbl/y,TexasRRCPDQ2025,"The field has 2 distinct field numbers in the Texas RRC PDQ, but they are combined here: 85280300_102009: 524,734; 85280301_102009: 111,211. Those 2 values are combined as 635,945."
+L100000321922,production,2025,oil and condensate,2817,bbl/y,TexasRRCPDQ2025,
+L100000321482,production,2025,oil and condensate,49590,bbl/y,TexasRRCPDQ2025,
+L100000322142,production,2025,oil and condensate,381321,bbl/y,TexasRRCPDQ2025,
+L100000321937,production,2025,oil and condensate,0,bbl/y,TexasRRCPDQ2025,
+L100000321728,production,2025,oil and condensate,337395,bbl/y,TexasRRCPDQ2025,
+L100000322156,production,2025,oil and condensate,120660,bbl/y,TexasRRCPDQ2025,"The field has 2 distinct field numbers in the Texas RRC PDQ, but they are combined here: 85279201_100703: 120,660; 85279200_100703: 0. Those 2 values are combined as 120,660."
+L100000321718,production,2025,oil and condensate,44844,bbl/y,TexasRRCPDQ2025,
+L100000321743,production,2025,oil and condensate,50840,bbl/y,TexasRRCPDQ2025,
+L100000321641,production,2025,oil and condensate,75504,bbl/y,TexasRRCPDQ2025,
+L100000322222,production,2025,oil and condensate,11184,bbl/y,TexasRRCPDQ2025,
+L100000322123,production,2025,oil and condensate,371980,bbl/y,TexasRRCPDQ2025,"The field has 2 distinct field numbers in the Texas RRC PDQ, but they are combined here: 85280300_630065: 325,869; 85279200_630065: 46,111. Those 2 values are combined as 371,980."
+L100000321466,production,2025,oil and condensate,377340,bbl/y,TexasRRCPDQ2025,
+L100000321774,production,2025,oil and condensate,166695,bbl/y,TexasRRCPDQ2025,
+L100000321824,production,2025,oil and condensate,11923,bbl/y,TexasRRCPDQ2025,
+L100000321445,production,2025,oil and condensate,286123,bbl/y,TexasRRCPDQ2025,
+L100000321812,production,2025,oil and condensate,75104,bbl/y,TexasRRCPDQ2025,
+L100000321741,production,2025,oil and condensate,276087,bbl/y,TexasRRCPDQ2025,
+L100000321809,production,2025,oil and condensate,70218,bbl/y,TexasRRCPDQ2025,
+L100000321800,production,2025,oil and condensate,40389,bbl/y,TexasRRCPDQ2025,
+L100000321699,production,2025,oil and condensate,0,bbl/y,TexasRRCPDQ2025,
+L100000321644,production,2025,oil and condensate,451621,bbl/y,TexasRRCPDQ2025,
+L100000321801,production,2025,oil and condensate,51384,bbl/y,TexasRRCPDQ2025,
+L100000321771,production,2025,oil and condensate,19879,bbl/y,TexasRRCPDQ2025,
+L100000321528,production,2025,oil and condensate,335055,bbl/y,TexasRRCPDQ2025,
+L100000321917,production,2025,oil and condensate,13260,bbl/y,TexasRRCPDQ2025,
+L100000322228,production,2025,oil and condensate,55630,bbl/y,TexasRRCPDQ2025,
+L100000321738,production,2025,oil and condensate,341994,bbl/y,TexasRRCPDQ2025,
+L100000322019,production,2025,oil and condensate,368717,bbl/y,TexasRRCPDQ2025,
+L100000321911,production,2025,oil and condensate,14859,bbl/y,TexasRRCPDQ2025,
+L100000321956,production,2025,oil and condensate,249575,bbl/y,TexasRRCPDQ2025,
+L100000321717,production,2025,oil and condensate,80012,bbl/y,TexasRRCPDQ2025,
+L100000321947,production,2025,oil and condensate,359251,bbl/y,TexasRRCPDQ2025,
+L100000321431,production,2025,oil and condensate,83159,bbl/y,TexasRRCPDQ2025,
+L100000321580,production,2025,oil and condensate,396236,bbl/y,TexasRRCPDQ2025,
+L100000321554,production,2025,oil and condensate,391666,bbl/y,TexasRRCPDQ2025,
+L100000321816,production,2025,oil and condensate,232,bbl/y,TexasRRCPDQ2025,
+L100000321412,production,2025,oil and condensate,198250,bbl/y,TexasRRCPDQ2025,
+L100000321777,production,2025,oil and condensate,110559,bbl/y,TexasRRCPDQ2025,
+L100000321429,production,2025,oil and condensate,18982,bbl/y,TexasRRCPDQ2025,
+L100000321672,production,2025,oil and condensate,10493,bbl/y,TexasRRCPDQ2025,
+L100000321642,production,2025,oil and condensate,300494,bbl/y,TexasRRCPDQ2025,
+L100000321829,production,2025,oil and condensate,12511,bbl/y,TexasRRCPDQ2025,
+L100000321921,production,2025,oil and condensate,28242,bbl/y,TexasRRCPDQ2025,
+L100000321946,production,2025,oil and condensate,0,bbl/y,TexasRRCPDQ2025,
+L100000321679,production,2025,oil and condensate,0,bbl/y,TexasRRCPDQ2025,
+L100000321967,production,2025,oil and condensate,203491,bbl/y,TexasRRCPDQ2025,
+L100000322199,production,2025,oil and condensate,363976,bbl/y,TexasRRCPDQ2025,
+L100000321826,production,2025,oil and condensate,4238,bbl/y,TexasRRCPDQ2025,
+L100000322174,production,2025,oil and condensate,11102,bbl/y,TexasRRCPDQ2025,
+L100000321760,production,2025,oil and condensate,334273,bbl/y,TexasRRCPDQ2025,
+L100000322000,production,2025,oil and condensate,251299,bbl/y,TexasRRCPDQ2025,
+L100000321671,production,2025,oil and condensate,331274,bbl/y,TexasRRCPDQ2025,
+L100000321595,production,2025,oil and condensate,268400,bbl/y,TexasRRCPDQ2025,
+L100000321993,production,2025,oil and condensate,122784,bbl/y,TexasRRCPDQ2025,
+L100000321659,production,2025,oil and condensate,165239,bbl/y,TexasRRCPDQ2025,
+L100000321420,production,2025,oil and condensate,99,bbl/y,TexasRRCPDQ2025,
+L100000322173,production,2025,oil and condensate,8429,bbl/y,TexasRRCPDQ2025,
+L100000321639,production,2025,oil and condensate,975,bbl/y,TexasRRCPDQ2025,
+L100000321934,production,2025,oil and condensate,216,bbl/y,TexasRRCPDQ2025,
+L100000321753,production,2025,oil and condensate,179612,bbl/y,TexasRRCPDQ2025,
+L100000321755,production,2025,oil and condensate,37824,bbl/y,TexasRRCPDQ2025,
+L100000322233,production,2025,oil and condensate,3042,bbl/y,TexasRRCPDQ2025,
+L100000321446,production,2025,oil and condensate,248461,bbl/y,TexasRRCPDQ2025,
+L100000322040,production,2025,oil and condensate,111284,bbl/y,TexasRRCPDQ2025,
+L100000322211,production,2025,oil and condensate,186893,bbl/y,TexasRRCPDQ2025,
+L100000321403,production,2025,oil and condensate,50190,bbl/y,TexasRRCPDQ2025,
+L100000321773,production,2025,oil and condensate,93393,bbl/y,TexasRRCPDQ2025,
+L100000321791,production,2025,oil and condensate,218,bbl/y,TexasRRCPDQ2025,
+L100000321941,production,2025,oil and condensate,1386,bbl/y,TexasRRCPDQ2025,
+L100000321487,production,2025,oil and condensate,9299,bbl/y,TexasRRCPDQ2025,
+L100000322206,production,2025,oil and condensate,14364,bbl/y,TexasRRCPDQ2025,
+L100000322169,production,2025,oil and condensate,91085,bbl/y,TexasRRCPDQ2025,
+L100000321647,production,2025,oil and condensate,302614,bbl/y,TexasRRCPDQ2025,
+L100000321483,production,2025,oil and condensate,33330,bbl/y,TexasRRCPDQ2025,
+L100000321778,production,2025,oil and condensate,77821,bbl/y,TexasRRCPDQ2025,
+L100000321677,production,2025,oil and condensate,120182,bbl/y,TexasRRCPDQ2025,
+L100000321443,production,2025,oil and condensate,136265,bbl/y,TexasRRCPDQ2025,
+L100000321756,production,2025,oil and condensate,20698,bbl/y,TexasRRCPDQ2025,
+L100000321548,production,2025,oil and condensate,158082,bbl/y,TexasRRCPDQ2025,
+L100000321683,production,2025,oil and condensate,287984,bbl/y,TexasRRCPDQ2025,
+L100000321807,production,2025,oil and condensate,102324,bbl/y,TexasRRCPDQ2025,
+L100000321719,production,2025,oil and condensate,14054,bbl/y,TexasRRCPDQ2025,
+L100000321531,production,2025,oil and condensate,180860,bbl/y,TexasRRCPDQ2025,
+L100000321434,production,2025,oil and condensate,238635,bbl/y,TexasRRCPDQ2025,
+L100000322232,production,2025,oil and condensate,12473,bbl/y,TexasRRCPDQ2025,
+L100000321675,production,2025,oil and condensate,168657,bbl/y,TexasRRCPDQ2025,
+L100000321747,production,2025,oil and condensate,147523,bbl/y,TexasRRCPDQ2025,
+L100000321546,production,2025,oil and condensate,1344,bbl/y,TexasRRCPDQ2025,
+L100000321444,production,2025,oil and condensate,182501,bbl/y,TexasRRCPDQ2025,
+L100000321422,production,2025,oil and condensate,0,bbl/y,TexasRRCPDQ2025,
+L100000321453,production,2025,oil and condensate,147243,bbl/y,TexasRRCPDQ2025,
+L100000321489,production,2025,oil and condensate,8391,bbl/y,TexasRRCPDQ2025,
+L100000321803,production,2025,oil and condensate,72641,bbl/y,TexasRRCPDQ2025,
+L100000321933,production,2025,oil and condensate,98271,bbl/y,TexasRRCPDQ2025,
+L100000322092,production,2025,oil and condensate,98796,bbl/y,TexasRRCPDQ2025,
+L100000321449,production,2025,oil and condensate,160,bbl/y,TexasRRCPDQ2025,
+L100000321522,production,2025,oil and condensate,47611,bbl/y,TexasRRCPDQ2025,
+L100000322203,production,2025,oil and condensate,150637,bbl/y,TexasRRCPDQ2025,
+L100000321948,production,2025,oil and condensate,107028,bbl/y,TexasRRCPDQ2025,
+L100000322118,production,2025,oil and condensate,177835,bbl/y,TexasRRCPDQ2025,"The field has 2 distinct field numbers in the Texas RRC PDQ, but they are combined here: 85280300_562560: 177,835; 85279200_562560: 0. Those 2 values are combined as 177,835."
+L100000321927,production,2025,oil and condensate,34462,bbl/y,TexasRRCPDQ2025,
+L100000321810,production,2025,oil and condensate,32296,bbl/y,TexasRRCPDQ2025,
+L100000321405,production,2025,oil and condensate,0,bbl/y,TexasRRCPDQ2025,
+L100001082505,production,2025,oil and condensate,200627,bbl/y,TexasRRCPDQ2025,
+L100000321413,production,2025,oil and condensate,699,bbl/y,TexasRRCPDQ2025,
+L100000321674,production,2025,oil and condensate,200092,bbl/y,TexasRRCPDQ2025,
+L100000322200,production,2025,oil and condensate,172957,bbl/y,TexasRRCPDQ2025,
+L100000321608,production,2025,oil and condensate,27794,bbl/y,TexasRRCPDQ2025,
+L100000322238,production,2025,oil and condensate,128276,bbl/y,TexasRRCPDQ2025,
+L100000321427,production,2025,oil and condensate,10414,bbl/y,TexasRRCPDQ2025,
+L100000322230,production,2025,oil and condensate,46662,bbl/y,TexasRRCPDQ2025,
+L100000321577,production,2025,oil and condensate,201597,bbl/y,TexasRRCPDQ2025,
+L100000321560,production,2025,oil and condensate,212673,bbl/y,TexasRRCPDQ2025,
+L100000321474,production,2025,oil and condensate,18175,bbl/y,TexasRRCPDQ2025,
+L100000322226,production,2025,oil and condensate,169294,bbl/y,TexasRRCPDQ2025,
+L100000321491,production,2025,oil and condensate,14578,bbl/y,TexasRRCPDQ2025,
+L100000321782,production,2025,oil and condensate,130482,bbl/y,TexasRRCPDQ2025,
+L100000322150,production,2025,oil and condensate,157267,bbl/y,TexasRRCPDQ2025,"The field has 2 distinct field numbers in the Texas RRC PDQ, but they are combined here: 85280300_100109: 122,072; 85279200_100109: 35,195. Those 2 values are combined as 157,267."
+L100000321804,production,2025,oil and condensate,57253,bbl/y,TexasRRCPDQ2025,
+L100000321740,production,2025,oil and condensate,796,bbl/y,TexasRRCPDQ2025,
+L100000321409,production,2025,oil and condensate,121627,bbl/y,TexasRRCPDQ2025,
+L100000322079,production,2025,oil and condensate,136,bbl/y,TexasRRCPDQ2025,
+L100000321619,production,2025,oil and condensate,97900,bbl/y,TexasRRCPDQ2025,
+L100000321780,production,2025,oil and condensate,177937,bbl/y,TexasRRCPDQ2025,
+L100000321906,production,2025,oil and condensate,7260,bbl/y,TexasRRCPDQ2025,
+L100000321952,production,2025,oil and condensate,147179,bbl/y,TexasRRCPDQ2025,
+L100000322034,production,2025,oil and condensate,217853,bbl/y,TexasRRCPDQ2025,
+L100000322252,production,2025,oil and condensate,19205,bbl/y,TexasRRCPDQ2025,
+L100000321793,production,2025,oil and condensate,22810,bbl/y,TexasRRCPDQ2025,
+L100000321657,production,2025,oil and condensate,97942,bbl/y,TexasRRCPDQ2025,
+L100000321432,production,2025,oil and condensate,2690,bbl/y,TexasRRCPDQ2025,
+L100000321653,production,2025,oil and condensate,65182,bbl/y,TexasRRCPDQ2025,
+L100000321761,production,2025,oil and condensate,30909,bbl/y,TexasRRCPDQ2025,
+L100000321426,production,2025,oil and condensate,2464,bbl/y,TexasRRCPDQ2025,
+L100000321553,production,2025,oil and condensate,181825,bbl/y,TexasRRCPDQ2025,
+L100000321676,production,2025,oil and condensate,144360,bbl/y,TexasRRCPDQ2025,
+L100000321438,production,2025,oil and condensate,2732,bbl/y,TexasRRCPDQ2025,
+L100000322212,production,2025,oil and condensate,174603,bbl/y,TexasRRCPDQ2025,
+L100000321521,production,2025,oil and condensate,15072,bbl/y,TexasRRCPDQ2025,
+L100000321486,production,2025,oil and condensate,4477,bbl/y,TexasRRCPDQ2025,
+L100000321415,production,2025,oil and condensate,23564,bbl/y,TexasRRCPDQ2025,
+L100000322024,production,2025,oil and condensate,11924,bbl/y,TexasRRCPDQ2025,
+L100000321607,production,2025,oil and condensate,157914,bbl/y,TexasRRCPDQ2025,
+L100000322026,production,2025,oil and condensate,10950,bbl/y,TexasRRCPDQ2025,
+L100000321754,production,2025,oil and condensate,21876,bbl/y,TexasRRCPDQ2025,
+L100000321935,production,2025,oil and condensate,0,bbl/y,TexasRRCPDQ2025,
+L100000321798,production,2025,oil and condensate,12313,bbl/y,TexasRRCPDQ2025,
+L100000321646,production,2025,oil and condensate,167405,bbl/y,TexasRRCPDQ2025,
+L100000321776,production,2025,oil and condensate,46904,bbl/y,TexasRRCPDQ2025,
+L100000322180,production,2025,oil and condensate,107739,bbl/y,TexasRRCPDQ2025,
+L100000322108,production,2025,oil and condensate,112531,bbl/y,TexasRRCPDQ2025,
+L100000321495,production,2025,oil and condensate,15375,bbl/y,TexasRRCPDQ2025,
+L100000321603,production,2025,oil and condensate,151320,bbl/y,TexasRRCPDQ2025,
+L100000321618,production,2025,oil and condensate,78808,bbl/y,TexasRRCPDQ2025,
+L100000321472,production,2025,oil and condensate,57691,bbl/y,TexasRRCPDQ2025,
+L100000321519,production,2025,oil and condensate,8690,bbl/y,TexasRRCPDQ2025,
+L100000321606,production,2025,oil and condensate,121495,bbl/y,TexasRRCPDQ2025,
+L100000321670,production,2025,oil and condensate,6410,bbl/y,TexasRRCPDQ2025,
+L100000321964,production,2025,oil and condensate,141730,bbl/y,TexasRRCPDQ2025,
+L100000322116,production,2025,oil and condensate,125348,bbl/y,TexasRRCPDQ2025,
+L100000322018,production,2025,oil and condensate,159650,bbl/y,TexasRRCPDQ2025,
+L100001082507,production,2025,oil and condensate,158277,bbl/y,TexasRRCPDQ2025,
+L100000321549,production,2025,oil and condensate,28556,bbl/y,TexasRRCPDQ2025,
+L100000322195,production,2025,oil and condensate,11543,bbl/y,TexasRRCPDQ2025,
+L100000321918,production,2025,oil and condensate,891,bbl/y,TexasRRCPDQ2025,
+L100000321907,production,2025,oil and condensate,5912,bbl/y,TexasRRCPDQ2025,
+L100000321682,production,2025,oil and condensate,2215,bbl/y,TexasRRCPDQ2025,
+L100000321404,production,2025,oil and condensate,0,bbl/y,TexasRRCPDQ2025,
+L100000321648,production,2025,oil and condensate,15200,bbl/y,TexasRRCPDQ2025,
+L100000321652,production,2025,oil and condensate,77489,bbl/y,TexasRRCPDQ2025,
+L100000321786,production,2025,oil and condensate,95154,bbl/y,TexasRRCPDQ2025,
+L100000322207,production,2025,oil and condensate,4502,bbl/y,TexasRRCPDQ2025,
+L100000322234,production,2025,oil and condensate,7558,bbl/y,TexasRRCPDQ2025,
+L100000321624,production,2025,oil and condensate,122332,bbl/y,TexasRRCPDQ2025,
+L100000322017,production,2025,oil and condensate,1087,bbl/y,TexasRRCPDQ2025,
+L100000321716,production,2025,oil and condensate,9182,bbl/y,TexasRRCPDQ2025,
+L100000321951,production,2025,oil and condensate,12213,bbl/y,TexasRRCPDQ2025,
+L100000321425,production,2025,oil and condensate,3343,bbl/y,TexasRRCPDQ2025,
+L100000321621,production,2025,oil and condensate,71034,bbl/y,TexasRRCPDQ2025,
+L100000322210,production,2025,oil and condensate,87073,bbl/y,TexasRRCPDQ2025,
+L100000321709,production,2025,oil and condensate,0,bbl/y,TexasRRCPDQ2025,
+L100000321503,production,2025,oil and condensate,512,bbl/y,TexasRRCPDQ2025,
+L100000321626,production,2025,oil and condensate,29810,bbl/y,TexasRRCPDQ2025,
+L100000322043,production,2025,oil and condensate,62121,bbl/y,TexasRRCPDQ2025,
+L100000321411,production,2025,oil and condensate,7595,bbl/y,TexasRRCPDQ2025,
+L100000322075,production,2025,oil and condensate,104168,bbl/y,TexasRRCPDQ2025,
+L100000321995,production,2025,oil and condensate,60782,bbl/y,TexasRRCPDQ2025,
+L100000322219,production,2025,oil and condensate,91838,bbl/y,TexasRRCPDQ2025,
+L100000321749,production,2025,oil and condensate,99768,bbl/y,TexasRRCPDQ2025,
+L100000321620,production,2025,oil and condensate,61928,bbl/y,TexasRRCPDQ2025,
+L100000321802,production,2025,oil and condensate,97516,bbl/y,TexasRRCPDQ2025,
+L100000321475,production,2025,oil and condensate,41566,bbl/y,TexasRRCPDQ2025,
+L100000321726,production,2025,oil and condensate,53094,bbl/y,TexasRRCPDQ2025,
+L100000322249,production,2025,oil and condensate,5460,bbl/y,TexasRRCPDQ2025,
+L100000321469,production,2025,oil and condensate,6839,bbl/y,TexasRRCPDQ2025,
+L100000322208,production,2025,oil and condensate,1227,bbl/y,TexasRRCPDQ2025,
+L100000321476,production,2025,oil and condensate,30178,bbl/y,TexasRRCPDQ2025,
+L100000321406,production,2025,oil and condensate,14717,bbl/y,TexasRRCPDQ2025,
+L100000321643,production,2025,oil and condensate,50981,bbl/y,TexasRRCPDQ2025,
+L100000321678,production,2025,oil and condensate,51266,bbl/y,TexasRRCPDQ2025,
+L100000321612,production,2025,oil and condensate,34714,bbl/y,TexasRRCPDQ2025,
+L100000321680,production,2025,oil and condensate,0,bbl/y,TexasRRCPDQ2025,
+L100000321501,production,2025,oil and condensate,0,bbl/y,TexasRRCPDQ2025,
+L100000321912,production,2025,oil and condensate,416,bbl/y,TexasRRCPDQ2025,
+L100000322054,production,2025,oil and condensate,36519,bbl/y,TexasRRCPDQ2025,
+L100000321479,production,2025,oil and condensate,0,bbl/y,TexasRRCPDQ2025,
+L100000321625,production,2025,oil and condensate,42233,bbl/y,TexasRRCPDQ2025,
+L100000321945,production,2025,oil and condensate,4056,bbl/y,TexasRRCPDQ2025,
+L100000321534,production,2025,oil and condensate,18061,bbl/y,TexasRRCPDQ2025,
+L100000321536,production,2025,oil and condensate,806,bbl/y,TexasRRCPDQ2025,
+L100000321478,production,2025,oil and condensate,0,bbl/y,TexasRRCPDQ2025,
+L100000321779,production,2025,oil and condensate,3654,bbl/y,TexasRRCPDQ2025,
+L100000321928,production,2025,oil and condensate,289,bbl/y,TexasRRCPDQ2025,
+L100000321913,production,2025,oil and condensate,0,bbl/y,TexasRRCPDQ2025,
+L100000321926,production,2025,oil and condensate,518,bbl/y,TexasRRCPDQ2025,
+L100000321569,production,2025,oil and condensate,4174,bbl/y,TexasRRCPDQ2025,
+L100000321401,production,2025,oil and condensate,58,bbl/y,TexasRRCPDQ2025,
+L100000321815,production,2025,gas,86166320,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321815,production,2025,oil and condensate,10747,bbl/y,TexasRRCPDQ2025,
+L100000321823,production,2025,gas,38164182,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321823,production,2025,oil and condensate,12885,bbl/y,TexasRRCPDQ2025,
+L100000321637,production,2025,gas,16864388,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321637,production,2025,oil and condensate,297175,bbl/y,TexasRRCPDQ2025,
+L100000321658,production,2025,gas,7867976,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321658,production,2025,oil and condensate,722110,bbl/y,TexasRRCPDQ2025,
+L100000321523,production,2025,gas,4504165,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321523,production,2025,oil and condensate,31188,bbl/y,TexasRRCPDQ2025,
+L100000322187,production,2025,gas,8278715,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322187,production,2025,oil and condensate,240236,bbl/y,TexasRRCPDQ2025,
+L100000321440,production,2025,gas,11656141,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321440,production,2025,oil and condensate,58495,bbl/y,TexasRRCPDQ2025,
+L100000321513,production,2025,gas,27475194,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321513,production,2025,oil and condensate,4093,bbl/y,TexasRRCPDQ2025,
+L100000321564,production,2025,gas,4744643,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321564,production,2025,oil and condensate,1333756,bbl/y,TexasRRCPDQ2025,
+L100000321651,production,2025,gas,4818495,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321651,production,2025,oil and condensate,1008393,bbl/y,TexasRRCPDQ2025,
+L100000321662,production,2025,gas,3931208,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321662,production,2025,oil and condensate,143233,bbl/y,TexasRRCPDQ2025,
+L100000321930,production,2025,gas,2928296,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000321930,production,2025,oil and condensate,240578,bbl/y,TexasRRCPDQ2025,
+L100000322095,production,2025,gas,5783431,thousand cubic feet/y,TexasRRCPDQ2025,"Gas production (Mcf/y) + Casinghead gas production (Mcf/y). Combined RRC field numbers: 85280300_195763: 5,593,789; 85279200_195763: 189,642 = 5,783,431."
+L100000322095,production,2025,oil and condensate,2340774,bbl/y,TexasRRCPDQ2025,"Combined RRC field numbers: 85280300_195763: 2,320,845; 85279200_195763: 19,929 = 2,340,774."
+L100000322112,production,2025,gas,8718495,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322112,production,2025,oil and condensate,6611550,bbl/y,TexasRRCPDQ2025,
+L100000322198,production,2025,gas,1174013,thousand cubic feet/y,TexasRRCPDQ2025,Gas production (Mcf/y) + Casinghead gas production (Mcf/y)
+L100000322198,production,2025,oil and condensate,175267,bbl/y,TexasRRCPDQ2025,

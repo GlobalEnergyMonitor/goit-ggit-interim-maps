@@ -8,5 +8,89 @@
   "parent_gid": "1221062529012648",
   "parent_name": "GOGET BULK UPLOAD WEEK Q1",
   "path": "files/1221106211915515.csv"
+ },
+ {
+  "gid": "1221288869653200",
+  "name": "GOGET_existing_update_production_texas_2026-12-08.csv",
+  "created_at": "2026-12-08T18:54:16.659Z",
+  "task_gid": "1221288869653198",
+  "task_name": "T3. Texas update existing production",
+  "parent_gid": "1221062529012648",
+  "parent_name": "GOGET BULK UPLOAD WEEK Q1",
+  "path": "files/1221288869653200.csv"
+ },
+ {
+  "gid": "1221288869653205",
+  "name": "GOGET_existing_deletion_texas_2026-12-08.csv",
+  "created_at": "2026-12-08T18:58:39.619Z",
+  "task_gid": "1221288869653197",
+  "task_name": "T2. Texas delete existing",
+  "parent_gid": "1221062529012648",
+  "parent_name": "GOGET BULK UPLOAD WEEK Q1",
+  "path": "files/1221288869653205.csv"
+ },
+ {
+  "gid": "1221288869792228",
+  "name": "GOGET_existing_update_otherids_texas_2026-12-08.csv",
+  "created_at": "2026-12-08T19:03:35.347Z",
+  "task_gid": "1221288869792223",
+  "task_name": "T4. Texas add other IDs",
+  "parent_gid": "1221062529012648",
+  "parent_name": "GOGET BULK UPLOAD WEEK Q1",
+  "path": "files/1221288869792228.csv"
+ },
+ {
+  "gid": "1221288869792249",
+  "name": "GOGET_existing_update_names_texas_2026-12-08.csv",
+  "created_at": "2026-12-08T19:30:35.902Z",
+  "task_gid": "1221288869792237",
+  "task_name": "T6. Texas update name",
+  "parent_gid": "1221062529012648",
+  "parent_name": "GOGET BULK UPLOAD WEEK Q1",
+  "path": "files/1221288869792249.csv"
+ },
+ {
+  "gid": "1221288869792254",
+  "name": "GOGET_new_2026-12-08.csv",
+  "created_at": "2026-12-08T19:32:53.651Z",
+  "task_gid": "1221288869792238",
+  "task_name": "T7. Texas new units",
+  "parent_gid": "1221062529012648",
+  "parent_name": "GOGET BULK UPLOAD WEEK Q1",
+  "path": "files/1221288869792254.csv",
+  "source": "https://drive.google.com/file/d/1YBc_76Pu9falUB22U-7Mtbe87AeQq8Al/view"
+ },
+ {
+  "gid": "1221288869792260",
+  "name": "GOGET_existing_update_texas_2026-12-08.csv",
+  "created_at": "2026-12-08T19:37:52.125Z",
+  "task_gid": "1221288869792239",
+  "task_name": "T8. Records update",
+  "parent_gid": "1221062529012648",
+  "parent_name": "GOGET BULK UPLOAD WEEK Q1",
+  "path": "files/1221288869792260.csv",
+  "source": "https://drive.google.com/file/d/1MVMvz6NeWhnXKy1XfUtCu1IaIUumgobe/view"
+ },
+ {
+  "gid": "1221288869792266",
+  "name": "GOGET_existing_update_names_texas_AFTER_deletions_2026-12-08.csv",
+  "created_at": "2026-12-08T19:40:14.173Z",
+  "task_gid": "1221288869792240",
+  "task_name": "T9. Update names round 2",
+  "parent_gid": "1221062529012648",
+  "parent_name": "GOGET BULK UPLOAD WEEK Q1",
+  "path": "files/1221288869792266.csv",
+  "source": "https://drive.google.com/file/d/1pXqxitbwtG4UJv4jEKLH0_u-sriMx9jn/view"
+ },
+ {
+  "gid": "1221288869792268",
+  "name": "GOGET_new_production_2026-12-08_awaiting_DB_IDs.csv",
+  "created_at": "2026-12-08T19:42:43.984Z",
+  "task_gid": "1221288869792241",
+  "task_name": "T10. Texas new units production",
+  "parent_gid": "1221062529012648",
+  "parent_name": "GOGET BULK UPLOAD WEEK Q1",
+  "path": "files/1221288869792268.csv",
+  "source": "https://drive.google.com/file/d/1l5N7xbFmzh1KyReacDfdVDQllBwQUbc5/view"
  }
 ]
