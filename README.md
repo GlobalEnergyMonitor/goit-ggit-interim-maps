@@ -1,4 +1,4 @@
-# goit-ggit-interim-maps
+# oil-and-gas-maps
 
 Test maps for the GOIT/GGIT annual update cycles, so researchers can view
 in-progress pipeline data on a map without waiting for the data team's annual
@@ -12,11 +12,11 @@ Snapshot of the map app shell from
 
 Deployed to GitHub Pages on every push to `main`:
 
-- https://globalenergymonitor.github.io/goit-ggit-interim-maps/trackers/goit/
-- https://globalenergymonitor.github.io/goit-ggit-interim-maps/trackers/ggit/
-- https://globalenergymonitor.github.io/goit-ggit-interim-maps/trackers/goget/
-- https://globalenergymonitor.github.io/goit-ggit-interim-maps/trackers/ggit-goget/
-- https://globalenergymonitor.github.io/goit-ggit-interim-maps/trackers/ggit-goget-gogpt/
+- https://globalenergymonitor.github.io/oil-and-gas-maps/trackers/goit/
+- https://globalenergymonitor.github.io/oil-and-gas-maps/trackers/ggit/
+- https://globalenergymonitor.github.io/oil-and-gas-maps/trackers/goget/
+- https://globalenergymonitor.github.io/oil-and-gas-maps/trackers/ggit-goget/
+- https://globalenergymonitor.github.io/oil-and-gas-maps/trackers/ggit-goget-gogpt/
 
 ### When Pages can't deploy
 

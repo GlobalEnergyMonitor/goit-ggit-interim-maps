@@ -8,8 +8,8 @@ var config = {
        - goget_map_latest.geojson: centroids of the fields without an outline, plus
          the new assets that have no GEM id yet (scripts/build_goget_map_data.py). */
     geojson: [
-        'https://raw.githubusercontent.com/GlobalEnergyMonitor/goit-ggit-interim-maps/main/trackers/ggit-goget/goget_areas_latest.geojson',
-        'https://raw.githubusercontent.com/GlobalEnergyMonitor/goit-ggit-interim-maps/main/trackers/ggit-goget/goget_map_latest.geojson',
+        'https://raw.githubusercontent.com/GlobalEnergyMonitor/oil-and-gas-maps/main/trackers/ggit-goget/goget_areas_latest.geojson',
+        'https://raw.githubusercontent.com/GlobalEnergyMonitor/oil-and-gas-maps/main/trackers/ggit-goget/goget_map_latest.geojson',
     ],
 
     assetFullLabel: 'extraction areas',

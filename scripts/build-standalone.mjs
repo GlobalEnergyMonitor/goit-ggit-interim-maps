@@ -65,7 +65,7 @@ async function build(tracker) {
 
     // countries.json is fetched by relative path, which no longer resolves once flattened
     html = html.split("'../../src/countries.json'").join(
-        "'https://raw.githubusercontent.com/GlobalEnergyMonitor/goit-ggit-interim-maps/main/src/countries.json'");
+        "'https://raw.githubusercontent.com/GlobalEnergyMonitor/oil-and-gas-maps/main/src/countries.json'");
 
     const leftovers = [
         ...[...html.matchAll(/(?:src|href)="\.\.?\/[^"]*"/g)].map((m) => m[0]),

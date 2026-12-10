@@ -17,10 +17,10 @@ var config = {
        All four are rebuilt daily by .github/workflows/build-map-data.yml. */
     geojson: [
         'https://raw.githubusercontent.com/GlobalEnergyMonitor/goit-ggit-data-ops/map-data/ggit_map_latest.geojson',
-        'https://raw.githubusercontent.com/GlobalEnergyMonitor/goit-ggit-interim-maps/main/trackers/ggit-goget/goget_areas_latest.geojson',
-        'https://raw.githubusercontent.com/GlobalEnergyMonitor/goit-ggit-interim-maps/main/trackers/ggit-goget/goget_map_latest.geojson',
-        'https://raw.githubusercontent.com/GlobalEnergyMonitor/goit-ggit-interim-maps/main/trackers/ggit-goget-gogpt/gogpt_map_latest.geojson',
-        'https://raw.githubusercontent.com/GlobalEnergyMonitor/goit-ggit-interim-maps/main/trackers/ggit-goget-gogpt/lng_map_latest.geojson',
+        'https://raw.githubusercontent.com/GlobalEnergyMonitor/oil-and-gas-maps/main/trackers/ggit-goget/goget_areas_latest.geojson',
+        'https://raw.githubusercontent.com/GlobalEnergyMonitor/oil-and-gas-maps/main/trackers/ggit-goget/goget_map_latest.geojson',
+        'https://raw.githubusercontent.com/GlobalEnergyMonitor/oil-and-gas-maps/main/trackers/ggit-goget-gogpt/gogpt_map_latest.geojson',
+        'https://raw.githubusercontent.com/GlobalEnergyMonitor/oil-and-gas-maps/main/trackers/ggit-goget-gogpt/lng_map_latest.geojson',
     ],
 
     /* Labels for describing the assets. assetFullLabel is deliberately short: it sets the
