@@ -213,6 +213,19 @@ def countries(country, country2):
     return ', '.join(dict.fromkeys(names))
 
 
+def current_status(timeline):
+    """The current status from a milestone timeline, the website's way: the row
+    marked makeCurrent, else the last row, never FID (an event, not a status).
+    Only a fallback for an export that has no Status (see feature_props)."""
+    ordered = sorted((t for t in timeline or []
+                      if (t.get('status') or '').strip() and (t.get('status') or '').strip().lower() != 'fid'),
+                     key=lambda t: t.get('ord') or 0)
+    if not ordered:
+        return ''
+    marked = [t for t in ordered if t.get('current')]
+    return ((marked[0] if marked else ordered[-1]).get('status') or '').strip()
+
+
 def feature_props(row):
     """The handoff-schema properties shared by outlines and centroids, from a fetch_projects() row.
 
@@ -226,7 +239,10 @@ def feature_props(row):
     return {
         'PipelineName': row['name'] or '',
         'SegmentName': '',  # keeps the shared hover popup from printing undefined
-        'Status': row['status'] or NO_STATUS,
+        # an export from a gem-db-ops older than the 2026-09 status migration has no
+        # Status at all (the cause of every field showing "not found" from mid-November
+        # to 2026-12-10), so fall back to the timeline this module fetched itself
+        'Status': row['status'] or current_status(row['timeline']) or NO_STATUS,
         'Wiki': row['wiki'] or '',
         'ProjectID': row['project_id'] or '',
         'CountriesOrAreas': country_label,
