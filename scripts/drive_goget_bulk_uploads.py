@@ -142,7 +142,9 @@ def main():
                 continue
             name = item['name'] if item['name'].lower().endswith('.csv') else f"{item['name']}.csv"
             listed[same_file_key(name)] = name
-            if same_file_key(name) in asana:
+            copy = asana.get(same_file_key(name))
+            # a file saved from Asana is only looked at again when Drive's was modified after it was attached
+            if copy and item['modifiedTime'] <= copy['created_at']:
                 continue
             # a changed file keeps its id, so key the saved copy on id + modified time
             stamp = item['modifiedTime'].replace(':', '').replace('-', '')[:15]
@@ -150,7 +152,11 @@ def main():
             target = args.out_dir / path
             if not (target.is_file() and target.stat().st_size > 0):
                 download(item, target)
+            if copy and target.read_bytes() == (DEFAULT_CACHE_DIR / copy['path']).read_bytes():
+                target.unlink()
+                continue
             entries.append({
+                **({'replaces_asana': True} if copy else {}),
                 'gid': item['id'],
                 'name': name,
                 'created_at': item['modifiedTime'],
@@ -173,7 +179,8 @@ def main():
     if not entries and not only_asana:
         print('Drive and Asana hold the same files')
     for entry in entries:
-        print(f"in Drive only, not on Asana (saved to {args.out_dir.name}): {entry['name']}")
+        what = 'newer in Drive than on Asana' if entry.get('replaces_asana') else 'in Drive only, not on Asana'
+        print(f"{what} (saved to {args.out_dir.name}): {entry['name']}")
     for key in only_asana:
         print(f"on Asana only, not in Drive: {asana[key]['task_name']} / {asana[key]['name']}")
 

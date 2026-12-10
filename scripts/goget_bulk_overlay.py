@@ -426,12 +426,19 @@ class BulkOverlay:
         cache_dir = Path(cache_dir or os.environ.get(CACHE_ENV_VAR) or DEFAULT_CACHE_DIR)
         overlay = cls(cache_dir)
         entries, seen = [], set()
+        # Drive files saved because they are newer than the Asana copy of the same name
+        drive_manifest = DRIVE_CACHE_DIR / MANIFEST_NAME
+        replaced = {same_file_key(e['name']) for e in
+                    (json.loads(drive_manifest.read_text()) if drive_manifest.is_file() else [])
+                    if e.get('replaces_asana')}
         for base in (cache_dir, DRIVE_CACHE_DIR, STATIC_DIR):
             manifest = base / MANIFEST_NAME
             if not manifest.is_file():
                 continue
             for entry in json.loads(manifest.read_text()):
                 key = same_file_key(entry['name'])
+                if base == DEFAULT_CACHE_DIR and key in replaced:
+                    continue
                 if key in seen:
                     overlay.duplicates.append({**entry, 'source_dir': base.name})
                     continue
