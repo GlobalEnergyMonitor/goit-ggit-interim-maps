@@ -105,8 +105,10 @@ for (let n = rows.length - 1; n >= 0; n--) {
 if (unplaced.length) console.warn(`warning: ${unplaced.length} unit(s) left out, coordinates unusable (fix upstream):\n  ${unplaced.reverse().slice(0, 20).join('\n  ')}`);
 rows.forEach((r, n) => {
   if (r[iCap] !== '' && !Number.isFinite(+r[iCap])) problems.push(`row ${n + 2}: bad capacity ${r[iCap]}`);
-  if (r[iPid] === '') problems.push(`row ${n + 2}: empty ${P.projectId}`);
 });
+// a unit with no project id yet (a GOGET new asset waiting for its GEM id) is a plant of its own
+const unnamed = rows.filter(r => r[iPid] === '').length;
+if (unnamed) console.warn(`note: ${unnamed} unit(s) have no ${P.projectId}; each is treated as its own project`);
 // country names the upstream pipeline split on their hyphen, or misspelt
 const NO_REGION = 'Other';
 const COUNTRY_FIXES = { 'Timor; Leste': 'Timor-Leste', 'Kazkahstan': 'Kazakhstan' };
@@ -153,7 +155,7 @@ if (config.startYear && !P.startYear) console.warn(`note: config.startYear needs
 const sortIdx = P.sortBy.map(col);
 rows.sort((a, b) => { for (const i of sortIdx) { const c = a[i] < b[i] ? -1 : a[i] > b[i] ? 1 : 0; if (c) return c; } return 0; });
 const pidOf = new Map();
-const pid = rows.map(r => { let p = pidOf.get(r[iPid]); if (p === undefined) pidOf.set(r[iPid], p = pidOf.size); return p; });
+const pid = rows.map(r => { const key = r[iPid] || r; let p = pidOf.get(key); if (p === undefined) pidOf.set(key, p = pidOf.size); return p; });
 const multiCountry = rows.some(r => countriesOf(r).length > 1);
 const regionsOf = r => [...new Set(countriesOf(r).map(c => regionOf.get(c) ?? NO_REGION))];
 const multiRegion = rows.some(r => regionsOf(r).length > 1);
