@@ -51,6 +51,8 @@ Each of these was added to gem-maps' code here, because gem-maps does not have i
 - one legend section per tracker on the combined maps, each with a switch that shows or hides that tracker (`scope` and `startOff` on a facet; every tracker starts switched on); a status tick in one section leaves the other trackers alone
 - power plants drawn as squares and LNG terminals as triangles, all one size, with a pie split when a plant's units differ in status (`shapes`)
 - the coordinates row in the cards
+- basemap buttons: Default (the 2026 brand basemap, gemteam1 "Option D", which the gem-viz chemicals map also uses), Satellite, and Mapbox's stock Light and Dark. The basemap is a style import under the map's own layers (`BASEMAPS` in `src/lib/site.ts`), so switching it leaves the data alone
+- projection buttons for Globe and Mercator only; the flat (Natural Earth) button was dropped on 2026-12-11
 
 ## What has not moved yet
 

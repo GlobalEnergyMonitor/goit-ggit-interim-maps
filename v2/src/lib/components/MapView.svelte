@@ -11,7 +11,7 @@
   import { CirclesLayer, allowCustomLayers } from '../map/circles';
   import { PickIndex } from '../map/pick';
   import { Marks } from '../map/marks';
-  import { MAPBOX_TOKEN, MAPBOX_STYLE, initialZoom, SPIN } from '../site';
+  import { MAPBOX_TOKEN, MAPBOX_STYLE, BASEMAPS, DEFAULT_BASEMAP, initialZoom, SPIN, type BasemapName } from '../site';
   import { hexToRgb } from '../theme/colors';
   import { formatCoordinates, copyText } from '../copy';
 
@@ -23,7 +23,7 @@
   let container: HTMLDivElement;
   let map: mapboxgl.Map;
   let projection: ProjectionName = $state(config.view.projection);
-  let satellite = $state(false);
+  let basemap: BasemapName = $state('default');
   /** the map draws circles sized by capacity (the key says so) */
   let sized = $state(false);
   const HIGHLIGHT = config.highlightColor ?? '#FE4F2D';
@@ -34,7 +34,6 @@
 
   const PROJECTIONS: { name: ProjectionName; label: string }[] = [
     { name: 'globe', label: 'Globe' },
-    { name: 'naturalEarth', label: 'Flat' },
     { name: 'mercator', label: 'Mercator' },
   ];
 
@@ -42,7 +41,7 @@
     mapboxgl.accessToken = MAPBOX_TOKEN;
     map = new mapboxgl.Map({
       container,
-      style: MAPBOX_STYLE,
+      style: MAPBOX_STYLE as any,
       projection: config.view.projection as any,
       center: config.view.center,
       zoom: initialZoom(window.innerWidth) + (config.view.zoomBy ?? 0),
@@ -529,9 +528,14 @@
     map.triggerRepaint();
   }
 
-  function toggleSatellite() {
-    satellite = !satellite;
-    map.setLayoutProperty('gem-satellite', 'visibility', satellite ? 'visible' : 'none');
+  function setBasemap(b: BasemapName) {
+    if (b === basemap) return;
+    basemap = b;
+    // satellite lies over the default basemap; every other choice swaps the imported style
+    const style = BASEMAPS.find(x => x.name === b)?.style ?? DEFAULT_BASEMAP;
+    if (map.getLayer('gem-satellite')) map.setLayoutProperty('gem-satellite', 'visibility', b === 'satellite' ? 'visible' : 'none');
+    map.updateImport('basemap', style);
+    map.once('style.import.load', () => map.setFog({ ...(map.getFog() ?? {}), ...SPACE_FOG } as any));
   }
 </script>
 
@@ -544,7 +548,11 @@
       <button class:on={projection === p.name} aria-pressed={projection === p.name} onclick={() => setProjection(p.name)}>{p.label}</button>
     {/each}
   </div>
-  <button class="single" class:on={satellite} aria-pressed={satellite} onclick={toggleSatellite}>Satellite</button>
+  <div class="seg" role="group" aria-label="Basemap">
+    {#each BASEMAPS as b}
+      <button class:on={basemap === b.name} aria-pressed={basemap === b.name} onclick={() => setBasemap(b.name)}>{b.label}</button>
+    {/each}
+  </div>
 </div>
 
 {#if !linesFull && !tracker.loading}<p class="loading-lines" role="status">Loading full-detail routes…</p>{/if}
@@ -580,7 +588,6 @@
     background: var(--gem-white); color: var(--text);
   }
   .seg button + button { border-left: 1px solid var(--border); }
-  .single { border-radius: 6px; box-shadow: var(--shadow); }
   button.on { background: var(--interactive); color: var(--gem-white); }
   button:focus-visible { outline: 2px solid var(--highlight); outline-offset: -2px; }
 </style>
