@@ -40,7 +40,7 @@ So the data is a snapshot taken when the site was built, not read live. Every da
 
 ## What the maps do
 
-- a red "Interim map" banner with the data's last-updated time and time zone
+- a red "Interim map" banner with the last-updated time and time zone
 - download buttons: all routes or data (the source file, byte for byte), the filtered set, and the selected set, with the last-updated time in the file name
 - shift-click, cmd-click or ctrl-click to gather several pipelines into a selection; a plain click selects what it lands on; a click on empty map clears it
 - right-click anywhere for the coordinates under the pointer, with a copy button, and a coordinates row in the cards for assets that are a single point (`lat, lon` at 5 decimal places)

@@ -1,5 +1,5 @@
 <script lang="ts">
-  // The research maps' banner: when the data was last updated, and downloads of what the map shows, as
+  // The research maps' banner: when the map's source files last changed, and downloads of what the map shows, as
   // GeoJSON cut from the exact source file the map was built from: everything, what passes the filters,
   // or the selected plants (a click, or shift/ctrl/cmd-click to gather several).
   import type { TrackerState } from '../state.svelte';
@@ -76,7 +76,7 @@
 <section class="interim">
   <div class="banner">
     <div class="title">{interim.title}</div>
-    {#if updatedText}<div class="updated">data last updated {updatedText}</div>{/if}
+    {#if updatedText}<div class="updated">last updated {updatedText}</div>{/if}
   </div>
   {#if canDownload && tracker.data?.src}
     <button onclick={() => download('all')} disabled={!!busy}>{busy === 'all' ? 'Preparing…' : (interim.downloadAllLabel ?? `Download ${interim.downloadNoun}`)}</button>
