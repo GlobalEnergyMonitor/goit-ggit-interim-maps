@@ -7,7 +7,7 @@ import { PIPELINE_TABLE } from '../../src/lib/pipelines.ts';
 export const config: MapConfig = {
   ...COMBINED_SHARED,
   slug: 'ggit-goget',
-  title: 'Gas pipelines and extraction areas',
+  title: 'GGIT (pipelines) + GOGET',
   data: combinedData({ lines: true }),
   prep: combinedPrep([SOURCES.pipelines, SOURCES.gogetAreas, SOURCES.gogetPoints], { lines: true }),
   shapes: undefined,

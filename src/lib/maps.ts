@@ -3,14 +3,14 @@ export interface MapLink { slug: string; label: string }
 
 export const MAP_GROUPS: { label: string; maps: MapLink[] }[] = [
   { label: 'Pipelines', maps: [
-    { slug: 'goit', label: 'Oil and NGL pipelines' },
-    { slug: 'ggit', label: 'Gas pipelines' },
+    { slug: 'goit', label: 'GOIT (pipelines)' },
+    { slug: 'ggit', label: 'GGIT (pipelines)' },
   ] },
   { label: 'Extraction', maps: [
-    { slug: 'goget', label: 'Oil and gas extraction areas' },
+    { slug: 'goget', label: 'GOGET' },
   ] },
   { label: 'Combined', maps: [
-    { slug: 'ggit-goget', label: 'Gas pipelines and extraction areas' },
-    { slug: 'ggit-goget-gogpt', label: 'Pipelines, extraction, power plants, and LNG' },
+    { slug: 'ggit-goget', label: 'GGIT (pipelines) + GOGET' },
+    { slug: 'ggit-goget-gogpt', label: 'GGIT (pipelines) + GOGET + GOGPT + GGIT (LNG terminals)' },
   ] },
 ];

@@ -8,7 +8,7 @@ import { PIPELINE_TABLE } from '../../src/lib/pipelines.ts';
 export const config: MapConfig = {
   ...COMBINED_SHARED,
   slug: 'ggit-goget-gogpt',
-  title: 'Oil and gas: pipelines, extraction, power plants, LNG',
+  title: 'GGIT (pipelines) + GOGET + GOGPT + GGIT (LNG terminals)',
   data: combinedData({ lines: true }),
   prep: combinedPrep([SOURCES.pipelines, SOURCES.gogetAreas, SOURCES.gogetPoints, SOURCES.plants, SOURCES.lng], { lines: true }),
   facets: [...sections(['GGIT', 'GOGET', 'GOGPT', 'GGIT-LNG'], ['GGIT', 'GOGET', 'GOGPT', 'GGIT-LNG']), ...GEO_FACETS],

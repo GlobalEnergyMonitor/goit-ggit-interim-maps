@@ -8,7 +8,7 @@ const GOGET_STATUSES = ['operating', 'in-development', 'discovered', 'exploratio
 export const config: MapConfig = {
   ...COMBINED_SHARED,
   slug: 'goget',
-  title: 'Oil and gas extraction areas',
+  title: 'GOGET',
   data: combinedData({ lines: false }),
   prep: combinedPrep([SOURCES.gogetAreas, SOURCES.gogetPoints], { lines: false }),
   assetLabel: { one: 'extraction area', many: 'extraction areas' },

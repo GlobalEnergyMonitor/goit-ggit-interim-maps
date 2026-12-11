@@ -49,12 +49,12 @@ const GOGET_STATUSES = ['operating', 'in-development', 'discovered', 'exploratio
 /** one legend section per tracker, each with its own switch; `on` are the ones shown at load */
 export function sections(on: string[], which: ('GGIT' | 'GOGET' | 'GOGPT' | 'GGIT-LNG')[]): FacetConfig[] {
   const all: Record<string, FacetConfig> = {
-    GGIT: { key: 'pipelines', field: 'Status', label: 'Gas pipelines', shape: 'line',
+    GGIT: { key: 'pipelines', field: 'Status', label: 'GGIT (pipelines)', shape: 'line',
       values: ['operating', 'construction', 'proposed', 'shelved', 'mothballed', 'cancelled', 'retired', 'idle', 'idled', 'mixed status'] },
-    GOGET: { key: 'extraction', field: 'Status', label: 'Oil & gas extraction areas', shape: 'circle', values: GOGET_STATUSES },
-    GOGPT: { key: 'plants', field: 'Status', label: 'Oil & gas power plants', shape: 'square',
+    GOGET: { key: 'extraction', field: 'Status', label: 'GOGET', shape: 'circle', values: GOGET_STATUSES },
+    GOGPT: { key: 'plants', field: 'Status', label: 'GOGPT', shape: 'square',
       values: ['operating', 'construction', 'pre-construction', 'announced', 'shelved', 'mothballed', 'retired', 'cancelled'] },
-    'GGIT-LNG': { key: 'terminals', field: 'Status', label: 'LNG terminals', shape: 'triangle',
+    'GGIT-LNG': { key: 'terminals', field: 'Status', label: 'GGIT (LNG terminals)', shape: 'triangle',
       values: ['operating', 'construction', 'proposed', 'shelved', 'mothballed', 'idled', 'retired', 'cancelled'] },
   };
   return which.map(t => ({ ...all[t], scope: { field: 'tracker', value: t }, startOff: !on.includes(t), collapsed: !on.includes(t) }));

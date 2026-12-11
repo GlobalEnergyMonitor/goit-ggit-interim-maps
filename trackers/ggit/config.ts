@@ -6,7 +6,7 @@ import { PIPELINE_SHARED, PIPELINE_DATA, PIPELINE_COLORS, PIPELINE_STATUSES, pip
 export const config: MapConfig = {
   ...PIPELINE_SHARED,
   slug: 'ggit',
-  title: 'Gas pipelines',
+  title: 'GGIT (pipelines)',
   data: PIPELINE_DATA,
   prep: pipelinePrep('ggit_map_latest.geojson'),
   color: { field: 'Status', label: 'Status', values: { ...PIPELINE_COLORS, 'mixed status': '#8f8f8e' } },
