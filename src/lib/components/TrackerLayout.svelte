@@ -3,7 +3,7 @@
   import type { Snippet } from 'svelte';
   import type { TrackerState } from '../state.svelte';
   import { fmtInt } from '../format';
-  let { tracker, panel, main }: { tracker: TrackerState; panel: Snippet; main: Snippet } = $props();
+  let { tracker, panel, footer, main }: { tracker: TrackerState; panel: Snippet; footer: Snippet; main: Snippet } = $props();
 
   let drawerOpen = $state(false);
 </script>
@@ -16,6 +16,7 @@
       <button class="drawer-close" onclick={() => (drawerOpen = false)} aria-label="Close filters">×</button>
     </div>
     <div class="panel-body">{@render panel()}</div>
+    <div class="panel-foot">{@render footer()}</div>
   </aside>
   <main class="main">
     {@render main()}
@@ -42,7 +43,9 @@
   h1 { font-size: 1.05rem; line-height: 1.25; margin: 0; flex: 1; color: var(--gem-midnight); font-weight: 600; }
   .panel-head button { background: none; border: 0; font-size: 1.3rem; line-height: 1; cursor: pointer; color: var(--gem-midnight); padding: 0 0.25rem; }
   .drawer-close { display: none; }
-  .panel-body { overflow-y: auto; padding: 0 1rem 1rem; display: flex; flex-direction: column; gap: 0.6rem; }
+  .panel-body { flex: 1; min-height: 0; overflow-y: auto; padding: 0 1rem 1rem; display: flex; flex-direction: column; gap: 0.6rem; }
+  /* the counts stay in view while the filters scroll above them */
+  .panel-foot { flex: none; border-top: 1px solid var(--border); padding: 0.35rem 1rem 0.5rem; }
   .main { position: relative; min-width: 0; overflow: hidden; }
   .main-buttons { position: absolute; top: 10px; left: 10px; z-index: 12; display: flex; gap: 8px; }
   .main-buttons button {

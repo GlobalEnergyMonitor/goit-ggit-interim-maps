@@ -25,11 +25,13 @@
   {#snippet panel()}
     {#if config.interim}<InterimBanner {tracker} />{/if}
     <Search {tracker} placeholder={`Search ${config.plantLabel.many} or companies`} />
-    <Summary {tracker} />
     {#each config.facets as facet (facet.key)}
       <FacetList {tracker} {facet} />
       {#if facet.key === (config.startYear?.after ?? 'status') && tracker.data?.yearSpan}<YearChart {tracker} />{/if}
     {/each}
+  {/snippet}
+  {#snippet footer()}
+    <Summary {tracker} />
   {/snippet}
   {#snippet main()}
     <MapView {tracker} />
