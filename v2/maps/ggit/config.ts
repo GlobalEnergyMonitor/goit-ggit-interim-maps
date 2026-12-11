@@ -12,7 +12,7 @@ export const config: MapConfig = {
   color: { field: 'Status', label: 'Status', values: { ...PIPELINE_COLORS, 'mixed status': '#8f8f8e' } },
   facets: [
     { key: 'status', field: 'Status', label: 'Status', values: [...PIPELINE_STATUSES, 'mixed status'] },
-    { key: 'region', field: 'region', label: 'Region', fitOnSelect: true },
+    { key: 'region', field: 'region', label: 'Region', fitOnSelect: true, collapsed: true },
     { key: 'country', field: 'country', label: 'Country/Area', searchable: true, fitOnSelect: true, collapsed: true },
   ],
 };

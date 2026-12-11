@@ -11,7 +11,7 @@
   import { CirclesLayer, allowCustomLayers } from '../map/circles';
   import { PickIndex } from '../map/pick';
   import { Marks } from '../map/marks';
-  import { MAPBOX_TOKEN, MAPBOX_STYLE, BASEMAPS, DEFAULT_BASEMAP, initialZoom, SPIN, type BasemapName } from '../site';
+  import { MAPBOX_TOKEN, mapboxStyle, BASEMAPS, DEFAULT_BASEMAP, initialZoom, SPIN, loadViewChoice, saveViewChoice, type BasemapName } from '../site';
   import { hexToRgb } from '../theme/colors';
   import { formatCoordinates, copyText } from '../copy';
 
@@ -22,8 +22,10 @@
 
   let container: HTMLDivElement;
   let map: mapboxgl.Map;
-  let projection: ProjectionName = $state(config.view.projection);
-  let basemap: BasemapName = $state('default');
+  // the reader's last choice (any map), else the map's own default
+  const saved = loadViewChoice();
+  let projection: ProjectionName = $state(saved.projection ?? config.view.projection);
+  let basemap: BasemapName = $state(saved.basemap ?? 'default');
   /** the map draws circles sized by capacity (the key says so) */
   let sized = $state(false);
   const HIGHLIGHT = config.highlightColor ?? '#FE4F2D';
@@ -41,8 +43,8 @@
     mapboxgl.accessToken = MAPBOX_TOKEN;
     map = new mapboxgl.Map({
       container,
-      style: MAPBOX_STYLE as any,
-      projection: config.view.projection as any,
+      style: mapboxStyle(basemap) as any,
+      projection: projection as any,
       center: config.view.center,
       zoom: initialZoom(window.innerWidth) + (config.view.zoomBy ?? 0),
       attributionControl: false,
@@ -89,7 +91,7 @@
 
     const ready = Promise.all([styleLoaded, linesFile]).then(([, linesBuf]) => new Promise<void>(res => {
       map.addSource('gem-satellite', { type: 'raster', url: 'mapbox://mapbox.satellite', tileSize: 256 });
-      map.addLayer({ id: 'gem-satellite', type: 'raster', source: 'gem-satellite', layout: { visibility: 'none' } });
+      map.addLayer({ id: 'gem-satellite', type: 'raster', source: 'gem-satellite', layout: { visibility: basemap === 'satellite' ? 'visible' : 'none' } });
       if (config.data.outlines) addOutlines(marks);
       if (config.data.areas) addAreas(data);
       if (linesBuf) addLines(data, JSON.parse(new TextDecoder().decode(linesBuf)));
@@ -522,6 +524,7 @@
   function setProjection(p: ProjectionName) {
     if (p === projection) return;
     projection = p;
+    saveViewChoice({ projection: p as 'globe' | 'mercator' });
     if (p !== 'globe') stopSpin();
     map.setProjection(p as any);
     allowCustomLayers(map);
@@ -531,6 +534,7 @@
   function setBasemap(b: BasemapName) {
     if (b === basemap) return;
     basemap = b;
+    saveViewChoice({ basemap: b });
     // satellite lies over the default basemap; every other choice swaps the imported style
     const style = BASEMAPS.find(x => x.name === b)?.style ?? DEFAULT_BASEMAP;
     if (map.getLayer('gem-satellite')) map.setLayoutProperty('gem-satellite', 'visibility', b === 'satellite' ? 'visible' : 'none');

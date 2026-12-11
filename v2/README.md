@@ -53,6 +53,8 @@ Each of these was added to gem-maps' code here, because gem-maps does not have i
 - the coordinates row in the cards
 - basemap buttons: Default (the 2026 brand basemap, gemteam1 "Option D", which the gem-viz chemicals map also uses), Satellite, and Mapbox's stock Light and Dark. The basemap is a style import under the map's own layers (`BASEMAPS` in `src/lib/site.ts`), so switching it leaves the data alone
 - projection buttons for Globe and Mercator only; the flat (Natural Earth) button was dropped on 2026-12-11
+- the reader's last projection and basemap are kept in the browser's localStorage (`oil-and-gas-maps:v2:view`) and shared by all five maps, so a reload or another map opens the same way; with storage blocked, each map opens on its own defaults
+- the legend opens with the status sections expanded and Region and Country/Area collapsed
 
 ## What has not moved yet
 

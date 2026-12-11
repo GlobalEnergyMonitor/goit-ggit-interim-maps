@@ -20,7 +20,7 @@ export const config: MapConfig = {
   color: { field: 'Status', label: 'Status', values: Object.fromEntries(GOGET_STATUSES.map(s => [s, COMBINED_COLORS[s]])) },
   facets: [
     { key: 'status', field: 'Status', label: 'Status', values: GOGET_STATUSES },
-    ...GEO_FACETS.map(f => ({ ...f, collapsed: f.key === 'country' })),
+    ...GEO_FACETS,
   ],
   table: [
     { field: 'PipelineName', label: 'Name', linkField: 'Wiki' },
