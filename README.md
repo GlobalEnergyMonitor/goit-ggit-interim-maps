@@ -4,14 +4,7 @@ Test maps for the GOIT/GGIT annual update cycles, so researchers can view
 in-progress pipeline data on a map without waiting for the data team's annual
 sync of the official trackers.
 
-Snapshot of the map app shell from
-[interim-maps](https://github.com/GlobalEnergyMonitor/interim-maps)
-(July 2026), trimmed to the two pipeline trackers.
-
-## Two sets of maps
-
-- **`trackers/`** is the original: the interim-maps app shell, which reads its data in the browser when the page loads. Everything below this section describes it.
-- **`v2/`** is the same five maps rebuilt on David Raznick's gem-maps engine so they load fast, with the interim maps' features added to it. See [`v2/README.md`](v2/README.md). Both run side by side for now, and v2 is meant to replace `trackers/`.
+The maps run on David Raznick's [gem-maps](https://github.com/GlobalEnergyMonitor/gem-maps) code. `src/lib/`, `scripts/prep.mjs`, `scripts/fonts.mjs`, `scripts/serve-data.ts` and the Vite setup were copied from gem-maps at commit `696e7e6` (2026-11-10). It is a copy, not a link: changes made there do not arrive here by themselves. The engine underneath is [facetful](https://www.npmjs.com/package/facetful), a SQL engine that runs in the browser, pinned to the version gem-maps uses. Until 2026-12-11 these maps ran on a snapshot of the [interim-maps](https://github.com/GlobalEnergyMonitor/interim-maps) app shell.
 
 ## Live maps
 
@@ -25,30 +18,48 @@ Deployed to GitHub Pages on every push to `main`:
 
 ### When Pages can't deploy
 
-Two independent things can block a deploy, so check which one it is:
+A failed build leaves the live site as it is, so check the Actions log first.
 
-- **The Actions deploy fails** (`Invalid actions OIDC token`, as in the
-  2026-08-06 Actions/Pages outage). The workaround is to serve a branch instead
-  of the Actions artifact — `node scripts/build-pages.mjs`, push `_dist/` to
-  `gh-pages`, and set the repo's Pages source to that branch
-  (`gh api -X PUT repos/.../pages` with `build_type=legacy`). The public URL
-  doesn't change. **Switch it back to `build_type=workflow` afterwards**, or
-  pushes to `main` will stop republishing the site.
-- **Pages itself is down**, in which case neither path deploys. To get a map in
-  front of someone anyway, `node scripts/build-standalone.mjs` writes a single
-  self-contained HTML file per tracker into `_standalone/` (untracked). The
-  Mapbox token is URL-restricted to `globalenergymonitor.github.io` and
-  `localhost`, so those files must be *served*, not opened over `file://` —
-  `cd _standalone && python3 -m http.server 8000`. Opening one directly loads
-  the assets but no basemap (403 on tiles). The same restriction rules out
-  hosting the maps anywhere else without editing the token's allowed URLs.
+If the Actions deploy step itself fails (`Invalid actions OIDC token`, as in the 2026-08-06 Actions/Pages outage), serve a branch instead of the Actions artifact: build with `npm run data && npm run stage && npm run build`, push `dist/` to `gh-pages`, and set the repo's Pages source to that branch (`gh api -X PUT repos/.../pages` with `build_type=legacy`). The public URL doesn't change. **Switch it back to `build_type=workflow` afterwards**, or pushes to `main` will stop republishing the site.
+
+The Mapbox token is URL-restricted to `globalenergymonitor.github.io` and `localhost`, so hosting the maps anywhere else means editing the token's allowed URLs.
+
+## How the maps load data
+
+Each map builds small data files ahead of time from the GeoJSON files committed in `trackers/`:
+
+- `core.facetful`: what the map needs to draw, filter and count. A few hundred KB.
+- `detail.facetful`: every other column, loaded in the background for the table, the cards and the hover popup.
+- `lines-preview.geojson`: the routes simplified to about 100 m, drawn first.
+- `lines.geojson`: every vertex of every route, swapped in when it arrives. A note at the bottom of the map says "Loading full-detail routes" until then.
+- `areas.geojson`: the GOGET field outlines, on the maps that show extraction areas.
+- `source.geojson`: an exact copy of the file the build read, which the download buttons cut from. A map with several sources gets all their features in one file, in the order the config lists the sources.
+- `manifest.json`: when the source last changed, for the banner.
+
+So the data is a snapshot taken when the site was built, not read live. Every data change rebuilds the site: goit-ggit-data-ops pushes the pipeline files, which starts the Pages workflow, and the daily data build here starts it when something changed. A change shows up once that build finishes, about 3 to 4 minutes later.
+
+## What the maps do
+
+- a red "Interim map" banner with the data's last-updated time and time zone
+- download buttons: all routes or data (the source file, byte for byte), the filtered set, and the selected set, with the last-updated time in the file name
+- shift-click, cmd-click or ctrl-click to gather several pipelines into a selection; a plain click selects what it lands on; a click on empty map clears it
+- right-click anywhere for the coordinates under the pointer, with a copy button, and a coordinates row in the cards for assets that are a single point (`lat, lon` at 5 decimal places)
+- a hover popup that lists each segment under the pointer with its segment name, ProjectID, route accuracy and route creator
+- a red "route added by AI" note for segments whose RouteCreator is CB
+- a draggable card that describes only the segments under the click, with "show all N segments" to widen it, and a highlight that matches what the card shows
+- search terms as chips: Enter adds one, a pasted list becomes several, any term can match, and "Search by" narrows the columns searched
+- status colors, a status draw order, one line width for every pipeline, and a magenta highlight
+- a segment with no wiki page is grouped under its own ProjectID
+- exact route geometry: no simplification beyond rounding to 6 decimals, about 10 cm
+- each GOGET field shown once, as its outline when it has one and otherwise as a point (`prep.areas`)
+- several source files merged into one map (`prep.source` as a list)
+- basemap buttons: Default (the 2026 brand basemap, gemteam1 "Option D"), Satellite, and Mapbox's stock Light and Dark (`BASEMAPS` in `src/lib/site.ts`), plus Globe and Mercator projections
+- the reader's last projection and basemap are kept in the browser's localStorage (`oil-and-gas-maps:view`) and shared by all five maps
+- the legend opens with the status sections expanded and Region and Country/Area collapsed
 
 ## Updating the data a map shows
 
-Each map loads its data at runtime from the `geojson:` URL at the top of
-`trackers/<name>/config.js`. To point a map at new data, change that URL and
-push. The data file must expose the property names the config references
-(see the existing files on the CDN for the schema).
+Each map's sources are named in `trackers/<name>/config.ts` (the pipeline and combined settings they share are in `src/lib/pipelines.ts` and `src/lib/combined.ts`). To point a map at new data, change the source URL and push. The data file must expose the property names the config references (see the existing files for the schema).
 
 **The GOIT and GGIT maps update themselves.** Their files,
 `trackers/goit/goit_map_latest.geojson` and `trackers/ggit/ggit_map_latest.geojson`,
@@ -59,8 +70,7 @@ are committed here by
 updates its `normalized` branch, plus a daily cron for sheet-only edits. The files use the data-team handoff schema (`PipelineName`, `Status`, `Wiki`, `CapacityBOEd`, …) with null-geometry rows dropped. raw.githubusercontent.com caches for up to 5 minutes and sends CORS headers. GitHub rejects files over 100 MB and these are about 70 MB each, so watch their size. The GGIT map shows gas pipelines only; LNG terminals will get their own map separately.
 
 **The ggit-goget map** overlays GOGET oil & gas extraction areas on the GGIT
-pipelines. Its `geojson:` key is an *array* of URLs (the shared shell merges
-multiple sources): the same auto-updating GGIT file, plus two committed GOGET
+pipelines. It merges several sources: the same auto-updating GGIT file, plus two committed GOGET
 files under `trackers/ggit-goget/`. **The goget map** (`trackers/goget/`) shows those two GOGET files on their own, read from the same URLs, so it needs no data of its own.
 
 - `goget_areas_latest.geojson` — field-outline polygons, read straight from the
@@ -73,7 +83,7 @@ files under `trackers/ggit-goget/`. **The goget map** (`trackers/goget/`) shows 
   from `milestone_timeline`, read the website's way: the row marked `makeCurrent`, else the last one (see below). The legacy `status_timeline` table stopped being kept up after the 2026-09 status migration, and reading it left every field "not found" from mid-November to 2026-12-10.
 - `goget_map_latest.geojson` — centroid points for the fields that have no outline, read from the same database by `scripts/build_goget_map_data.py`, with the open bulk uploads' locations, deletions and new assets applied. Like the data team's export it replaced in October 2026, it includes only the projects flagged `goget_project.makeWIKI` (the export's own inclusion rule: every id in it carried the flag); the outline builder shows every traced outline regardless, which its `MAKE_WIKI_ONLY` constant can flip.
 
-**Each field appears exactly once**, as an outline or a centroid, never both — the point builder drops the centroids of the fields the outline builder wrote. Keeping both would double-count them in the legend and the "total assets" line, because the shell groups features by link field *plus* coordinates and a polygon's coordinates never match its centroid's. So the two scripts must run **in that order**:
+**Each field appears exactly once**, as an outline or a centroid, never both — the point builder drops the centroids of the fields the outline builder wrote. Keeping both would double-count them in the legend and the "total assets" line, because every feature in the files is counted. So the two scripts must run **in that order**:
 
 ```
 export GEM_READONLY_DB_URL=…      # read-only GEM project DB role
@@ -135,99 +145,42 @@ so regenerating them updates both maps — plus two committed files of its own:
   (a handful) are skipped and listed in the output. **The LNG terminals are only
   on this map** — the ggit map stays gas pipelines only.
 
-Units aren't merged: the shell groups features sharing link field + coordinates,
-so a station's or terminal's units render as one marker (a pie chart when their
-statuses differ) and the detail card lists them individually. The legend counts,
-like the pipeline sections' segment counts, are per unit.
+Units aren't merged: a project's units (the features sharing a wiki page) are counted individually and listed in its card, as a pie when their statuses differ.
 
-The legend has one section per tracker, which works via the shell's
-`derivedFields` config: `Status` is copied into `PipelineStatus` on the lines,
-`ExtractionStatus` on the GOGET outlines and points, and (on the four-tracker
-map) `PlantStatus` on the GOGPT units and `TerminalStatus` on the LNG units, and
-a filter section ignores features that don't carry its field, so each section
-filters only its own tracker while the map paint still colors off the single
-shared `Status`. A `derivedFields` rule selects features by `geometries`, by
-`where: {field, value}`, or both — `where` is what separates the GOGET centroids
-from the GOGPT plants and LNG terminals, since geometry alone can't (all three
-are points).
+On the combined maps each tracker has its own legend section with a switch that shows or hides that tracker (`scope` on a facet, see `sections()` in `src/lib/combined.ts`), and a status tick in one section leaves the other trackers alone. Every tracker is switched on at load.
 
-On both combined maps each of those sections is a **collapsible asset accordion**:
-a caret expands its status rows, and a switch on the header — visible whether the
-section is open or closed — turns that whole asset on or off (it replaces the
-per-section "select all section / clear all section" links; the legend-wide
-select all / clear all stays). The switch shows a half-way state when only some
-of a section's statuses are ticked. `collapsibleSections: true` in the tracker
-config turns this on, and each filter takes `startExpanded` / `startOn`
-(both default true). Both maps load with only **Gas pipelines** expanded and
-drawn; the other assets start collapsed and switched off, which `enableUX()`
-applies with one filter pass once the geojson source has finished loading —
-a `setData()` issued before that is silently dropped, so the map would keep
-drawing everything while the legend claimed otherwise.
+Because all the points share one status palette, **shape carries the tracker**: power plants are squares, LNG terminals triangles, extraction-area centroids circles (`shapes` in `src/lib/combined.ts`). Shaped markers are all one size, since nameplate MW and LNG throughput aren't comparable to boe/d. The builders' `CapacityMapScale` only weighs the slices of a mixed marker, and the real figures stay in `Capacity`/`CapacityUnits`, which is what the cards, the table and the downloads report.
 
-Because all those points share one status palette, **shape carries the tracker**
-on that map: power plants are squares, LNG terminals triangles, extraction-area
-centroids circles. That's `markerShapes: [{field, value, shape}]` in the tracker
-config, with `dotShape` on the matching legend section. Mapbox circle layers can
-only draw circles, so a shaped marker is a generated canvas image (the same
-status pie, clipped to the shape) drawn through the symbol layer — see
-`MARKER_CLIP_PATHS` in `src/site.js`, which is also where a new shape would be
-added.
+Data files larger than 100 MB cannot be committed to this repo (GitHub limit), so host those on DigitalOcean Spaces (needs CORS open, as `publicgemdata` already is). Smaller subset files can be committed and referenced by path.
 
-**Shaped markers are all one size**: capacity scaling only makes sense between
-things measured the same way, and plant capacity is nameplate MW while LNG
-capacity is whatever unit each terminal recorded, so the squares and triangles
-are drawn at a fixed radius (`shapeMarkerRadius` / `highZoomShapeMarkerRadius` in
-`site-config.js`, growing with zoom like everything else) and are left out of the
-capacity range in `setMinMax()`. Pipelines and the GOGET extraction centroids —
-both boe/d — keep scaling against each other. Radius still comes from one field,
-`CapacityMapScale`, which `derivedFields` fills from `CapacityBOEd` for those two
-sources; the GOGPT builder's own value (MW × 100, display-only) and the LNG
-builder's (boe/d, LNG via ~23,300 boe/d per Mtpa, unconvertible units left
-unscaled) are now carried but unused for size. Real figures stay in
-`Capacity`/`CapacityUnits`, which is what the detail card, the table and the
-downloads report.
-
-## Copying coordinates
-
-Every map offers a location two ways: **right-click anywhere** for a
-"copy coordinates" menu with the point under the cursor, and, for assets that are
-a single point in space (power plants, LNG terminals, extraction-area centroids),
-a **Coordinates** row under Status in the click-through detail card. Both give
-`lat, lon` at 5 decimal places and copy to the clipboard. Pipelines and field
-outlines have no single coordinate, so they get no row.
-
-Data files larger than 100 MB cannot be committed to this repo (GitHub limit) —
-host those on DigitalOcean Spaces (needs CORS open, as `publicgemdata` already
-is). Smaller subset files can be committed and referenced by relative path.
-
-Note: this repo, its Pages site, and the CDN data are all public. Don't point
-a map at data that shouldn't be public yet unless "unlisted but public" is
-acceptable.
+Note: this repo, its Pages site, and the CDN data are all public. Don't point a map at data that shouldn't be public yet unless "unlisted but public" is acceptable.
 
 ## Run locally
 
+Needs Node 24 (the build imports the TypeScript configs directly).
+
 ```
-python server.py
-# → http://localhost:8080/maps/trackers/goit/
-# → http://localhost:8080/maps/trackers/ggit/
-# → http://localhost:8080/maps/trackers/goget/
-# → http://localhost:8080/maps/trackers/ggit-goget/
-# → http://localhost:8080/maps/trackers/ggit-goget-gogpt/
+npm install
+npm run data     # fetch the sources and build mapdata/<map>/latest/ (about 20 s)
+npm run dev      # then open http://localhost:5173/trackers/goit/
 ```
 
-Data loads from the committed `raw.githubusercontent.com` URLs even when running
-locally, so a regenerated geojson only shows up after it's pushed.
+`npm run data -- goit` builds one map. `npm run check` type-checks. To see what a deploy serves: `npm run stage && npm run build && npx vite preview`.
+
+Data loads from the committed `raw.githubusercontent.com` URLs even when running locally, so a regenerated geojson only shows up after it's pushed. Built data (`mapdata/`, `public/data/`) and the fonts are not in git. The fonts come from Fontshare at build time because their license does not allow putting them in a public repo.
 
 ## Layout
 
-- `src/` — shared app shell (Mapbox GL map, table, filters, detail cards)
-- `site-config.js` — sitewide defaults (token, style, colors, field names)
-- `trackers/<name>/config.js` — per-map config; overrides site-config
-- `scripts/build-pages.mjs` — assembles `_dist/` for Pages; auto-includes any
-  `trackers/*/config.js` folder, so adding a new map is just a new folder
-- `.github/workflows/pages.yml` — deploys `_dist/` to Pages on push to `main`, with the v2 maps built into `_dist/v2/`; a push of new pipeline files starts it, and so does the daily data build when something changed
-- `v2/` — the gem-maps port ([`v2/README.md`](v2/README.md))
-- `.github/workflows/build-map-data.yml` — daily rebuild of the GOGET, GOGPT and LNG files from the database (plus the open Asana bulk uploads for GOGET)
-- `data/goget_bulk_asana/` — the upload week's Asana bulk files, saved through the Asana MCP server (committed)
-- `data/goget_bulk_drive/` — bulk files in the Drive folder but not on Asana (committed)
-- `data/goget_bulk_static/` — bulk-upload Google Sheets exported by hand for the overlay (see the GOGET section)
+- `trackers/<name>/`: one map (`config.ts`, `index.html`, `main.ts`) beside the data files committed for it
+- `src/lib/config.ts`: every config option, documented
+- `src/lib/data/engine.ts`: the only code that talks to facetful
+- `src/lib/state.svelte.ts`: filters, search terms and the selection
+- `src/lib/components/`: the map, panel, card, table, banner and search box
+- `scripts/prep.mjs`: builds one map's data. `prep-all.mjs` runs it for every map, `stage.mjs` gzips the result for a deploy
+- `.github/workflows/pages.yml`: builds `dist/` and deploys it to Pages on push to `main`
+- `.github/workflows/build-map-data.yml`: daily rebuild of the GOGET, GOGPT and LNG files from the database (plus the open Asana bulk uploads for GOGET)
+- `data/goget_bulk_asana/`: the upload week's Asana bulk files, saved through the Asana MCP server (committed)
+- `data/goget_bulk_drive/`: bulk files in the Drive folder but not on Asana (committed)
+- `data/goget_bulk_static/`: bulk-upload Google Sheets exported by hand for the overlay (see the GOGET section)
+
+To add a map, add `trackers/<name>/` with `config.ts`, `index.html` and `main.ts` (copy `trackers/goit/`), list it in `src/lib/maps.ts` and both `index.html` pages, then run `npm run data -- <name>`. The build prints warnings about the data; read them.

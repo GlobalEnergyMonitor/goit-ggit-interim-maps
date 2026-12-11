@@ -1,6 +1,4 @@
 *.json
-!src/countries.json
-!*countries.json
 *.code-workspace
 .DS*
 .~lock*
@@ -213,10 +211,17 @@ cython_debug/
 
 # codegraph local index
 .codegraph/
-_standalone/
 
-# v2/ (the gem-maps port) is a Node project: keep what the Python template above would ignore.
-# Its own .gitignore covers node_modules, built data and the dist folder.
-!v2/**/*.json
+# the maps are a Node project: keep what the Python template above would ignore
+!package.json
+!package-lock.json
+!tsconfig.json
+!src/**/*.json
+!src/lib/
 !apps_script/**/appsscript.json
-!v2/src/lib/
+dist-local/
+# built map data: `npm run data` writes mapdata/, `npm run stage` gzips it into public/data/ for a deploy
+/mapdata/
+/public/data/
+# General Sans comes from Fontshare at build time; its license doesn't allow putting it in a public repo
+src/lib/theme/fonts/

@@ -20,8 +20,8 @@ this repo's raw.githubusercontent.com URL.
 
 Features are UNIT-level, one per terminal unit, but every unit carries its
 terminal's coordinates (the DB holds location on the project, not the unit), so
-the shell's linkField + coordinates grouping collapses a terminal into a single
-map marker and the detail card lists its units. Terminals with no coordinates
+the map groups a terminal's units (they share a wiki page) into one project,
+and the detail card lists them. Terminals with no coordinates
 are skipped and reported.
 
 This tracker is deliberately NOT added to the ggit map, which is gas pipelines

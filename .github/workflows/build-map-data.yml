@@ -7,9 +7,8 @@ name: build map data
 # GOGET files (see README, "The GOGET bulk uploads waiting to be loaded"), and
 # commits whatever changed. It never calls Asana: Asana is read only through
 # the Asana MCP server in a Claude session. The
-# trackers/ maps load those files from raw.githubusercontent.com at runtime, but
-# the v2 maps bake them in, so a commit is followed by starting the Pages
-# workflow (a push made with GITHUB_TOKEN doesn't trigger it by itself). The
+# maps bake those files in when the site is built, so a commit is followed by
+# starting the Pages workflow (a push made with GITHUB_TOKEN doesn't trigger it by itself). The
 # pipeline files in trackers/goit/ and trackers/ggit/ are committed by the
 # goit-ggit-data-ops workflow, not by this one.
 #

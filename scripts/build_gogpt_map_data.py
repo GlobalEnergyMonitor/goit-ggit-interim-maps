@@ -21,10 +21,10 @@ sibling gem-db-ops checkout (see scripts/gem_db.py):
 
     python3 scripts/build_gogpt_map_data.py
 
-Features stay UNIT-level, one per generating unit. The shell groups features
-that share linkField + coordinates, so a station's units collapse into a
-single map circle (a pie chart when its units have different statuses) while
-the detail card still lists them individually.
+Features stay UNIT-level, one per generating unit. The map groups features
+that share a wiki page, so a station's units make one project (a pie chart when
+its units have different statuses) while the detail card still lists them
+individually.
 
 This script is independent of the two GOGET builders — plants and extraction
 areas are separate assets, so there is no de-duplication step between them and
@@ -52,8 +52,8 @@ GOGPT_TRACKER = 'GOGPT'
 # ~0.1 m at the equator; the export carries seven decimals.
 COORD_PRECISION = 6
 
-# Display-only multiplier written to CapacityMapScale, the field the shell sizes
-# circles by. Plant capacity is nameplate MW; pipeline and extraction capacity is
+# Display-only multiplier written to CapacityMapScale, the field the map weighs
+# marks by. Plant capacity is nameplate MW; pipeline and extraction capacity is
 # boe/d, two or three orders of magnitude larger, so raw MW would pin every plant
 # at the minimum radius with no visible difference between a 30 MW genset and a
 # 6 GW station. 100 puts the largest units in the same visual range as a large gas

@@ -53,7 +53,7 @@ def outlined_project_ids():
 
     An extraction area should be one asset, so where build_goget_areas.py
     produced an outline the centroid is dropped. Keeping both would count those
-    fields twice in the legend and the 'total assets' line: the shell groups
+    fields twice in the legend and the 'total assets' line: the map counts
     features by link field *plus* coordinates, and a polygon's coordinates are a
     ring array, so an outline and its own centroid never collapse into one
     asset. The outlines carry the same production, capacity and parent, so
