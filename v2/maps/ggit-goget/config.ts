@@ -11,6 +11,6 @@ export const config: MapConfig = {
   data: combinedData({ lines: true }),
   prep: combinedPrep([SOURCES.pipelines, SOURCES.gogetAreas, SOURCES.gogetPoints], { lines: true }),
   shapes: undefined,
-  facets: [...sections(['GGIT'], ['GGIT', 'GOGET']), ...GEO_FACETS],
+  facets: [...sections(['GGIT', 'GOGET'], ['GGIT', 'GOGET']), ...GEO_FACETS],
   table: PIPELINE_TABLE,
 };

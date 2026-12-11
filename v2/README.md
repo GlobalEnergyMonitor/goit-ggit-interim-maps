@@ -48,7 +48,7 @@ Each of these was added to gem-maps' code here, because gem-maps does not have i
 - exact route geometry: no simplification beyond rounding to 6 decimals, about 10 cm
 - each GOGET field shown once, as its outline when it has one and otherwise as a point (`prep.areas`); gem-maps instead hangs an outline on a point and drops an outline with no point
 - several source files merged into one map (`prep.source` as a list)
-- one legend section per tracker on the combined maps, each with a switch that shows or hides that tracker (`scope` and `startOff` on a facet); a status tick in one section leaves the other trackers alone
+- one legend section per tracker on the combined maps, each with a switch that shows or hides that tracker (`scope` and `startOff` on a facet; every tracker starts switched on); a status tick in one section leaves the other trackers alone
 - power plants drawn as squares and LNG terminals as triangles, all one size, with a pie split when a plant's units differ in status (`shapes`)
 - the coordinates row in the cards
 

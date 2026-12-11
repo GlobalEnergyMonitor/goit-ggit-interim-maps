@@ -11,6 +11,6 @@ export const config: MapConfig = {
   title: 'Oil and gas: pipelines, extraction, power plants, LNG',
   data: combinedData({ lines: true }),
   prep: combinedPrep([SOURCES.pipelines, SOURCES.gogetAreas, SOURCES.gogetPoints, SOURCES.plants, SOURCES.lng], { lines: true }),
-  facets: [...sections(['GGIT'], ['GGIT', 'GOGET', 'GOGPT', 'GGIT-LNG']), ...GEO_FACETS],
+  facets: [...sections(['GGIT', 'GOGET', 'GOGPT', 'GGIT-LNG'], ['GGIT', 'GOGET', 'GOGPT', 'GGIT-LNG']), ...GEO_FACETS],
   table: PIPELINE_TABLE,
 };
